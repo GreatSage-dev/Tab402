@@ -147,6 +147,27 @@ function json(res, status, data, extraHeaders = {}) {
 }
 
 async function readJsonBody(req) {
+  // Vercel Node.js serverless pre-parses req.body and consumes the stream
+  if (req.body !== undefined) {
+    if (typeof req.body === 'string') {
+      if (!req.body) return {};
+      try { return JSON.parse(req.body); } catch {
+        const err = new Error('Invalid JSON body');
+        err.statusCode = 400;
+        throw err;
+      }
+    }
+    if (Buffer.isBuffer(req.body)) {
+      const s = req.body.toString('utf8');
+      if (!s) return {};
+      try { return JSON.parse(s); } catch {
+        const err = new Error('Invalid JSON body');
+        err.statusCode = 400;
+        throw err;
+      }
+    }
+    return req.body && typeof req.body === 'object' ? req.body : {};
+  }
   let raw = '';
   for await (const chunk of req) {
     raw += chunk;

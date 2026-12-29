@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "description": "Turn 5-second Stellar x402 API payments into 20ms signed tabs that settle 100 calls in 1 W-address transaction and refund unused USDC.",
   "scripts": {
     "dev": "node server.mjs",
