@@ -63,6 +63,10 @@ test('HTTP 402 middleware enforces payment required and unlocks on valid Ed25519
     assert.ok(Array.isArray(tabsData.endpoints) && tabsData.endpoints.length >= 3);
     assert.ok(Array.isArray(tabsData.receipts) && tabsData.receipts.length >= 1);
 
+    // Verify seeded Testnet Tab #1 receipt includes real closeTxHash
+    const tab1Receipt = tabsData.receipts.find((r) => r.tabId === 1);
+    assert.ok(tab1Receipt && tab1Receipt.closeTxHash.length === 64, 'Seeded Tab #1 receipt must include live closeTxHash');
+
     const rEp = await fetch(`${base}/api/endpoints`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -76,6 +80,22 @@ test('HTTP 402 middleware enforces payment required and unlocks on valid Ed25519
     // Verify the newly registered custom route enforces HTTP 402 immediately
     const rCustom402 = await fetch(`${base}/api/gated/test-quote`);
     assert.equal(rCustom402.status, 402);
+
+    // 6. Malformed JSON returns 400 Bad Request (not 500)
+    const rBadJson = await fetch(`${base}/api/attack`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{invalid-json',
+    });
+    assert.equal(rBadJson.status, 400);
+
+    // 7. Calling an unknown tab returns 404
+    const rUnknownTab = await fetch(`${base}/api/tabs/call`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tabId: 999999, route: '/api/gated/market-feed', count: 1 }),
+    });
+    assert.equal(rUnknownTab.status, 404);
   } finally {
     tabStore.delete(999);
     srv.close();

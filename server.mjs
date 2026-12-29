@@ -11,6 +11,7 @@ import {
   closeTabOnChain,
   getConfig,
   getProtocolStats,
+  getTabOnChain,
   loadDeployment,
   openTabOnChain,
   readTokenBalance,
@@ -85,19 +86,22 @@ function listEndpoints() {
 function getSeededReceipts() {
   const dep = loadDeployment();
   const list = [...receiptLedger];
-  if (dep?.sampleTab1 && !list.some((r) => r.closeTxHash === dep.transactions?.closeTab)) {
+  const closeHash = dep?.transactions?.closeTab1 || dep?.transactions?.closeTab || '';
+  const openHash = dep?.transactions?.openTab1 || dep?.transactions?.openTab || '';
+  const r = dep?.sampleTab1?.receipt || {};
+  if (dep?.sampleTab1 && !list.some((x) => x.closeTxHash && x.closeTxHash === closeHash)) {
     list.push({
       tabId: dep.sampleTab1.tabId,
       wAddress: dep.sampleTab1.wAddress,
-      openTxHash: dep.transactions?.openTab || '',
-      closeTxHash: dep.transactions?.closeTab || '',
+      openTxHash: openHash,
+      closeTxHash: closeHash,
       ledger: dep.sampleTab1.closeLedger || 0,
-      callsSettled: dep.sampleTab1.calls || 20,
+      callsSettled: r.callsSettled ?? dep.sampleTab1.calls ?? 20,
       depositStroops: dep.sampleTab1.depositStroops || '10000000',
-      spentStroops: dep.sampleTab1.spentStroops || '2000000',
-      payeePayoutStroops: dep.sampleTab1.payeePayoutStroops || '1700000',
-      partnerPayoutStroops: dep.sampleTab1.partnerPayoutStroops || '300000',
-      payerRefundStroops: dep.sampleTab1.payerRefundStroops || '8000000',
+      spentStroops: r.spentStroops || dep.sampleTab1.spentStroops || '2000000',
+      payeePayoutStroops: r.payeePayoutStroops || dep.sampleTab1.payeePayoutStroops || '1700000',
+      partnerPayoutStroops: r.partnerPayoutStroops || dep.sampleTab1.partnerPayoutStroops || '300000',
+      payerRefundStroops: r.payerRefundStroops || dep.sampleTab1.payerRefundStroops || '8000000',
       partnerBps: 1500,
       route: '/api/gated/market-feed',
       settledAt: dep.deployedAt || new Date().toISOString(),
@@ -105,6 +109,29 @@ function getSeededReceipts() {
     });
   }
   return list;
+}
+
+async function hydrateTabIfMissing(tabId) {
+  let tab = tabStore.get(tabId);
+  if (tab) return tab;
+  if (!Number.isInteger(tabId) || tabId <= 0) return null;
+  try {
+    const onChain = await getTabOnChain(tabId);
+    if (!onChain) return null;
+    tab = {
+      ...onChain,
+      route: '/api/gated/market-feed',
+      openTxHash: '',
+      openLedger: 0,
+      latestVoucher: null,
+      callLog: [],
+      events: [{ step: 'TabHydrated', detail: `Restored Tab #${tabId} from Soroban Protocol 30`, ts: new Date().toISOString() }],
+    };
+    tabStore.set(tabId, tab);
+    return tab;
+  } catch {
+    return null;
+  }
 }
 
 function json(res, status, data, extraHeaders = {}) {
@@ -123,9 +150,20 @@ async function readJsonBody(req) {
   let raw = '';
   for await (const chunk of req) {
     raw += chunk;
-    if (raw.length > 64_000) throw new Error('Body too large');
+    if (raw.length > 64_000) {
+      const err = new Error('Body too large');
+      err.statusCode = 413;
+      throw err;
+    }
   }
-  return raw ? JSON.parse(raw) : {};
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw);
+  } catch {
+    const err = new Error('Invalid JSON body');
+    err.statusCode = 400;
+    throw err;
+  }
 }
 
 const MIME = {
@@ -185,6 +223,7 @@ export async function handleRequest(req, res) {
     const dep = loadDeployment();
     let balances = { payer: '0', payee: '0', partner: '0' };
     let stats = null;
+    let rpcDegraded = false;
     try {
       if (cfg.contractId && cfg.payerAddress) {
         const [bPayer, bPayee, bPartner, st] = await Promise.all([
@@ -201,10 +240,11 @@ export async function handleRequest(req, res) {
         stats = st;
       }
     } catch {
-      // keep degraded status without crashing
+      rpcDegraded = true;
     }
     return json(res, 200, {
       ok: true,
+      rpcDegraded,
       network: 'Stellar Testnet (Protocol 30 "Bell")',
       contractId: cfg.contractId,
       tokenId: cfg.tokenId,
@@ -330,7 +370,7 @@ export async function handleRequest(req, res) {
         sampleCalls: callLogs.slice(0, 5).concat(callLogs.slice(-2)),
       });
     } catch (err) {
-      return json(res, 500, { ok: false, error: err.message });
+      return json(res, err.statusCode || 500, { ok: false, error: err.message });
     }
   }
 
@@ -439,7 +479,7 @@ export async function handleRequest(req, res) {
         },
       });
     } catch (err) {
-      return json(res, 500, { ok: false, error: err.message });
+      return json(res, err.statusCode || 500, { ok: false, error: err.message });
     }
   }
 
@@ -447,7 +487,7 @@ export async function handleRequest(req, res) {
     try {
       const body = await readJsonBody(req);
       const tabId = Number(body.tabId);
-      const tab = tabStore.get(tabId);
+      const tab = await hydrateTabIfMissing(tabId);
       if (!tab) return json(res, 404, { ok: false, error: `Tab #${tabId} not found. Open a tab first.` });
       if (tab.status !== 'open') return json(res, 400, { ok: false, error: `Tab #${tabId} is already ${tab.status}.` });
 
@@ -530,7 +570,7 @@ export async function handleRequest(req, res) {
         },
       });
     } catch (err) {
-      return json(res, 500, { ok: false, error: err.message });
+      return json(res, err.statusCode || 500, { ok: false, error: err.message });
     }
   }
 
@@ -538,7 +578,7 @@ export async function handleRequest(req, res) {
     try {
       const body = await readJsonBody(req);
       const tabId = Number(body.tabId);
-      const tab = tabStore.get(tabId);
+      const tab = await hydrateTabIfMissing(tabId);
       if (!tab) return json(res, 404, { ok: false, error: `Tab #${tabId} not found.` });
       if (tab.status !== 'open') return json(res, 400, { ok: false, error: `Tab #${tabId} is already ${tab.status}.` });
 
@@ -600,7 +640,7 @@ export async function handleRequest(req, res) {
         receipts: getSeededReceipts(),
       });
     } catch (err) {
-      return json(res, 500, { ok: false, error: err.message });
+      return json(res, err.statusCode || 500, { ok: false, error: err.message });
     }
   }
 
@@ -686,7 +726,7 @@ export async function handleRequest(req, res) {
 
       return json(res, 400, { ok: false, error: `Unknown attack mode: ${mode}` });
     } catch (err) {
-      return json(res, 500, { ok: false, error: err.message });
+      return json(res, err.statusCode || 500, { ok: false, error: err.message });
     }
   }
 

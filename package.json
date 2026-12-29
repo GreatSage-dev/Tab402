@@ -8,7 +8,7 @@
     "dev": "node server.mjs",
     "deploy:testnet": "node scripts/deploy-testnet.mjs",
     "test": "npm run test:contract && npm run test:unit && npm run test:http",
-    "test:contract": "cargo +stable-x86_64-pc-windows-gnu test --manifest-path contracts/tab402-channel/Cargo.toml",
+    "test:contract": "node scripts/test-contract.mjs",
     "test:unit": "node --test tests/tab402.test.mjs",
     "test:http": "node --test tests/http.test.mjs"
   },

@@ -743,23 +743,23 @@
       <section class="metrics" aria-label="Live Protocol 30 balances">
         <div class="metric-card">
           <div class="m-label">On-chain calls settled</div>
-          <div class="m-val" id="stCalls">...</div>
-          <div class="m-sub" id="stTabs">Reading Soroban RPC...</div>
+          <div class="m-val" id="stCalls">&mdash;</div>
+          <div class="m-sub" id="stTabs">Syncing Protocol 30</div>
         </div>
         <div class="metric-card">
           <div class="m-label">Payer wallet</div>
-          <div class="m-val" id="stPayer">...</div>
-          <div class="m-sub mono" id="stPayerAddr">...</div>
+          <div class="m-val" id="stPayer">&mdash;</div>
+          <div class="m-sub mono" id="stPayerAddr">&mdash;</div>
         </div>
         <div class="metric-card">
           <div class="m-label">API payee</div>
-          <div class="m-val" id="stPayee">...</div>
-          <div class="m-sub mono" id="stPayeeAddr">...</div>
+          <div class="m-val" id="stPayee">&mdash;</div>
+          <div class="m-sub mono" id="stPayeeAddr">&mdash;</div>
         </div>
         <div class="metric-card">
           <div class="m-label">Partner vault</div>
-          <div class="m-val" id="stPartner">...</div>
-          <div class="m-sub mono" id="stPartnerAddr">...</div>
+          <div class="m-val" id="stPartner">&mdash;</div>
+          <div class="m-sub mono" id="stPartnerAddr">&mdash;</div>
         </div>
       </section>
 
@@ -815,10 +815,7 @@
             <h2>Live HTTP 402 routes</h2>
             <p>Pick any route to open a tab or probe its live 402 challenge headers.</p>
           </div>
-          <div style="display:flex;gap:10px;align-items:center;">
-            <span class="badge b-emerald" id="epCountBadge">3 live routes</span>
-            <button class="btn-soft" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="toggleEpDrawer()">+ New endpoint</button>
-          </div>
+          <span class="badge b-emerald" id="epCountBadge">3 live routes</span>
         </div>
         <div id="endpointsGrid" class="grid-3"></div>
       </section>
@@ -908,7 +905,7 @@
                 <div class="ledger-rows mono">
                   <div class="l-row"><span class="l-k">Tab &amp; W-address</span><span class="l-dots"></span><span class="l-v" id="tabWAddr">—</span></div>
                   <div class="l-row"><span class="l-k">Open TX</span><span class="l-dots"></span><span class="l-v" id="tabOpenTx">—</span></div>
-                  <div class="l-row"><span class="l-k">Partner split</span><span class="l-dots"></span><span class="l-v">15% atomic</span></div>
+                  <div class="l-row"><span class="l-k">Partner split</span><span class="l-dots"></span><span class="l-v" id="tabSplitEst">15% atomic</span></div>
                   <div class="l-row"><span class="l-k">Unspent refund</span><span class="l-dots"></span><span class="l-v good" id="tabRefundEst">—</span></div>
                 </div>
               </div>
@@ -1212,6 +1209,11 @@
       sel.innerHTML = endpoints.map((ep) =>
         `<option value="${esc(ep.route)}" ${ep.route === selectedRoute ? 'selected' : ''}>${esc(ep.name)} — $${fmt3(ep.priceStroops)}/call</option>`
       ).join('');
+      sel.onchange = () => {
+        selectedRoute = sel.value;
+        updateTabSplitLabel();
+      };
+      updateTabSplitLabel();
 
       const activeEp = endpoints.find((e) => e.route === selectedRoute) || endpoints[0];
       if (activeEp) {
@@ -1224,6 +1226,15 @@ const check = verifyTab402Request({
 });
 if (!check.ok) return res.writeHead(402, check.headers).end();`;
       }
+    }
+
+    function updateTabSplitLabel() {
+      const el = document.getElementById('tabSplitEst');
+      if (!el) return;
+      const bps = activeTab && activeTab.status === 'open'
+        ? (activeTab.partnerBps ?? 1500)
+        : ((endpoints.find((e) => e.route === selectedRoute)?.partnerBps) ?? 1500);
+      el.textContent = `${(bps / 100).toFixed(0)}% atomic`;
     }
 
     function selectEndpointAndGo(route) {
