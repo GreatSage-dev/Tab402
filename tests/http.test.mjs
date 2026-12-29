@@ -54,6 +54,28 @@ test('HTTP 402 middleware enforces payment required and unlocks on valid Ed25519
     assert.equal(rStatus.status, 200);
     const st = await rStatus.json();
     assert.equal(st.ok, true);
+
+    // 5. Workbench session routes: GET /api/tabs + POST /api/endpoints
+    const rTabs = await fetch(`${base}/api/tabs`);
+    assert.equal(rTabs.status, 200);
+    const tabsData = await rTabs.json();
+    assert.equal(tabsData.ok, true);
+    assert.ok(Array.isArray(tabsData.endpoints) && tabsData.endpoints.length >= 3);
+    assert.ok(Array.isArray(tabsData.receipts) && tabsData.receipts.length >= 1);
+
+    const rEp = await fetch(`${base}/api/endpoints`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug: 'test-quote', name: 'Test Quote', priceUsd: 0.02, partnerBps: 1500 }),
+    });
+    assert.equal(rEp.status, 200);
+    const epData = await rEp.json();
+    assert.equal(epData.ok, true);
+    assert.equal(epData.endpoint.route, '/api/gated/test-quote');
+
+    // Verify the newly registered custom route enforces HTTP 402 immediately
+    const rCustom402 = await fetch(`${base}/api/gated/test-quote`);
+    assert.equal(rCustom402.status, 402);
   } finally {
     tabStore.delete(999);
     srv.close();

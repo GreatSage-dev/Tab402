@@ -309,7 +309,7 @@
       position: relative;
       z-index: 1;
       height: 42px;
-      padding: 0 20px;
+      padding: 0 18px;
       border-radius: 24px;
       border: none;
       background: transparent;
@@ -319,33 +319,149 @@
       font-weight: 400;
       white-space: nowrap;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
     }
     .tab-btn[aria-selected="true"] { color: var(--color-ink); font-weight: 500; }
 
     .stage-frame {
       position: relative;
       margin-top: 20px;
-      border-radius: 24px;
+      border-radius: 28px;
       overflow: hidden;
-      min-height: 450px;
-      padding: 40px;
+      min-height: 520px;
+      padding: 36px 36px 0;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
     }
-    .stage-panel {
+    .stage-window {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 960px;
+      max-width: 1020px;
+      min-height: 472px;
+      background: var(--color-page);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -2px 1px rgba(15,23,42,0.04), 0 18px 48px -12px rgba(15,23,42,0.16);
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      overflow: hidden;
+    }
+    .stage-rail {
       background: var(--color-surface);
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: 0 1px 1px rgba(0,0,0,0.06), 0 12px 32px -6px rgba(0,0,0,0.12);
+      border-right: 1px solid var(--color-line);
+      padding: 18px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .stage-rail-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--color-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .stage-rail-btn.on { background: var(--color-pill); color: var(--color-ink); }
+    .stage-rail-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stage-body { padding: 28px 30px 32px; min-width: 0; }
+    .stage-panel {
       display: none;
-      animation: fade-in 320ms var(--ease-spring) both;
+      animation: fade-in 280ms var(--ease-spring) both;
     }
     .stage-panel.active { display: block; }
+    .sw-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sw-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+    .sw-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: var(--color-soft);
+      color: var(--color-muted);
+      letter-spacing: 0.04em;
+    }
+    .sw-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 20px; }
+    .sw-chip {
+      font-size: 12.5px;
+      padding: 6px 13px;
+      border-radius: 99px;
+      background: var(--color-surface);
+      color: var(--color-body);
+    }
+    .sw-chip.dark { background: var(--color-ink); color: var(--color-page); font-weight: 500; }
+    .sw-card {
+      background: var(--color-surface);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .sw-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .sw-grid-2 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 16px; align-items: stretch; }
+    .sw-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .sw-pill-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .sw-dark-box {
+      background: #141619;
+      color: #e5e7eb;
+      border-radius: 16px;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
 
     .r-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: start; }
     .r-list { display: grid; gap: 11px; margin-top: 16px; }
@@ -878,8 +994,12 @@
       .bento-card { min-height: 240px; }
       .tools-grid { grid-template-columns: repeat(2, 1fr); }
       .benefits { flex-direction: column; }
-      .stage-frame { padding: 18px; }
-      .stage-panel { padding: 20px; }
+      .stage-frame { padding: 18px 14px 0; min-height: auto; }
+      .stage-window { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+      .stage-rail { display: none; }
+      .stage-body { padding: 20px 18px 24px; }
+      .sw-grid-3, .sw-grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .sw-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stack-inner { padding: 24px; min-height: auto; }
       .dash-frame { padding: 20px 0 0 20px; min-height: 300px; }
       .orbit-section { height: 560px; }
@@ -944,94 +1064,254 @@
       </div>
     </section>
 
-    <!-- SLIDING SPRING SHOWCASE -->
+    <!-- SLIDING SPRING 5-TAB DASHBOARD SHOWCASE -->
     <section id="showcase" class="container showcase-wrap" data-reveal>
       <div class="tab-bar-center">
-        <div class="tab-bar" role="tablist" aria-label="Tab402 product previews">
+        <div class="tab-bar" role="tablist" aria-label="Tab402 dashboard views">
           <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
-          <button class="tab-btn" role="tab" aria-selected="true" data-idx="0" data-tone="art-glacier" type="button">Live 20-call race</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-idx="1" data-tone="art-apricot" type="button">Paywall wire</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-idx="2" data-tone="art-sage" type="button">Split &amp; change back</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-idx="3" data-tone="art-sky" type="button">4-line setup</button>
+          <button class="tab-btn" role="tab" aria-selected="true" data-idx="0" data-tone="art-glacier" type="button">
+            <svg viewBox="0 0 24 24"><path d="M3 9.5L5.2 4h13.6L21 9.5M4 10v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9M9 20v-6h6v6M3 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 3 0"/></svg>
+            <span>Gated endpoints</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-idx="1" data-tone="art-apricot" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 4v5M12 9c0 3-6 2.5-6 6v1M12 9c0 3 6 2.5 6 6v1"/><circle cx="12" cy="4" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            <span>Tab flow</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-idx="2" data-tone="art-sage" type="button">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M9 5v4M15 10v4M11 15v4"/></svg>
+            <span>Split &amp; budget</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-idx="3" data-tone="art-sky" type="button">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-2-2-3 2V4a1 1 0 0 1 1-1zM9 8h6M9 12h6M9 16h4"/></svg>
+            <span>Receipts</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-idx="4" data-tone="art-glacier" type="button">
+            <svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+            <span>Wire &amp; events</span>
+          </button>
         </div>
       </div>
 
       <div class="stage-frame art-glacier" id="stageFrame">
         <div class="grain" style="position: absolute; inset: 0;"></div>
 
-        <div class="stage-panel active" data-panel="0">
-          <div class="r-grid">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:baseline;">
-                <strong style="font-family:var(--font-display);font-size:20px;font-weight:500;">Running bar tab</strong>
-                <span class="mono" style="font-size:12.5px;color:var(--color-muted);" id="previewW">Tab #1 · Live Testnet</span>
+        <div class="stage-window">
+          <div class="stage-rail" aria-hidden="true">
+            <img src="/favicon.svg" width="24" height="24" alt="" style="margin-bottom:8px;" />
+            <button class="stage-rail-btn on" data-rail="0" type="button" onclick="selectTab(0)" title="Gated endpoints">
+              <svg viewBox="0 0 24 24"><path d="M3 9.5L5.2 4h13.6L21 9.5M4 10v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9M9 20v-6h6v6"/></svg>
+            </button>
+            <button class="stage-rail-btn" data-rail="1" type="button" onclick="selectTab(1)" title="Tab flow">
+              <svg viewBox="0 0 24 24"><path d="M12 4v5M12 9c0 3-6 2.5-6 6v1M12 9c0 3 6 2.5 6 6v1"/><circle cx="12" cy="4" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            </button>
+            <button class="stage-rail-btn" data-rail="2" type="button" onclick="selectTab(2)" title="Split & budget">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M9 5v4M15 10v4M11 15v4"/></svg>
+            </button>
+            <button class="stage-rail-btn" data-rail="3" type="button" onclick="selectTab(3)" title="Receipts">
+              <svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-2-2-3 2V4a1 1 0 0 1 1-1zM9 8h6M9 12h6"/></svg>
+            </button>
+            <button class="stage-rail-btn" data-rail="4" type="button" onclick="selectTab(4)" title="Wire & events">
+              <svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+            </button>
+          </div>
+
+          <div class="stage-body">
+            <!-- PANEL 0: GATED ENDPOINTS -->
+            <div class="stage-panel active" data-panel="0">
+              <div class="sw-head">
+                <div class="sw-title"><span>Gated endpoints</span><span class="sw-tag">LIVE WORKBENCH</span></div>
+                <span class="mono" style="font-size:12.5px;color:var(--color-muted);" id="previewW">Protocol 30 · Live Testnet</span>
               </div>
-              <div class="r-list mono">
-                <div class="r-row"><span>Starting tab deposit</span><span class="r-dots"></span><span>$1.00</span></div>
-                <div class="r-row"><span>Click #01 · Market feed</span><span class="r-dots"></span><span class="r-good">0.4ms · $0.01</span></div>
-                <div class="r-row"><span>Click #02 · Market feed</span><span class="r-dots"></span><span class="r-good">0.3ms · $0.02</span></div>
-                <div class="r-row"><span>Clicks #03..#20</span><span class="r-dots"></span><span class="r-good">18 calls · $0.20</span></div>
+              <div class="sw-chips">
+                <span class="sw-chip dark">One tab · All routes</span>
+                <span class="sw-chip">$0.01 – $0.15 / call</span>
+                <span class="sw-chip">&lt;1ms Ed25519 check</span>
+                <span class="sw-chip">85 / 15 atomic split</span>
               </div>
-              <div class="r-total mono">
-                <div class="r-row"><span>Paid to creator (85%)</span><span class="r-dots"></span><span class="r-good">+$0.17</span></div>
-                <div class="r-row"><span>Paid to partner (15%)</span><span class="r-dots"></span><span class="r-good">+$0.03</span></div>
-                <div class="r-row"><span>Change refunded to you</span><span class="r-dots"></span><span>+$0.80</span></div>
+              <div class="sw-grid-3">
+                <div class="sw-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <strong style="font-family:var(--font-display);font-size:16px;font-weight:600;">Market feed</strong>
+                    <span class="sw-pill-ok">$0.01</span>
+                  </div>
+                  <div class="mono" style="font-size:11.5px;color:var(--color-muted);">/api/gated/market-feed</div>
+                  <p style="font-size:13px;color:var(--color-body);margin-top:10px;line-height:1.45;">Real-time XLM/USDC orderbook quotes unlocked in 0.3ms per call.</p>
+                  <div style="margin-top:14px;">
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--color-muted);"><span>$1.00 tab capacity</span><span class="mono">100 calls</span></div>
+                    <div class="bar-track"><div class="bar-fill fast"></div></div>
+                  </div>
+                </div>
+                <div class="sw-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <strong style="font-family:var(--font-display);font-size:16px;font-weight:600;">AI route tool</strong>
+                    <span class="sw-pill-ok">$0.02</span>
+                  </div>
+                  <div class="mono" style="font-size:11.5px;color:var(--color-muted);">/api/gated/ai-tool</div>
+                  <p style="font-size:13px;color:var(--color-body);margin-top:10px;line-height:1.45;">Autonomous agents sign monotonic vouchers without waiting 5s per call.</p>
+                  <div style="margin-top:14px;">
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--color-muted);"><span>$1.00 tab capacity</span><span class="mono">50 calls</span></div>
+                    <div class="bar-track"><div class="bar-fill fast" style="transform:scaleX(0.68);"></div></div>
+                  </div>
+                </div>
+                <div class="sw-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <strong style="font-family:var(--font-display);font-size:16px;font-weight:600;">Paid article</strong>
+                    <span class="sw-pill-ok">$0.15</span>
+                  </div>
+                  <div class="mono" style="font-size:11.5px;color:var(--color-muted);">/api/gated/article</div>
+                  <p style="font-size:13px;color:var(--color-body);margin-top:10px;line-height:1.45;">Pay-per-read publishing with zero $15/mo subscription wall or 30¢ card fee.</p>
+                  <div style="margin-top:14px;">
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--color-muted);"><span>Partner split</span><span class="mono">20% auto</span></div>
+                    <div class="bar-track"><div class="bar-fill fast" style="transform:scaleX(0.45);"></div></div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div style="display:grid;gap:20px;">
-              <div>
-                <div style="font-size:14px;color:var(--color-muted);">Time for 20 paid calls</div>
-                <div class="mono" style="font-size:44px;font-weight:500;color:var(--emerald);line-height:1.1;margin-top:6px;">&lt; 0.2 s</div>
+
+            <!-- PANEL 1: TAB FLOW GRAPH -->
+            <div class="stage-panel" data-panel="1">
+              <div class="sw-head">
+                <div class="sw-title"><span>One deposit, three atomic payouts</span><span class="sw-tag">TAB FLOW</span></div>
+                <span class="mono" style="font-size:12.5px;color:var(--color-muted);">20 calls · 1 settlement TX</span>
               </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:14px;"><span>Tab402 signed tab</span><span class="mono r-good">148 ms · 1 checkout</span></div>
-                <div class="bar-track"><div class="bar-fill fast"></div></div>
+              <div class="sw-grid-2">
+                <div class="sw-card" style="display:flex;flex-direction:column;justify-content:center;">
+                  <svg viewBox="0 0 460 220" width="100%" height="220" role="img" aria-label="Tab402 settlement flow diagram">
+                    <path d="M96 110 C175 110, 175 44, 265 44" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                    <path d="M96 110 C175 110, 175 110, 265 110" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                    <path d="M96 110 C175 110, 175 176, 265 176" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 5"/>
+                    <circle cx="62" cy="110" r="34" fill="#16181a"/>
+                    <text x="62" y="106" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="600">Payer Tab</text>
+                    <text x="62" y="122" text-anchor="middle" fill="#9ca3af" font-size="10.5">$1.00</text>
+                    <rect x="265" y="24" width="172" height="40" rx="20" fill="#d1fae5"/>
+                    <text x="351" y="48" text-anchor="middle" fill="#065f46" font-size="12" font-weight="600">Creator (85%) · +$0.17</text>
+                    <rect x="265" y="90" width="172" height="40" rx="20" fill="#fef3c7"/>
+                    <text x="351" y="114" text-anchor="middle" fill="#92400e" font-size="12" font-weight="600">Partner (15%) · +$0.03</text>
+                    <rect x="265" y="156" width="172" height="40" rx="20" fill="#e0f2fe"/>
+                    <text x="351" y="180" text-anchor="middle" fill="#075985" font-size="12" font-weight="600">Auto-Refund · +$0.80</text>
+                  </svg>
+                </div>
+                <div class="sw-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                  <div>
+                    <div class="mono" style="font-size:11px;color:var(--color-muted);letter-spacing:0.04em;">TAB #1 · CLOSED</div>
+                    <div style="font-family:var(--font-display);font-size:19px;font-weight:500;margin-top:4px;">20 paid calls settled</div>
+                  </div>
+                  <div class="r-list mono" style="margin-top:0;">
+                    <div class="r-row"><span>Deposit</span><span class="r-dots"></span><span>$1.00</span></div>
+                    <div class="r-row"><span>Spent</span><span class="r-dots"></span><span class="r-good">$0.20</span></div>
+                    <div class="r-row"><span>Creator</span><span class="r-dots"></span><span class="r-good">+$0.17</span></div>
+                    <div class="r-row"><span>Partner</span><span class="r-dots"></span><span class="r-good">+$0.03</span></div>
+                    <div class="r-row"><span>Refund</span><span class="r-dots"></span><span>+$0.80</span></div>
+                  </div>
+                  <div style="background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:500;">
+                    Zero per-call ledger wait · 0.3ms/call
+                  </div>
+                </div>
               </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:14px;"><span>Paying on-chain each click</span><span class="mono r-bad">~104 s · 20 waits</span></div>
-                <div class="bar-track"><div class="bar-fill slow"></div></div>
+            </div>
+
+            <!-- PANEL 2: SPLIT & BUDGET -->
+            <div class="stage-panel" data-panel="2">
+              <div class="sw-head">
+                <div class="sw-title"><span>Split &amp; budget</span><span class="sw-tag">CONSERVATION MATH</span></div>
+                <a class="pill-cta" href="/dashboard" style="height:34px;padding:0 14px;font-size:13px;">Open calculator</a>
               </div>
-              <div class="mono" style="font-size:12.5px;color:var(--color-muted);" id="liveStatsLine">Verified live on Stellar Protocol 30 Testnet</div>
+              <div class="sw-grid-2">
+                <div class="sw-card" style="display:grid;gap:16px;">
+                  <div class="sw-grid-4">
+                    <div style="background:var(--color-page);border-radius:12px;padding:11px;"><div style="font-size:11px;color:var(--color-muted);">Per call</div><div class="mono" style="font-weight:600;margin-top:2px;">$0.01</div></div>
+                    <div style="background:var(--color-page);border-radius:12px;padding:11px;"><div style="font-size:11px;color:var(--color-muted);">Deposit</div><div class="mono" style="font-weight:600;margin-top:2px;">$1.00</div></div>
+                    <div style="background:var(--color-page);border-radius:12px;padding:11px;"><div style="font-size:11px;color:var(--color-muted);">Split</div><div class="mono" style="font-weight:600;margin-top:2px;">85 / 15</div></div>
+                    <div style="background:var(--color-page);border-radius:12px;padding:11px;"><div style="font-size:11px;color:var(--color-muted);">Timeout</div><div class="mono" style="font-weight:600;margin-top:2px;">3,600s</div></div>
+                  </div>
+                  <div style="display:grid;gap:10px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Creator share</span><span class="mono">85%</span></div>
+                      <div class="bar-track"><div class="bar-fill" style="background:var(--color-ink);transform:scaleX(0.85);"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Partner share</span><span class="mono">15%</span></div>
+                      <div class="bar-track"><div class="bar-fill fast" style="transform:scaleX(0.15);"></div></div>
+                    </div>
+                  </div>
+                  <div style="background:var(--emerald-soft);color:var(--teal);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:500;">
+                    payee + partner + refund == deposit on every single close_tab TX.
+                  </div>
+                </div>
+                <div class="sw-card" style="display:grid;gap:12px;">
+                  <div style="font-family:var(--font-display);font-size:17px;font-weight:600;">Preview 20-call session</div>
+                  <div style="background:var(--color-page);border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;font-size:13px;"><span>Payer locks</span><strong class="mono">$1.00</strong></div>
+                  <div style="background:var(--color-page);border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;font-size:13px;"><span>Creator receives</span><strong class="mono r-good">+$0.17</strong></div>
+                  <div style="background:var(--color-page);border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;font-size:13px;"><span>Partner receives</span><strong class="mono r-good">+$0.03</strong></div>
+                  <div style="background:var(--color-page);border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;font-size:13px;"><span>Auto-refund</span><strong class="mono">+$0.80</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 3: RECEIPTS -->
+            <div class="stage-panel" data-panel="3">
+              <div class="sw-head">
+                <div class="sw-title"><span>Settlement receipts</span><span class="sw-tag">RECORDED ON TESTNET</span></div>
+                <span class="mono" style="font-size:12px;color:var(--color-muted);" id="liveStatsLine">Verified live on Stellar Protocol 30 Testnet</span>
+              </div>
+              <div class="sw-grid-4" style="margin-bottom:14px;">
+                <div class="sw-card" style="padding:14px 16px;"><div style="font-size:12px;color:var(--color-muted);">Calls settled</div><div class="mono" style="font-size:20px;font-weight:600;margin-top:4px;">20</div></div>
+                <div class="sw-card" style="padding:14px 16px;"><div style="font-size:12px;color:var(--color-muted);">Spent</div><div class="mono" style="font-size:20px;font-weight:600;margin-top:4px;">$0.20</div></div>
+                <div class="sw-card" style="padding:14px 16px;"><div style="font-size:12px;color:var(--color-muted);">Creator + Partner</div><div class="mono r-good" style="font-size:20px;font-weight:600;margin-top:4px;">$0.20</div></div>
+                <div class="sw-card" style="padding:14px 16px;"><div style="font-size:12px;color:var(--color-muted);">Change refunded</div><div class="mono" style="font-size:20px;font-weight:600;margin-top:4px;">$0.80</div></div>
+              </div>
+              <div class="sw-card" style="display:grid;gap:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--color-line);">
+                  <div><div style="font-weight:500;font-size:14px;">Payer change refund</div><div class="mono" style="font-size:11.5px;color:var(--color-muted);">Tab #1 · Unspent deposit returned</div></div>
+                  <span class="sw-pill-ok">Settled &#10003;</span>
+                  <span class="mono" style="font-weight:600;">+$0.80</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--color-line);">
+                  <div><div style="font-weight:500;font-size:14px;">Creator API proceeds</div><div class="mono" style="font-size:11.5px;color:var(--color-muted);">85% split · /api/gated/market-feed</div></div>
+                  <span class="sw-pill-ok">Settled &#10003;</span>
+                  <span class="mono r-good" style="font-weight:600;">+$0.17</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div><div style="font-weight:500;font-size:14px;">Partner revenue share</div><div class="mono" style="font-size:11.5px;color:var(--color-muted);">15% atomic bps split</div></div>
+                  <span class="sw-pill-ok">Settled &#10003;</span>
+                  <span class="mono r-good" style="font-weight:600;">+$0.03</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 4: WIRE & EVENTS -->
+            <div class="stage-panel" data-panel="4">
+              <div class="sw-head">
+                <div class="sw-title"><span>Recorded settlement</span><span class="sw-tag">PROTOCOL 30</span></div>
+                <span class="mono" style="font-size:12px;color:var(--color-muted);">CAP-0084 · Ed25519</span>
+              </div>
+              <div class="sw-grid-2">
+                <pre class="sw-dark-box"><span style="color:#34d399;">STELLAR PROTOCOL 30 · TAB #1</span>
+
+{
+  "network": "Stellar Testnet",
+  "wAddress": "WBPL3O...AAGXRY",
+  "callsSettled": 20,
+  "avgVerifyMs": 0.31,
+  "payouts": {
+    "payee": "+$0.17",
+    "partner": "+$0.03",
+    "payerRefund": "+$0.80"
+  },
+  "replayProtection": "TabAlreadyClosed (#5)"
+}</pre>
+                <div class="sw-card" style="display:grid;gap:11px;align-content:start;">
+                  <div style="font-family:var(--font-display);font-size:16px;font-weight:600;margin-bottom:4px;">Events behind this receipt</div>
+                  <div style="display:flex;gap:10px;align-items:center;font-size:13.5px;"><span class="mono" style="width:20px;height:20px;border-radius:50%;background:var(--color-soft);display:inline-flex;align-items:center;justify-content:center;font-size:11px;">1</span><span>TabOpened ($1.00)</span></div>
+                  <div style="display:flex;gap:10px;align-items:center;font-size:13.5px;"><span class="mono" style="width:20px;height:20px;border-radius:50%;background:var(--color-soft);display:inline-flex;align-items:center;justify-content:center;font-size:11px;">2</span><span>VoucherSigned &times; 20</span></div>
+                  <div style="display:flex;gap:10px;align-items:center;font-size:13.5px;"><span class="mono" style="width:20px;height:20px;border-radius:50%;background:var(--color-soft);display:inline-flex;align-items:center;justify-content:center;font-size:11px;">3</span><span>Ed25519Verified</span></div>
+                  <div style="display:flex;gap:10px;align-items:center;font-size:13.5px;"><span class="mono" style="width:20px;height:20px;border-radius:50%;background:var(--color-soft);display:inline-flex;align-items:center;justify-content:center;font-size:11px;">4</span><span>SplitPaid &times; 2</span></div>
+                  <div style="display:flex;gap:10px;align-items:center;font-size:13.5px;"><span class="mono" style="width:20px;height:20px;border-radius:50%;background:var(--color-soft);display:inline-flex;align-items:center;justify-content:center;font-size:11px;">5</span><span>ChangeRefunded (+$0.80)</span></div>
+                  <div style="display:flex;gap:10px;align-items:center;font-size:13.5px;"><span class="mono" style="width:20px;height:20px;border-radius:50%;background:var(--color-soft);display:inline-flex;align-items:center;justify-content:center;font-size:11px;">6</span><span>TabClosed (Permanent)</span></div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="stage-panel" data-panel="1">
-          <div style="margin-bottom:14px;font-family:var(--font-display);font-size:20px;font-weight:500;">Standard HTTP 402 challenge — unlocked in 0.3ms</div>
-          <pre class="snippet">HTTP/1.1 402 Payment Required
-X-TAB402-PROTOCOL: stellar-tab402/1
-X-TAB402-CONTRACT: CBPL3OEBS5DDIBXTXZG53WLPLJS65BXDAB3HLZQVRM4BBY57K3W5OVWP
-X-TAB402-PRICE-STROOPS: 100000
-
-// Your browser or AI agent sends a signed tally header:
-X-TAB402-VOUCHER: {"tabId":1,"nonce":20,"spentStroops":"2000000","signatureHex":"..."}</pre>
-        </div>
-
-        <div class="stage-panel" data-panel="2">
-          <div style="margin-bottom:14px;font-family:var(--font-display);font-size:20px;font-weight:500;">Every single cent accounted for in one receipt</div>
-          <div class="r-list mono">
-            <div class="r-row"><span>Your starting deposit</span><span class="r-dots"></span><span>$1.00</span></div>
-            <div class="r-row"><span>Total spent across 20 calls</span><span class="r-dots"></span><span class="r-good">$0.20</span></div>
-            <div class="r-row"><span>Creator payout (85%)</span><span class="r-dots"></span><span class="r-good">+$0.17</span></div>
-            <div class="r-row"><span>Partner payout (15%)</span><span class="r-dots"></span><span class="r-good">+$0.03</span></div>
-            <div class="r-row"><span>Unused change returned to you</span><span class="r-dots"></span><span>+$0.80</span></div>
-          </div>
-        </div>
-
-        <div class="stage-panel" data-panel="3">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;">
-            <span style="font-family:var(--font-display);font-size:20px;font-weight:500;">Add Tab402 to any endpoint in 4 lines</span>
-            <button id="copyBtn" class="pill-cta" type="button" style="height:34px;padding:0 14px;font-size:13px;">Copy</button>
-          </div>
-          <pre class="snippet" id="codeBlock">import { verifyTab402Request } from './lib/tab402.mjs';
-
-const check = verifyTab402Request({
-  headerValue: req.headers['x-tab402-voucher'],
-  priceStroops: 100_000n, // $0.01 per call
-  tabStore,
-  contractId: process.env.TAB402_CONTRACT_ID,
-});
-if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check));</pre>
         </div>
       </div>
     </section>
@@ -1644,9 +1924,11 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
       indicator.style.width = btn.offsetWidth + 'px';
       indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
     }
+    const railBtns = Array.from(document.querySelectorAll('.stage-rail-btn'));
     function selectTab(idx) {
       tabBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === idx)));
       panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+      railBtns.forEach((r, i) => r.classList.toggle('on', i === idx));
       stageFrame.className = 'stage-frame ' + tabBtns[idx].dataset.tone;
       moveIndicator(tabBtns[idx]);
     }
@@ -1657,16 +1939,6 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
     });
     document.fonts.ready.then(() => moveIndicator(tabBtns[0]));
     moveIndicator(tabBtns[0]);
-
-    // Copy snippet
-    document.getElementById('copyBtn').onclick = async () => {
-      const btn = document.getElementById('copyBtn');
-      try {
-        await navigator.clipboard.writeText(document.getElementById('codeBlock').textContent);
-        btn.textContent = 'Copied';
-        setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
-      } catch {}
-    };
 
     // Populate counter-rotating orbit badges
     function populateRing(containerId, items, radius, counterClass) {

@@ -20,30 +20,33 @@ import {
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
-// In-memory active tab cache (authoritative custody & settlement live on Soroban Protocol 30)
+// In-memory active tab cache & settlement receipt ledger (authoritative custody lives on Soroban Protocol 30)
 // shortcut: in-memory Map resets on serverless cold start; upgrade to Redis/KV for multi-region prod
 export const tabStore = new Map();
+export const receiptLedger = [];
 
 const GATED_ROUTES = {
   '/api/gated/market-feed': {
+    id: 'market-feed',
+    name: 'Live XLM/USDC Market Feed',
+    category: 'Market data',
     priceStroops: 100_000n, // $0.01
+    partnerBps: 1500,
+    desc: 'Sub-millisecond orderbook snapshot & spread quote.',
     payload: () => ({
       asset: 'XLM/USDC',
-      price: '0.4285',
+      price: (0.428 + (Math.random() * 0.002)).toFixed(4),
       spreadBps: 2,
       ts: new Date().toISOString(),
     }),
   },
-  '/api/gated/article': {
-    priceStroops: 1_500_000n, // $0.15
-    payload: () => ({
-      title: 'Why Sub-Dollar HTTP 402 Needs Off-Chain Signed Bar Tabs',
-      unlocked: true,
-      body: 'Stripe charges 2.9% + $0.30. Standard x402 waits ~5s per call. Tab402 settles 100 calls in 1 W-address TX.',
-    }),
-  },
   '/api/gated/ai-tool': {
+    id: 'ai-tool',
+    name: 'AI Path-Payment Quote Tool',
+    category: 'AI agent tool',
     priceStroops: 200_000n, // $0.02
+    partnerBps: 1500,
+    desc: 'Autonomous Stellar DEX route & output estimator for AI agents.',
     payload: () => ({
       tool: 'stellar_route_quote',
       bestPath: ['USDC', 'XLM', 'EURC'],
@@ -51,7 +54,58 @@ const GATED_ROUTES = {
       ts: new Date().toISOString(),
     }),
   },
+  '/api/gated/article': {
+    id: 'article',
+    name: 'Pay-Per-Read Research Dispatch',
+    category: 'Publishing',
+    priceStroops: 1_500_000n, // $0.15
+    partnerBps: 2000,
+    desc: 'Single-article unlock with zero $15/mo subscription wall.',
+    payload: () => ({
+      title: 'Why Sub-Dollar HTTP 402 Needs Off-Chain Signed Bar Tabs',
+      unlocked: true,
+      body: 'Stripe charges 2.9% + $0.30. Standard x402 waits ~5s per call. Tab402 settles 100 calls in 1 W-address TX.',
+      ts: new Date().toISOString(),
+    }),
+  },
 };
+
+function listEndpoints() {
+  return Object.entries(GATED_ROUTES).map(([route, r]) => ({
+    route,
+    id: r.id,
+    name: r.name,
+    category: r.category,
+    desc: r.desc,
+    priceStroops: r.priceStroops.toString(),
+    partnerBps: r.partnerBps ?? 1500,
+  }));
+}
+
+function getSeededReceipts() {
+  const dep = loadDeployment();
+  const list = [...receiptLedger];
+  if (dep?.sampleTab1 && !list.some((r) => r.closeTxHash === dep.transactions?.closeTab)) {
+    list.push({
+      tabId: dep.sampleTab1.tabId,
+      wAddress: dep.sampleTab1.wAddress,
+      openTxHash: dep.transactions?.openTab || '',
+      closeTxHash: dep.transactions?.closeTab || '',
+      ledger: dep.sampleTab1.closeLedger || 0,
+      callsSettled: dep.sampleTab1.calls || 20,
+      depositStroops: dep.sampleTab1.depositStroops || '10000000',
+      spentStroops: dep.sampleTab1.spentStroops || '2000000',
+      payeePayoutStroops: dep.sampleTab1.payeePayoutStroops || '1700000',
+      partnerPayoutStroops: dep.sampleTab1.partnerPayoutStroops || '300000',
+      payerRefundStroops: dep.sampleTab1.payerRefundStroops || '8000000',
+      partnerBps: 1500,
+      route: '/api/gated/market-feed',
+      settledAt: dep.deployedAt || new Date().toISOString(),
+      source: 'recorded',
+    });
+  }
+  return list;
+}
 
 function json(res, status, data, extraHeaders = {}) {
   const body = JSON.stringify(data);
@@ -229,6 +283,23 @@ export async function handleRequest(req, res) {
       });
       const tabRec = tabStore.get(openRes.tabId);
       if (tabRec) tabRec.status = 'closed';
+      receiptLedger.unshift({
+        tabId: openRes.tabId,
+        wAddress: openRes.wAddress,
+        openTxHash: openRes.txHash,
+        closeTxHash: closeRes.txHash,
+        ledger: closeRes.ledger,
+        callsSettled: callsCount,
+        depositStroops: depositStroops.toString(),
+        spentStroops: closeRes.receipt.spentStroops,
+        payeePayoutStroops: closeRes.receipt.payeePayoutStroops,
+        partnerPayoutStroops: closeRes.receipt.partnerPayoutStroops,
+        payerRefundStroops: closeRes.receipt.payerRefundStroops,
+        partnerBps,
+        route: '/api/gated/market-feed',
+        settledAt: new Date().toISOString(),
+        source: 'live-race',
+      });
 
       // Standard x402 requires 1 full ledger confirmation per call (using real measured openRes.latencyMs)
       const standardPerCallMs = Math.max(4500, openRes.latencyMs);
@@ -257,6 +328,276 @@ export async function handleRequest(req, res) {
           speedupFactor: speedup,
         },
         sampleCalls: callLogs.slice(0, 5).concat(callLogs.slice(-2)),
+      });
+    } catch (err) {
+      return json(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // 3b. Real Working Session Workflow: Endpoints + Open Tab -> Call Paid API -> Close & Refund
+  if (req.method === 'GET' && pathname === '/api/tabs') {
+    const activeTabs = Array.from(tabStore.values()).map((t) => ({
+      tabId: t.tabId,
+      wAddress: t.wAddress || '',
+      depositStroops: t.depositStroops,
+      spentStroops: t.spentStroops,
+      remainingStroops: (BigInt(t.depositStroops) - BigInt(t.spentStroops)).toString(),
+      nonce: t.nonce,
+      partnerBps: t.partnerBps ?? 1500,
+      status: t.status,
+      openTxHash: t.openTxHash || '',
+      openLedger: t.openLedger || 0,
+      route: t.route || '/api/gated/market-feed',
+      callLog: (t.callLog || []).slice(-12),
+      events: t.events || [],
+    }));
+    return json(res, 200, {
+      ok: true,
+      endpoints: listEndpoints(),
+      activeTabs,
+      receipts: getSeededReceipts(),
+    });
+  }
+
+  if (req.method === 'POST' && pathname === '/api/endpoints') {
+    try {
+      const body = await readJsonBody(req);
+      const slug = String(body.slug || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9-]/g, '')
+        .slice(0, 32);
+      if (!slug) return json(res, 400, { ok: false, error: 'Provide a valid endpoint slug (letters, numbers, hyphens)' });
+      const priceUsd = Math.min(1.0, Math.max(0.005, Number(body.priceUsd || 0.01)));
+      const priceStroops = BigInt(Math.round(priceUsd * 1e7));
+      const partnerBps = Math.min(5000, Math.max(0, Math.round(Number(body.partnerBps ?? 1500))));
+      const route = `/api/gated/${slug}`;
+      GATED_ROUTES[route] = {
+        id: slug,
+        name: String(body.name || `Custom ${slug}`).slice(0, 60),
+        category: String(body.category || 'Custom API').slice(0, 28),
+        desc: String(body.desc || 'Live HTTP 402 pay-per-call endpoint configured in Tab402 Workbench.').slice(0, 120),
+        priceStroops,
+        partnerBps,
+        payload: () => ({
+          endpoint: route,
+          unlocked: true,
+          billedUsd: priceUsd.toFixed(3),
+          partnerSplitPct: (partnerBps / 100).toFixed(1) + '%',
+          ts: new Date().toISOString(),
+        }),
+      };
+      return json(res, 200, { ok: true, endpoint: listEndpoints().find((e) => e.route === route), endpoints: listEndpoints() });
+    } catch (err) {
+      return json(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/tabs/open') {
+    try {
+      const body = await readJsonBody(req);
+      const depositUsd = Math.min(5.0, Math.max(0.25, Number(body.depositUsd || 1.0)));
+      const depositStroops = BigInt(Math.round(depositUsd * 1e7));
+      const partnerBps = Math.min(5000, Math.max(0, Math.round(Number(body.partnerBps ?? 1500))));
+      const route = GATED_ROUTES[body.route] ? body.route : '/api/gated/market-feed';
+      const cfg = getConfig();
+      if (!cfg.hasLiveSigner || !cfg.contractId) {
+        return json(res, 503, { ok: false, error: 'Live Testnet signer not configured' });
+      }
+
+      const openRes = await openTabOnChain({ depositStroops, partnerBps, ttlSecs: 3600 });
+      const rec = {
+        tabId: openRes.tabId,
+        wAddress: openRes.wAddress,
+        payerPubKeyHex: Buffer.from(cfg.payerKp.rawPublicKey()).toString('hex'),
+        depositStroops: depositStroops.toString(),
+        spentStroops: '0',
+        nonce: 0,
+        partnerBps,
+        route,
+        status: 'open',
+        openTxHash: openRes.txHash,
+        openLedger: openRes.ledger,
+        openLatencyMs: openRes.latencyMs,
+        latestVoucher: null,
+        callLog: [],
+        events: [
+          {
+            step: 'TabOpened',
+            detail: `$${depositUsd.toFixed(2)} locked at ${openRes.wAddress.slice(0, 10)}...`,
+            txHash: openRes.txHash,
+            ledger: openRes.ledger,
+            ts: new Date().toISOString(),
+          },
+        ],
+      };
+      tabStore.set(openRes.tabId, rec);
+      return json(res, 200, {
+        ok: true,
+        tab: {
+          ...rec,
+          remainingStroops: rec.depositStroops,
+        },
+      });
+    } catch (err) {
+      return json(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/tabs/call') {
+    try {
+      const body = await readJsonBody(req);
+      const tabId = Number(body.tabId);
+      const tab = tabStore.get(tabId);
+      if (!tab) return json(res, 404, { ok: false, error: `Tab #${tabId} not found. Open a tab first.` });
+      if (tab.status !== 'open') return json(res, 400, { ok: false, error: `Tab #${tabId} is already ${tab.status}.` });
+
+      const routeKey = GATED_ROUTES[body.route] ? body.route : (tab.route || '/api/gated/market-feed');
+      const route = GATED_ROUTES[routeKey];
+      const count = Math.min(25, Math.max(1, Math.round(Number(body.count || 1))));
+      const cfg = getConfig();
+      if (!cfg.hasLiveSigner) return json(res, 503, { ok: false, error: 'Live Testnet signer not configured' });
+
+      const results = [];
+      const tStart = performance.now();
+      for (let i = 0; i < count; i++) {
+        const nextNonce = tab.nonce + 1;
+        const nextSpent = BigInt(tab.spentStroops) + route.priceStroops;
+        if (nextSpent > BigInt(tab.depositStroops)) {
+          return json(res, 402, {
+            ok: false,
+            code: 'EXCEEDS_DEPOSIT',
+            error: `Tab deposit cap ($${(Number(tab.depositStroops) / 1e7).toFixed(2)}) reached. Close tab or open a new one.`,
+          });
+        }
+        const v = signVoucher({
+          keypair: cfg.payerKp,
+          tabId: tab.tabId,
+          spentStroops: nextSpent,
+          nonce: nextNonce,
+        });
+        const check = verifyTab402Request({
+          headerValue: JSON.stringify(v),
+          priceStroops: route.priceStroops,
+          tabStore,
+          contractId: cfg.contractId,
+        });
+        if (!check.ok) {
+          return json(res, 402, { ok: false, code: check.code, error: check.error });
+        }
+        const payload = route.payload();
+        const entry = {
+          nonce: nextNonce,
+          route: routeKey,
+          priceStroops: route.priceStroops.toString(),
+          spentStroops: nextSpent.toString(),
+          verifyMs: check.verifyMs,
+          digestShort: v.digestHex.slice(0, 14),
+          payload,
+          ts: new Date().toISOString(),
+        };
+        tab.callLog = tab.callLog || [];
+        tab.callLog.push(entry);
+        results.push(entry);
+      }
+      const totalMs = +(performance.now() - tStart).toFixed(2);
+      tab.events = tab.events || [];
+      tab.events.push({
+        step: count > 1 ? `VoucherSigned × ${count}` : `VoucherSigned #${tab.nonce}`,
+        detail: `${routeKey} · ${totalMs}ms total`,
+        ts: new Date().toISOString(),
+      });
+
+      return json(res, 200, {
+        ok: true,
+        callsExecuted: count,
+        totalMs,
+        lastCall: results[results.length - 1],
+        voucher: tab.latestVoucher,
+        tab: {
+          tabId: tab.tabId,
+          wAddress: tab.wAddress,
+          depositStroops: tab.depositStroops,
+          spentStroops: tab.spentStroops,
+          remainingStroops: (BigInt(tab.depositStroops) - BigInt(tab.spentStroops)).toString(),
+          nonce: tab.nonce,
+          partnerBps: tab.partnerBps ?? 1500,
+          status: tab.status,
+          openTxHash: tab.openTxHash,
+          openLedger: tab.openLedger,
+          route: routeKey,
+          callLog: tab.callLog.slice(-12),
+          events: tab.events,
+        },
+      });
+    } catch (err) {
+      return json(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/tabs/close') {
+    try {
+      const body = await readJsonBody(req);
+      const tabId = Number(body.tabId);
+      const tab = tabStore.get(tabId);
+      if (!tab) return json(res, 404, { ok: false, error: `Tab #${tabId} not found.` });
+      if (tab.status !== 'open') return json(res, 400, { ok: false, error: `Tab #${tabId} is already ${tab.status}.` });
+
+      const cfg = getConfig();
+      if (!cfg.hasLiveSigner) return json(res, 503, { ok: false, error: 'Live Testnet signer not configured' });
+
+      // If user closes before making any paid calls, sign a 0-spend nonce=1 voucher for 100% refund
+      const voucher = tab.latestVoucher || signVoucher({
+        keypair: cfg.payerKp,
+        tabId: tab.tabId,
+        spentStroops: 0n,
+        nonce: 1,
+      });
+
+      const closeRes = await closeTabOnChain({
+        tabId: tab.tabId,
+        spentStroops: BigInt(voucher.spentStroops),
+        nonce: voucher.nonce,
+        signatureHex: voucher.signatureHex,
+      });
+
+      tab.status = 'closed';
+      tab.closeTxHash = closeRes.txHash;
+      tab.closeLedger = closeRes.ledger;
+      tab.events = tab.events || [];
+      tab.events.push(
+        { step: 'TabClosed', detail: `Settled on ledger #${closeRes.ledger}`, txHash: closeRes.txHash, ts: new Date().toISOString() },
+        { step: 'SplitSettled', detail: `Payee +$${(Number(closeRes.receipt.payeePayoutStroops) / 1e7).toFixed(2)} · Partner +$${(Number(closeRes.receipt.partnerPayoutStroops) / 1e7).toFixed(2)}`, ts: new Date().toISOString() },
+        { step: 'ChangeRefunded', detail: `+$${(Number(closeRes.receipt.payerRefundStroops) / 1e7).toFixed(2)} back to payer`, ts: new Date().toISOString() }
+      );
+
+      const settledRecord = {
+        tabId: tab.tabId,
+        wAddress: tab.wAddress,
+        openTxHash: tab.openTxHash,
+        closeTxHash: closeRes.txHash,
+        ledger: closeRes.ledger,
+        callsSettled: closeRes.receipt.callsSettled,
+        depositStroops: tab.depositStroops,
+        spentStroops: closeRes.receipt.spentStroops,
+        payeePayoutStroops: closeRes.receipt.payeePayoutStroops,
+        partnerPayoutStroops: closeRes.receipt.partnerPayoutStroops,
+        payerRefundStroops: closeRes.receipt.payerRefundStroops,
+        partnerBps: tab.partnerBps ?? 1500,
+        route: tab.route || '/api/gated/market-feed',
+        settledAt: new Date().toISOString(),
+        source: 'workbench',
+        events: tab.events,
+      };
+      receiptLedger.unshift(settledRecord);
+
+      return json(res, 200, {
+        ok: true,
+        closeTxHash: closeRes.txHash,
+        closeLedger: closeRes.ledger,
+        closeLatencyMs: closeRes.latencyMs,
+        receipt: closeRes.receipt,
+        settledRecord,
+        receipts: getSeededReceipts(),
       });
     } catch (err) {
       return json(res, 500, { ok: false, error: err.message });
