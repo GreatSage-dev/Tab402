@@ -8,7 +8,7 @@
   },
   "description": "Turn 5-second Stellar x402 API payments into 20ms signed tabs that settle 100 calls in 1 W-address transaction and refund unused USDC.",
   "scripts": {
-    "dev": "node server.mjs",
+    "dev": "node lib/server.mjs",
     "deploy:testnet": "node scripts/deploy-testnet.mjs",
     "test": "npm run test:contract && npm run test:unit && npm run test:http",
     "test:contract": "node scripts/test-contract.mjs",

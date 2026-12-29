@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { Keypair } from '@stellar/stellar-sdk';
-import { handleRequest, tabStore } from '../server.mjs';
+import { handleRequest, tabStore } from '../lib/server.mjs';
 import { signVoucher } from '../lib/tab402.mjs';
 
 test('HTTP 402 middleware enforces payment required and unlocks on valid Ed25519 voucher', async () => {
