@@ -22,7 +22,7 @@
       --color-soft: #f3f2ee;
       --color-pill: #eceae3;
       --color-pill-edge: #e2dfd6;
-      --color-line: #e8e6de;
+      --color-line: #eae8e0;
       --color-ink: #16181a;
       --color-body: #4e5259;
       --color-muted: #6d727a;
@@ -38,8 +38,7 @@
       --crimson: #dc2626;
       --crimson-soft: #fee2e2;
 
-      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -14px rgba(15, 23, 42, 0.08);
-
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 12px 28px -16px rgba(15, 23, 42, 0.08);
       --ease-spring: linear(
         0, 0.0259, 0.0889, 0.1743, 0.2759, 0.3759, 0.4733, 0.5644, 0.6468, 0.7196,
         0.7851, 0.8376, 0.8811, 0.9163, 0.9443, 0.9659, 0.9823, 0.9948, 1.0032, 1.0087,
@@ -70,7 +69,7 @@
       --sky-soft: rgba(56, 189, 248, 0.16);
       --crimson: #f87171;
       --crimson-soft: rgba(248, 113, 113, 0.16);
-      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 26px -14px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 28px -16px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -85,21 +84,21 @@
     }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
-    /* Subtle Landing-Page Gradient Continuity */
+    /* Ambient Curated Washes (Matches Landing Page) */
     .wash-glacier {
-      background: radial-gradient(circle at 12% 10%, rgba(255,255,255,0.75), transparent 52%),
+      background: radial-gradient(circle at 12% 10%, rgba(255,255,255,0.78), transparent 52%),
                   linear-gradient(135deg, #e7faf3 0%, #d2f3ea 52%, #e0f2fe 100%);
     }
     .wash-apricot {
-      background: radial-gradient(circle at 86% 12%, rgba(255,255,255,0.72), transparent 52%),
+      background: radial-gradient(circle at 86% 12%, rgba(255,255,255,0.75), transparent 52%),
                   linear-gradient(135deg, #fff6e8 0%, #fde8c3 52%, #fce0d1 100%);
     }
     .wash-sage {
-      background: radial-gradient(circle at 16% 12%, rgba(255,255,255,0.76), transparent 52%),
+      background: radial-gradient(circle at 16% 12%, rgba(255,255,255,0.78), transparent 52%),
                   linear-gradient(135deg, #eefdf4 0%, #d4f6e0 52%, #e1f4fe 100%);
     }
     .wash-sky {
-      background: radial-gradient(circle at 82% 14%, rgba(255,255,255,0.76), transparent 52%),
+      background: radial-gradient(circle at 82% 14%, rgba(255,255,255,0.78), transparent 52%),
                   linear-gradient(135deg, #eff6ff 0%, #d7ecff 52%, #e7faf3 100%);
     }
     [data-theme="dark"] .wash-glacier { background: linear-gradient(135deg, #0b2620 0%, #0e322b 52%, #0d2132 100%); }
@@ -110,20 +109,20 @@
     .grain {
       position: absolute;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
       background-size: 220px 220px;
       mix-blend-mode: soft-light;
       pointer-events: none;
     }
 
-    /* Layout Shell */
+    /* Shell */
     .shell {
       display: grid;
-      grid-template-columns: 244px minmax(0, 1fr);
+      grid-template-columns: 240px minmax(0, 1fr);
       min-height: 100vh;
     }
     aside {
-      padding: 24px 16px;
+      padding: 26px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -137,7 +136,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 10px 26px;
+      padding: 4px 10px 28px;
       color: var(--color-ink);
       text-decoration: none;
       font-family: var(--font-display);
@@ -204,14 +203,14 @@
       max-width: 1160px;
       width: 100%;
       min-width: 0;
-      padding: 28px 40px 84px;
+      padding: 32px 44px 88px;
     }
 
-    /* Ambient Hero Strip (Curated Landing Palette Carried Subtly Into Dashboard) */
+    /* Ambient Banner */
     .workspace-banner {
       position: relative;
       border-radius: 24px;
-      padding: 24px 28px;
+      padding: 26px 30px;
       overflow: hidden;
       display: flex;
       justify-content: space-between;
@@ -224,12 +223,12 @@
     .banner-copy { position: relative; z-index: 2; }
     .banner-copy h1 {
       font-family: var(--font-display);
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 500;
       line-height: 1.15;
       letter-spacing: -0.015em;
     }
-    .banner-copy p { color: var(--color-body); font-size: 15px; margin-top: 4px; max-width: 600px; }
+    .banner-copy p { color: var(--color-body); font-size: 15px; margin-top: 5px; max-width: 580px; }
     .banner-meta {
       position: relative;
       z-index: 2;
@@ -244,31 +243,31 @@
       gap: 7px;
       padding: 7px 14px;
       border-radius: 99px;
-      background: color-mix(in oklab, var(--color-surface) 86%, transparent);
+      background: color-mix(in oklab, var(--color-surface) 88%, transparent);
       backdrop-filter: blur(10px);
       font-size: 13px;
       font-weight: 500;
       color: var(--color-ink);
     }
 
-    /* Clean Open-Ground Live Strip */
+    /* Top Live Balances */
     .metrics {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
+      gap: 16px;
+      margin-bottom: 30px;
     }
     .metric-card {
       background: var(--color-surface);
-      border-radius: 18px;
-      padding: 18px 20px;
+      border-radius: 20px;
+      padding: 20px 22px;
       box-shadow: var(--card-shadow);
       min-width: 0;
     }
     .m-label { font-size: 13px; color: var(--color-muted); }
     .m-val {
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 500;
       margin-top: 4px;
       font-variant-numeric: tabular-nums;
@@ -278,38 +277,45 @@
 
     /* Views */
     .view { display: none; }
-    .view.active { display: block; animation: fadeUp 240ms ease both; }
+    .view.active { display: block; animation: fadeUp 220ms ease both; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
     /* Borderless Layered Cards */
     .surface-card {
       background: var(--color-surface);
-      border-radius: 22px;
-      padding: 26px;
+      border-radius: 24px;
+      padding: 28px 30px;
       box-shadow: var(--card-shadow);
       min-width: 0;
     }
-    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 20px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 22px; align-items: start; }
     .grid-eq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 
-    .card-head {
+    .section-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 16px;
       flex-wrap: wrap;
+      margin-bottom: 18px;
     }
-    .card-head h2 {
+    .section-bar h2 {
       font-family: var(--font-display);
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 500;
       letter-spacing: -0.01em;
     }
-    .card-head p { font-size: 14px; color: var(--color-muted); margin-top: 2px; }
+    .section-bar p { font-size: 14px; color: var(--color-muted); margin-top: 2px; }
 
-    /* Soft Tinted Badges */
+    /* Collapsible New Endpoint Drawer */
+    .drawer {
+      display: none;
+      margin-bottom: 22px;
+    }
+    .drawer.open { display: block; animation: fadeUp 220ms ease both; }
+
+    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -333,50 +339,50 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      height: 42px;
-      padding: 0 20px;
+      height: 40px;
+      padding: 0 18px;
       border-radius: 99px;
       border: none;
       background: var(--color-ink);
       color: var(--color-page);
       font-family: var(--font-sans);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
       transition: opacity 160ms ease, transform 140ms var(--ease-spring);
     }
     .btn-primary:active { transform: scale(0.97); }
-    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary:disabled { opacity: 0.42; cursor: not-allowed; }
 
     .btn-accent {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      height: 42px;
-      padding: 0 20px;
+      height: 40px;
+      padding: 0 18px;
       border-radius: 99px;
       border: none;
       background: linear-gradient(135deg, #059669 0%, #0f766e 100%);
       color: #ffffff;
       font-family: var(--font-sans);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
       transition: opacity 160ms ease, transform 140ms var(--ease-spring);
     }
     .btn-accent:active { transform: scale(0.97); }
-    .btn-accent:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-accent:disabled { opacity: 0.42; cursor: not-allowed; }
 
     .btn-soft {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      height: 38px;
-      padding: 0 15px;
+      height: 40px;
+      padding: 0 16px;
       border-radius: 99px;
       border: none;
       background: var(--color-soft);
@@ -390,13 +396,12 @@
     }
     .btn-soft.danger { background: var(--crimson-soft); color: var(--crimson); }
     .btn-soft:active { transform: scale(0.97); }
-    .btn-soft:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-soft:disabled { opacity: 0.42; cursor: not-allowed; }
 
     @media (hover: hover) {
       .nav-btn:hover:not(.active) { background: var(--color-soft); color: var(--color-ink); }
       .btn-primary:hover:not(:disabled), .btn-accent:hover:not(:disabled) { opacity: 0.88; }
       .btn-soft:hover:not(:disabled) { background: var(--color-pill); }
-      .btn-soft.danger:hover:not(:disabled) { filter: brightness(0.96); }
     }
     :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 
@@ -404,7 +409,7 @@
     .field label { font-size: 13px; color: var(--color-body); font-weight: 500; }
     .input, select.input {
       width: 100%;
-      height: 40px;
+      height: 42px;
       padding: 0 14px;
       border-radius: 12px;
       border: 1px solid var(--color-line);
@@ -426,15 +431,15 @@
       border: none;
       background: transparent;
       color: var(--color-body);
-      height: 32px;
-      padding: 0 13px;
+      height: 34px;
+      padding: 0 14px;
       border-radius: 99px;
       font-family: var(--font-sans);
       font-size: 13.5px;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
-      transition: background-color 220ms ease, color 180ms ease;
+      transition: background-color 200ms ease, color 180ms ease;
     }
     .seg button.active {
       background: var(--color-surface);
@@ -442,20 +447,21 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
 
-    /* Endpoint Cards */
+    /* Endpoint Cards (Airy 3-Col Grid Like Landing Page) */
     .ep-card {
       background: var(--color-surface);
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 22px;
+      padding: 24px;
       box-shadow: var(--card-shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
+      transition: transform 220ms var(--ease-spring);
     }
-    .ep-card.selected { box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--emerald) 42%, transparent), var(--card-shadow); }
-    .ep-meta { display: flex; gap: 16px; padding-top: 4px; }
-    .ep-stat-v { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+    .ep-card.selected { box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--emerald) 40%, transparent), var(--card-shadow); }
+    .ep-meta { display: flex; gap: 18px; padding-top: 4px; }
+    .ep-stat-v { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
     .ep-stat-k { font-size: 12px; color: var(--color-muted); }
 
     /* Progress & Split Bars */
@@ -480,8 +486,8 @@
     }
 
     /* Ledger Rows */
-    .ledger-rows { display: grid; gap: 10px; }
-    .l-row { display: flex; align-items: baseline; gap: 8px; font-size: 13px; min-width: 0; }
+    .ledger-rows { display: grid; gap: 11px; }
+    .l-row { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; min-width: 0; }
     .l-k { color: var(--color-body); white-space: nowrap; }
     .l-dots { flex: 1; min-width: 10px; border-bottom: 1px dotted var(--color-pill-edge); transform: translateY(-3px); }
     .l-v { color: var(--color-ink); text-align: right; overflow-wrap: anywhere; }
@@ -490,17 +496,17 @@
     .l-v a { color: var(--teal); text-decoration: none; font-weight: 500; }
     .l-v a:hover { text-decoration: underline; }
 
-    /* Stepper Indicator */
+    /* Stepper */
     .steps-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 14px;
+      margin-bottom: 22px;
     }
     .step-pill {
       background: var(--color-surface);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 18px;
+      padding: 15px 18px;
       box-shadow: var(--card-shadow);
       display: flex;
       align-items: center;
@@ -522,14 +528,35 @@
     }
     .step-pill.done .step-num { background: var(--emerald-soft); color: var(--emerald); }
     .step-pill.live .step-num { background: var(--color-ink); color: var(--color-page); }
-    .step-title { font-weight: 500; font-size: 14px; }
-    .step-sub { font-size: 12px; color: var(--color-muted); }
+    .step-title { font-weight: 500; font-size: 14.5px; }
+    .step-sub { font-size: 12.5px; color: var(--color-muted); }
 
-    /* Call Log Stream */
+    /* Single-Row Action Bar */
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Split Inside Wide Workbench Card */
+    .wb-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .wb-receipt-box {
+      background: var(--color-page);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    /* Call Stream */
     .call-stream {
       display: grid;
       gap: 8px;
-      max-height: 260px;
+      max-height: 240px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -544,7 +571,7 @@
       font-size: 13px;
     }
 
-    /* Dark Terminal Panel (Novera Events Craft) */
+    /* Terminal & Code */
     pre.dark-wire {
       background: #141619;
       color: #e5e7eb;
@@ -567,8 +594,8 @@
       color: var(--color-ink);
     }
 
-    /* Numbered Timeline */
-    .ev-list { display: grid; gap: 12px; }
+    /* Timeline */
+    .ev-list { display: grid; gap: 13px; }
     .ev-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13.5px; }
     .ev-idx {
       width: 22px;
@@ -585,19 +612,19 @@
       margin-top: 1px;
     }
 
-    /* Receipts Table */
+    /* Receipts */
     .receipt-row {
       display: grid;
       grid-template-columns: 1.2fr 0.7fr 1.1fr 0.8fr 0.8fr;
       align-items: center;
       gap: 12px;
-      padding: 16px 0;
+      padding: 18px 0;
       border-bottom: 1px solid var(--color-line);
       font-size: 14px;
     }
     .receipt-row:last-child { border-bottom: none; }
 
-    /* Notice Banner */
+    /* Notice */
     .notice {
       margin-top: 16px;
       padding: 13px 16px;
@@ -632,7 +659,7 @@
       }
       main { padding: 18px 18px 64px; }
       .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-2, .grid-eq, .grid-3, .steps-row { grid-template-columns: minmax(0, 1fr); }
+      .grid-2, .grid-eq, .grid-3, .steps-row, .wb-split { grid-template-columns: minmax(0, 1fr); }
       .receipt-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -704,11 +731,11 @@
         <div class="grain"></div>
         <div class="banner-copy">
           <h1 id="viewTitle">Gated endpoints</h1>
-          <p id="viewSub">Configure real HTTP 402 pay-per-call routes, set your penny price &amp; partner split, and launch live tabs.</p>
+          <p id="viewSub">Real HTTP 402 pay-per-call routes running on Stellar Protocol 30 Testnet.</p>
         </div>
         <div class="banner-meta">
-          <span class="status-chip"><span class="dot"></span><span id="activeTabPill">No open tab yet</span></span>
-          <button class="btn-primary" style="height:36px;padding:0 16px;font-size:13.5px;" onclick="switchTab('tab')" type="button">Open live tab</button>
+          <span class="status-chip"><span class="dot"></span><span id="activeTabPill">No open tab</span></span>
+          <button id="bannerCta" class="btn-primary" style="height:36px;padding:0 16px;font-size:13.5px;" onclick="onBannerCta()" type="button">+ New endpoint</button>
         </div>
       </div>
 
@@ -736,63 +763,67 @@
         </div>
       </section>
 
-      <!-- VIEW 1: ENDPOINTS (CREATE & GATE) -->
+      <!-- VIEW 1: ENDPOINTS (AIRY 3-COLUMN GRID + CLEAN COLLAPSIBLE CREATOR DRAWER) -->
       <section id="view-endpoints" class="view active">
-        <div class="grid-2">
-          <div style="display:grid;gap:16px;">
-            <div class="card-head" style="margin-bottom:4px;">
-              <div>
-                <h2>Live HTTP 402 routes</h2>
-                <p>Every route below enforces real Ed25519 bar-tab vouchers before returning data.</p>
-              </div>
-              <span class="badge b-emerald">3+ live routes</span>
-            </div>
-            <div id="endpointsGrid" style="display:grid;gap:14px;"></div>
-          </div>
-
+        <div class="drawer" id="epDrawer">
           <div class="surface-card">
-            <div class="card-head">
+            <div class="section-bar" style="margin-bottom:20px;">
               <div>
-                <h2>Create gated endpoint</h2>
-                <p>Registers a real HTTP 402 route on this server immediately.</p>
+                <h2>Register a live HTTP 402 route</h2>
+                <p>Adds a real pay-per-call endpoint to this server and generates its 4-line middleware.</p>
               </div>
-              <span class="badge b-sky">Live middleware</span>
+              <button class="btn-soft" style="height:34px;padding:0 14px;font-size:13px;" type="button" onclick="toggleEpDrawer(false)">Close</button>
             </div>
-            <form id="createEpForm">
-              <div class="field">
-                <label for="epSlug">Route slug</label>
-                <input id="epSlug" class="input mono" type="text" placeholder="weather-feed" value="dex-quote" required />
-              </div>
-              <div class="field">
-                <label for="epName">Display name</label>
-                <input id="epName" class="input" type="text" placeholder="Real-Time DEX Quote" value="Real-Time DEX Quote" required />
-              </div>
-              <div class="grid-eq" style="gap:12px;">
-                <div class="field">
-                  <label for="epPrice">Price per call (USD)</label>
-                  <input id="epPrice" class="input mono" type="number" step="0.01" min="0.01" max="0.50" value="0.02" required />
+            <div class="grid-eq">
+              <form id="createEpForm">
+                <div class="grid-eq" style="gap:12px;">
+                  <div class="field">
+                    <label for="epSlug">Route slug</label>
+                    <input id="epSlug" class="input mono" type="text" placeholder="dex-quote" value="dex-quote" required />
+                  </div>
+                  <div class="field">
+                    <label for="epName">Display name</label>
+                    <input id="epName" class="input" type="text" placeholder="Real-Time DEX Quote" value="Real-Time DEX Quote" required />
+                  </div>
                 </div>
-                <div class="field">
-                  <label for="epSplit">Partner split (%)</label>
-                  <input id="epSplit" class="input mono" type="number" step="1" min="0" max="50" value="15" required />
+                <div class="grid-eq" style="gap:12px;">
+                  <div class="field">
+                    <label for="epPrice">Price per call (USD)</label>
+                    <input id="epPrice" class="input mono" type="number" step="0.01" min="0.01" max="0.50" value="0.02" required />
+                  </div>
+                  <div class="field">
+                    <label for="epSplit">Partner split (%)</label>
+                    <input id="epSplit" class="input mono" type="number" step="1" min="0" max="50" value="15" required />
+                  </div>
                 </div>
+                <button class="btn-primary" type="submit">Register HTTP 402 route</button>
+                <div class="notice" id="epNotice"></div>
+              </form>
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="font-size:13px;font-weight:500;color:var(--color-body);">Drop-in 4-line middleware</span>
+                  <button class="btn-soft" style="height:28px;padding:0 11px;font-size:12px;" type="button" onclick="copyMiddleware()">Copy</button>
+                </div>
+                <pre class="light-code" id="mwSnippet"></pre>
               </div>
-              <button class="btn-primary" style="width:100%;" type="submit">Register HTTP 402 route</button>
-            </form>
-            <div class="notice" id="epNotice"></div>
-
-            <div style="margin-top:20px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span style="font-size:13px;font-weight:500;color:var(--color-body);">Drop-in 4-line middleware</span>
-                <button class="btn-soft" style="height:28px;padding:0 11px;font-size:12px;" type="button" onclick="copyMiddleware()">Copy</button>
-              </div>
-              <pre class="light-code" id="mwSnippet"></pre>
             </div>
           </div>
         </div>
+
+        <div class="section-bar">
+          <div>
+            <h2>Live HTTP 402 routes</h2>
+            <p>Pick any route to open a tab or probe its live 402 challenge headers.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge b-emerald" id="epCountBadge">3 live routes</span>
+            <button class="btn-soft" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="toggleEpDrawer()">+ New endpoint</button>
+          </div>
+        </div>
+        <div id="endpointsGrid" class="grid-3"></div>
       </section>
 
-      <!-- VIEW 2: ACTIVE TAB (REAL OPEN -> CALL -> CLOSE WORKFLOW + 20-CALL RACE) -->
+      <!-- VIEW 2: ACTIVE TAB (SINGLE FOCAL CARD + CLEAN MODE TOGGLE) -->
       <section id="view-tab" class="view">
         <div class="steps-row">
           <div class="step-pill live" id="step1Pill">
@@ -818,103 +849,116 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <!-- Left: Real Interactive Session Controller -->
-          <div class="surface-card">
-            <div class="card-head">
-              <div>
-                <h2>Live session workbench</h2>
-                <p>Execute each step live against Stellar Protocol 30 Testnet.</p>
-              </div>
-              <span class="badge b-teal" id="tabStatusBadge">Ready to open</span>
+        <div class="surface-card">
+          <div class="section-bar" style="margin-bottom:24px;">
+            <div>
+              <h2 id="wbHeading">Live session workbench</h2>
+              <p id="wbSub">Execute each step live against Stellar Protocol 30 Testnet.</p>
             </div>
-
-            <div class="grid-eq" style="gap:12px;margin-bottom:16px;">
-              <div class="field" style="margin:0;">
-                <label for="tabRouteSel">Target gated route</label>
-                <select id="tabRouteSel" class="input"></select>
-              </div>
-              <div class="field" style="margin:0;">
-                <label for="tabDepositSel">Tab deposit cap</label>
-                <select id="tabDepositSel" class="input mono">
-                  <option value="0.50">$0.50 (50 penny calls)</option>
-                  <option value="1.00" selected>$1.00 (100 penny calls)</option>
-                  <option value="2.00">$2.00 (200 penny calls)</option>
-                </select>
-              </div>
+            <div class="seg" role="tablist" aria-label="Workbench mode">
+              <button type="button" class="active" data-mode="manual" onclick="switchWbMode('manual')">Step-by-step</button>
+              <button type="button" data-mode="race" onclick="switchWbMode('race')">20-call speed race</button>
             </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
-              <button id="openTabBtn" class="btn-primary" type="button" onclick="openRealTab()">1. Open real tab on Testnet</button>
-              <button id="callOneBtn" class="btn-accent" type="button" onclick="callRealApi(1)" disabled>2. Call API (+1)</button>
-              <button id="callBurstBtn" class="btn-soft" type="button" onclick="callRealApi(5)" disabled>Burst +5 calls</button>
-              <button id="closeTabBtn" class="btn-soft" type="button" onclick="closeRealTab()" disabled>3. Close &amp; refund</button>
-            </div>
-
-            <!-- Running Bar-Tab Meter -->
-            <div style="background:var(--color-page);border-radius:16px;padding:18px;margin-bottom:18px;">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-                <span style="font-size:13.5px;color:var(--color-body);">Running bar tab</span>
-                <span class="mono" style="font-size:14px;font-weight:500;" id="tabMeterText">$0.00 / $1.00 · 0 calls</span>
-              </div>
-              <div class="track"><div class="fill-grad" id="tabMeterFill" style="width:0%;"></div></div>
-              <div class="ledger-rows mono" style="margin-top:14px;">
-                <div class="l-row"><span class="l-k">Tab ID &amp; W-address</span><span class="l-dots"></span><span class="l-v" id="tabWAddr">—</span></div>
-                <div class="l-row"><span class="l-k">Open TX</span><span class="l-dots"></span><span class="l-v" id="tabOpenTx">—</span></div>
-                <div class="l-row"><span class="l-k">Unspent refund</span><span class="l-dots"></span><span class="l-v good" id="tabRefundEst">—</span></div>
-              </div>
-            </div>
-
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <span style="font-size:13.5px;font-weight:500;color:var(--color-body);">Live signed call stream</span>
-              <span class="mono" style="font-size:12px;color:var(--color-muted);" id="lastVerifyStat">Waiting for calls</span>
-            </div>
-            <div class="call-stream" id="callStream">
-              <div class="call-item" style="color:var(--color-muted);">Open a tab above to fire real HTTP 402 calls and unlock live JSON payloads.</div>
-            </div>
-            <div class="notice" id="tabNotice"></div>
           </div>
 
-          <!-- Right: 1-Click 20-Call Race Benchmark vs Standard x402 -->
-          <div class="surface-card">
-            <div class="card-head">
+          <!-- MODE A: MANUAL STEP-BY-STEP -->
+          <div id="wb-manual">
+            <div class="wb-split">
               <div>
-                <h2>20-call speed benchmark</h2>
-                <p>One-click full lifecycle race vs. standard per-call x402.</p>
-              </div>
-              <span class="badge b-amber" id="raceSpeedBadge">~700x faster</span>
-            </div>
-            <div class="seg" style="margin-bottom:16px;" role="group" aria-label="Race calls">
-              <button type="button" data-calls="10" onclick="pickCalls(10)">10 calls</button>
-              <button type="button" class="active" data-calls="20" onclick="pickCalls(20)">20 calls</button>
-              <button type="button" data-calls="40" onclick="pickCalls(40)">40 calls</button>
-            </div>
-            <button id="raceBtn" class="btn-primary" style="width:100%;margin-bottom:18px;" type="button">Run automated 20-call race on Testnet</button>
-
-            <div style="display:grid;gap:14px;">
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;">
-                  <span>Tab402 signed bar tab</span>
-                  <span class="mono" style="color:var(--emerald);font-weight:500;" id="fastTime">Ready</span>
+                <div class="field">
+                  <label for="tabRouteSel">Target gated route</label>
+                  <select id="tabRouteSel" class="input"></select>
                 </div>
-                <div class="track"><div class="fill-grad" id="fastBar" style="width:0%;"></div></div>
-              </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;">
-                  <span>Standard per-call x402</span>
-                  <span class="mono" style="color:var(--crimson);font-weight:500;" id="slowTime">~104.0 s</span>
+                <div class="field" style="margin-bottom:20px;">
+                  <label for="tabDepositSel">Tab deposit cap</label>
+                  <select id="tabDepositSel" class="input mono">
+                    <option value="0.50">$0.50 (50 penny calls)</option>
+                    <option value="1.00" selected>$1.00 (100 penny calls)</option>
+                    <option value="2.00">$2.00 (200 penny calls)</option>
+                  </select>
                 </div>
-                <div class="track"><div class="fill-amber" id="slowBar" style="width:18%;"></div></div>
+
+                <div class="action-row" style="margin-bottom:22px;">
+                  <button id="openTabBtn" class="btn-primary" type="button" onclick="openRealTab()">Open tab</button>
+                  <button id="callOneBtn" class="btn-accent" type="button" onclick="callRealApi(1)" disabled>Call API (+1)</button>
+                  <button id="callBurstBtn" class="btn-soft" type="button" onclick="callRealApi(5)" disabled>Burst +5</button>
+                  <button id="closeTabBtn" class="btn-soft" type="button" onclick="closeRealTab()" disabled>Close &amp; refund</button>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span style="font-size:13.5px;font-weight:500;color:var(--color-body);">Live signed call stream</span>
+                  <span class="mono" style="font-size:12px;color:var(--color-muted);" id="lastVerifyStat">Waiting for calls</span>
+                </div>
+                <div class="call-stream" id="callStream">
+                  <div class="call-item" style="color:var(--color-muted);">Click "Open tab" to fund a real Protocol 30 W-address and unlock paid calls in &lt;1ms.</div>
+                </div>
+                <div class="notice" id="tabNotice"></div>
+              </div>
+
+              <div class="wb-receipt-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                  <span style="font-family:var(--font-display);font-size:18px;font-weight:500;">Running bar tab</span>
+                  <span class="badge b-neutral" id="tabStatusBadge">Ready</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+                  <span style="font-size:13px;color:var(--color-muted);">Deposit used</span>
+                  <span class="mono" style="font-size:14px;font-weight:500;" id="tabMeterText">$0.00 / $1.00 · 0 calls</span>
+                </div>
+                <div class="track" style="margin-bottom:20px;"><div class="fill-grad" id="tabMeterFill" style="width:0%;"></div></div>
+                <div class="ledger-rows mono">
+                  <div class="l-row"><span class="l-k">Tab &amp; W-address</span><span class="l-dots"></span><span class="l-v" id="tabWAddr">—</span></div>
+                  <div class="l-row"><span class="l-k">Open TX</span><span class="l-dots"></span><span class="l-v" id="tabOpenTx">—</span></div>
+                  <div class="l-row"><span class="l-k">Partner split</span><span class="l-dots"></span><span class="l-v">15% atomic</span></div>
+                  <div class="l-row"><span class="l-k">Unspent refund</span><span class="l-dots"></span><span class="l-v good" id="tabRefundEst">—</span></div>
+                </div>
               </div>
             </div>
+          </div>
 
-            <div class="ledger-rows mono" style="margin-top:18px;padding-top:16px;border-top:1px dashed var(--color-pill-edge);">
-              <div class="l-row"><span class="l-k">Payee (85%)</span><span class="l-dots"></span><span class="l-v good" id="fastPayee">—</span></div>
-              <div class="l-row"><span class="l-k">Partner (15%)</span><span class="l-dots"></span><span class="l-v good" id="fastPartner">—</span></div>
-              <div class="l-row"><span class="l-k">Auto-refund</span><span class="l-dots"></span><span class="l-v" id="fastRefund">—</span></div>
-              <div class="l-row"><span class="l-k">On-chain TXs</span><span class="l-dots"></span><span class="l-v good" id="fastTxs">—</span></div>
+          <!-- MODE B: AUTOMATED 20-CALL RACE -->
+          <div id="wb-race" style="display:none;">
+            <div class="wb-split">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+                  <div class="seg" role="group" aria-label="Race calls">
+                    <button type="button" data-calls="10" onclick="pickCalls(10)">10 calls · $0.10</button>
+                    <button type="button" class="active" data-calls="20" onclick="pickCalls(20)">20 calls · $0.20</button>
+                    <button type="button" data-calls="40" onclick="pickCalls(40)">40 calls · $0.40</button>
+                  </div>
+                  <span class="badge b-amber" id="raceSpeedBadge">~700x faster</span>
+                </div>
+
+                <button id="raceBtn" class="btn-primary" style="margin-bottom:24px;" type="button">Run automated race on Testnet</button>
+
+                <div style="display:grid;gap:18px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px;">
+                      <span>Tab402 signed bar tab</span>
+                      <span class="mono" style="color:var(--emerald);font-weight:500;" id="fastTime">Ready</span>
+                    </div>
+                    <div class="track"><div class="fill-grad" id="fastBar" style="width:0%;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px;">
+                      <span>Standard per-call x402</span>
+                      <span class="mono" style="color:var(--crimson);font-weight:500;" id="slowTime">~104.0 s</span>
+                    </div>
+                    <div class="track"><div class="fill-amber" id="slowBar" style="width:18%;"></div></div>
+                  </div>
+                </div>
+                <div class="notice" id="raceNotice"></div>
+              </div>
+
+              <div class="wb-receipt-box">
+                <div style="font-family:var(--font-display);font-size:18px;font-weight:500;margin-bottom:16px;">Settlement receipt</div>
+                <div class="ledger-rows mono">
+                  <div class="l-row"><span class="l-k">Payee (85%)</span><span class="l-dots"></span><span class="l-v good" id="fastPayee">—</span></div>
+                  <div class="l-row"><span class="l-k">Partner (15%)</span><span class="l-dots"></span><span class="l-v good" id="fastPartner">—</span></div>
+                  <div class="l-row"><span class="l-k">Auto-refund</span><span class="l-dots"></span><span class="l-v" id="fastRefund">—</span></div>
+                  <div class="l-row"><span class="l-k">On-chain TX</span><span class="l-dots"></span><span class="l-v good" id="fastTxs">—</span></div>
+                </div>
+              </div>
             </div>
-            <div class="notice" id="raceNotice"></div>
           </div>
         </div>
       </section>
@@ -923,7 +967,7 @@
       <section id="view-budget" class="view">
         <div class="grid-2">
           <div class="surface-card">
-            <div class="card-head">
+            <div class="section-bar">
               <div>
                 <h2>Tab budget &amp; revenue split</h2>
                 <p>Integer basis-point math verified on-chain so every stroop balances.</p>
@@ -932,19 +976,19 @@
             </div>
 
             <div class="grid-eq" style="gap:12px;margin-bottom:22px;">
-              <div style="background:var(--color-page);border-radius:14px;padding:14px 16px;">
+              <div style="background:var(--color-page);border-radius:14px;padding:15px 16px;">
                 <div class="ep-stat-k">Deposit cap</div>
                 <div class="ep-stat-v mono" id="bCap">$1.00</div>
               </div>
-              <div style="background:var(--color-page);border-radius:14px;padding:14px 16px;">
+              <div style="background:var(--color-page);border-radius:14px;padding:15px 16px;">
                 <div class="ep-stat-k">Spent in session</div>
                 <div class="ep-stat-v mono" id="bSpent">$0.20</div>
               </div>
-              <div style="background:var(--color-page);border-radius:14px;padding:14px 16px;">
+              <div style="background:var(--color-page);border-radius:14px;padding:15px 16px;">
                 <div class="ep-stat-k">Partner split</div>
                 <div class="ep-stat-v mono" id="bSplitPct">15%</div>
               </div>
-              <div style="background:var(--color-page);border-radius:14px;padding:14px 16px;">
+              <div style="background:var(--color-page);border-radius:14px;padding:15px 16px;">
                 <div class="ep-stat-k">Timeout hatch</div>
                 <div class="ep-stat-v mono">3,600 s</div>
               </div>
@@ -967,13 +1011,13 @@
               </div>
             </div>
 
-            <div style="background:var(--emerald-soft);color:var(--teal);border-radius:14px;padding:12px 16px;font-size:13.5px;font-weight:500;">
+            <div style="background:var(--emerald-soft);color:var(--teal);border-radius:14px;padding:13px 16px;font-size:13.5px;font-weight:500;">
               Conservation invariant enforced on Soroban: payee_payout + partner_payout + payer_refund == deposit.
             </div>
           </div>
 
           <div class="surface-card">
-            <div class="card-head">
+            <div class="section-bar">
               <div>
                 <h2>Preview a session payout</h2>
                 <p>Adjust calls, price, and split to inspect exact settlement.</p>
@@ -1009,7 +1053,7 @@
       <!-- VIEW 4: RECEIPTS -->
       <section id="view-receipts" class="view">
         <div class="surface-card">
-          <div class="card-head">
+          <div class="section-bar">
             <div>
               <h2>Recorded Testnet settlements</h2>
               <p>Every closed tab produces an immutable Protocol 30 settlement receipt with clickable Stellar Expert proofs.</p>
@@ -1020,18 +1064,18 @@
         </div>
       </section>
 
-      <!-- VIEW 5: WIRE & GUARD (EVENTS + SECURITY PROOFS) -->
+      <!-- VIEW 5: WIRE & GUARD -->
       <section id="view-events" class="view">
         <div class="grid-2">
           <div class="surface-card">
-            <div class="card-head">
+            <div class="section-bar">
               <div>
                 <h2>HTTP 402 wire &amp; settlement payload</h2>
                 <p>Inspect real unpaid HTTP 402 challenge headers or the latest settled receipt JSON.</p>
               </div>
               <div style="display:flex;gap:8px;">
-                <button class="btn-soft" type="button" onclick="probeWire()">Probe 402 wire</button>
-                <button class="btn-soft" type="button" onclick="showLatestReceiptJson()">Settlement JSON</button>
+                <button class="btn-soft" style="height:34px;padding:0 13px;font-size:13px;" type="button" onclick="probeWire()">Probe 402</button>
+                <button class="btn-soft" style="height:34px;padding:0 13px;font-size:13px;" type="button" onclick="showLatestReceiptJson()">Receipt JSON</button>
               </div>
             </div>
             <pre class="dark-wire" id="wireOut">Loading latest Testnet settlement payload...</pre>
@@ -1039,7 +1083,7 @@
 
           <div style="display:grid;gap:20px;">
             <div class="surface-card">
-              <div class="card-head" style="margin-bottom:14px;">
+              <div class="section-bar" style="margin-bottom:14px;">
                 <div>
                   <h2>Events behind this tab</h2>
                   <p>Chronological Soroban &amp; voucher lifecycle.</p>
@@ -1049,16 +1093,16 @@
             </div>
 
             <div class="surface-card">
-              <div class="card-head" style="margin-bottom:12px;">
+              <div class="section-bar" style="margin-bottom:12px;">
                 <div>
                   <h2>Deterministic security guard</h2>
                   <p>Run live attacks against Ed25519 verification and Soroban Protocol 30.</p>
                 </div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button class="btn-soft danger" type="button" onclick="runAttack('tamper')">1-stroop tamper</button>
-                <button class="btn-soft danger" type="button" onclick="runAttack('over_deposit')">Over-deposit #7</button>
-                <button class="btn-soft danger" type="button" onclick="runAttack('replay')">Live double-close #5</button>
+                <button class="btn-soft danger" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="runAttack('tamper')">1-stroop tamper</button>
+                <button class="btn-soft danger" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="runAttack('over_deposit')">Over-deposit #7</button>
+                <button class="btn-soft danger" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="runAttack('replay')">Double-close #5</button>
               </div>
               <div class="notice" id="attackNotice"></div>
             </div>
@@ -1069,6 +1113,7 @@
   </div>
 
   <script>
+    let currentView = 'endpoints';
     let selectedCalls = 20;
     let endpoints = [];
     let selectedRoute = '/api/gated/market-feed';
@@ -1082,11 +1127,11 @@
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     const VIEW_META = {
-      endpoints: ['Gated endpoints', 'Configure real HTTP 402 pay-per-call routes, set penny pricing & partner splits, and launch live tabs.', 'wash-glacier'],
-      tab: ['Active tab workflow', 'Open a real Protocol 30 W-address tab, fire <1ms signed API calls, and close with atomic split + refund.', 'wash-apricot'],
-      budget: ['Split & budget', 'Inspect real-time deposit utilization, integer basis-point splits, and exact settlement math.', 'wash-sage'],
-      receipts: ['Recorded receipts', 'Immutable Stellar Protocol 30 Testnet settlements with verifiable payout splits and change refunds.', 'wash-sky'],
-      events: ['Wire & security guard', 'Inspect live HTTP 402 headers, settlement JSON, contract events, and deterministic attack proofs.', 'wash-glacier'],
+      endpoints: ['Gated endpoints', 'Real HTTP 402 pay-per-call routes running on Stellar Protocol 30 Testnet.', 'wash-glacier', '+ New endpoint'],
+      tab: ['Active tab', 'Open a real Protocol 30 W-address tab, fire <1ms signed API calls, and close with atomic split + refund.', 'wash-apricot', ''],
+      budget: ['Split & budget', 'Inspect real-time deposit utilization, integer basis-point splits, and exact settlement math.', 'wash-sage', 'Open active tab'],
+      receipts: ['Recorded receipts', 'Immutable Stellar Protocol 30 Testnet settlements with verifiable payout splits and change refunds.', 'wash-sky', 'Open active tab'],
+      events: ['Wire & guard', 'Inspect live HTTP 402 headers, settlement JSON, contract events, and deterministic attack proofs.', 'wash-glacier', 'Open active tab'],
     };
 
     function toggleTheme() {
@@ -1096,46 +1141,76 @@
       localStorage.setItem('tab402_theme', next);
     }
 
+    function toggleEpDrawer(force) {
+      const d = document.getElementById('epDrawer');
+      const open = typeof force === 'boolean' ? force : !d.classList.contains('open');
+      d.classList.toggle('open', open);
+    }
+
+    function onBannerCta() {
+      if (currentView === 'endpoints') toggleEpDrawer(true);
+      else switchTab('tab');
+    }
+
     function switchTab(id) {
+      currentView = id;
       document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + id));
       document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === id));
       const meta = VIEW_META[id] || VIEW_META.endpoints;
       document.getElementById('viewTitle').textContent = meta[0];
       document.getElementById('viewSub').textContent = meta[1];
-      const banner = document.getElementById('workspaceBanner');
-      banner.className = 'workspace-banner ' + meta[2];
+      document.getElementById('workspaceBanner').className = 'workspace-banner ' + meta[2];
+      const cta = document.getElementById('bannerCta');
+      if (meta[3]) {
+        cta.style.display = 'inline-flex';
+        cta.textContent = meta[3];
+      } else {
+        cta.style.display = 'none';
+      }
+    }
+
+    function switchWbMode(mode) {
+      document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-mode') === mode));
+      document.getElementById('wb-manual').style.display = mode === 'manual' ? 'block' : 'none';
+      document.getElementById('wb-race').style.display = mode === 'race' ? 'block' : 'none';
+      document.getElementById('wbHeading').textContent = mode === 'manual' ? 'Live session workbench' : 'Automated 20-call speed race';
+      document.getElementById('wbSub').textContent = mode === 'manual'
+        ? 'Execute each step live against Stellar Protocol 30 Testnet.'
+        : 'Compare standard per-call x402 (~5s/call) against a Tab402 W-address bar tab in one click.';
     }
 
     function renderEndpoints() {
       const grid = document.getElementById('endpointsGrid');
       const sel = document.getElementById('tabRouteSel');
+      document.getElementById('epCountBadge').textContent = `${endpoints.length} live routes`;
       grid.innerHTML = endpoints.map((ep) => {
         const isSel = ep.route === selectedRoute;
         const pct = (ep.partnerBps / 100).toFixed(0);
         return `
           <div class="ep-card ${isSel ? 'selected' : ''}">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-              <div>
-                <div style="font-family:var(--font-display);font-size:18px;font-weight:600;">${esc(ep.name)}</div>
-                <div class="mono" style="font-size:12.5px;color:var(--color-muted);margin-top:2px;">GET ${esc(ep.route)}</div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                <strong style="font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1.25;">${esc(ep.name)}</strong>
+                <span class="badge ${isSel ? 'b-emerald' : 'b-neutral'}">$${fmt3(ep.priceStroops)}</span>
               </div>
-              <span class="badge ${isSel ? 'b-emerald' : 'b-neutral'}">${esc(ep.category)}</span>
+              <div class="mono" style="font-size:12px;color:var(--color-muted);margin-top:4px;">GET ${esc(ep.route)}</div>
+              <p style="font-size:14px;color:var(--color-body);margin-top:10px;">${esc(ep.desc)}</p>
             </div>
-            <p style="font-size:14px;color:var(--color-body);">${esc(ep.desc)}</p>
-            <div class="ep-meta">
-              <div><div class="ep-stat-v mono">$${fmt3(ep.priceStroops)}</div><div class="ep-stat-k">per call</div></div>
-              <div><div class="ep-stat-v mono">${pct}%</div><div class="ep-stat-k">partner split</div></div>
-              <div><div class="ep-stat-v mono">&lt;1ms</div><div class="ep-stat-k">Ed25519 verify</div></div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-primary" style="height:36px;padding:0 16px;font-size:13.5px;" type="button" onclick="selectEndpointAndGo('${esc(ep.route)}')">Use in active tab</button>
-              <button class="btn-soft" style="height:36px;padding:0 14px;font-size:13px;" type="button" onclick="probeSpecificRoute('${esc(ep.route)}')">Probe HTTP 402</button>
+            <div>
+              <div class="ep-meta" style="margin-bottom:16px;">
+                <div><div class="ep-stat-v mono">${pct}%</div><div class="ep-stat-k">partner split</div></div>
+                <div><div class="ep-stat-v mono">&lt;1ms</div><div class="ep-stat-k">Ed25519 verify</div></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-primary" style="height:36px;padding:0 15px;font-size:13.5px;" type="button" onclick="selectEndpointAndGo('${esc(ep.route)}')">Open tab</button>
+                <button class="btn-soft" style="height:36px;padding:0 13px;font-size:13px;" type="button" onclick="probeSpecificRoute('${esc(ep.route)}')">Probe 402</button>
+              </div>
             </div>
           </div>`;
       }).join('');
 
       sel.innerHTML = endpoints.map((ep) =>
-        `<option value="${esc(ep.route)}" ${ep.route === selectedRoute ? 'selected' : ''}>${esc(ep.name)} ($${fmt3(ep.priceStroops)}/call)</option>`
+        `<option value="${esc(ep.route)}" ${ep.route === selectedRoute ? 'selected' : ''}>${esc(ep.name)} — $${fmt3(ep.priceStroops)}/call</option>`
       ).join('');
 
       const activeEp = endpoints.find((e) => e.route === selectedRoute) || endpoints[0];
@@ -1175,7 +1250,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
       if (!activeTab || activeTab.status !== 'open') {
         pill.textContent = 'No open tab';
         badge.className = 'badge b-neutral';
-        badge.textContent = 'Ready to open';
+        badge.textContent = 'Ready';
         openBtn.disabled = false;
         callOneBtn.disabled = true;
         callBurstBtn.disabled = true;
@@ -1225,9 +1300,8 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
             </div>
           </div>`).join('');
       } else {
-        stream.innerHTML = `<div class="call-item" style="color:var(--color-body);">Tab #${activeTab.tabId} is funded on Testnet. Click "2. Call API (+1)" to unlock data in &lt;1ms.</div>`;
+        stream.innerHTML = `<div class="call-item" style="color:var(--color-body);">Tab #${activeTab.tabId} is funded on Testnet. Click "Call API (+1)" to unlock data in &lt;1ms.</div>`;
       }
-
       renderEvents(activeTab.events || []);
     }
 
@@ -1345,7 +1419,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
       selectedRoute = d.endpoint.route;
       renderEndpoints();
       notice.className = 'notice show ok';
-      notice.textContent = `Live HTTP 402 route registered at ${d.endpoint.route}. Ready to probe or call.`;
+      notice.textContent = `Live HTTP 402 route registered at ${d.endpoint.route}.`;
     };
 
     async function openRealTab() {
@@ -1355,7 +1429,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
       const depositUsd = Number(document.getElementById('tabDepositSel').value || 1.0);
       const ep = endpoints.find((x) => x.route === route);
       btn.disabled = true;
-      btn.textContent = 'Opening on Testnet (~5s)...';
+      btn.textContent = 'Opening (~5s)...';
       notice.className = 'notice show ok';
       notice.textContent = `Submitting real open_tab ($${depositUsd.toFixed(2)}) to Stellar Protocol 30 Testnet...`;
       try {
@@ -1369,14 +1443,14 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
         activeTab = d.tab;
         renderActiveTab();
         notice.className = 'notice show ok';
-        notice.textContent = `Tab #${activeTab.tabId} opened on Ledger #${activeTab.openLedger}. Now click "2. Call API (+1)" for <1ms paid calls.`;
+        notice.textContent = `Tab #${activeTab.tabId} opened on Ledger #${activeTab.openLedger}. Now click "Call API (+1)" for <1ms paid calls.`;
         await refreshAll();
       } catch (err) {
         notice.className = 'notice show fail';
         notice.textContent = 'Error: ' + err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = '1. Open real tab on Testnet';
+        btn.textContent = 'Open tab';
       }
     }
 
@@ -1408,7 +1482,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
       const btn = document.getElementById('closeTabBtn');
       const notice = document.getElementById('tabNotice');
       btn.disabled = true;
-      btn.textContent = 'Closing on Testnet (~5s)...';
+      btn.textContent = 'Closing (~5s)...';
       notice.className = 'notice show ok';
       notice.textContent = `Submitting real close_tab for Tab #${activeTab.tabId} on Stellar Protocol 30 Testnet...`;
       try {
@@ -1431,7 +1505,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
         notice.className = 'notice show fail';
         notice.textContent = 'Error: ' + err.message;
       } finally {
-        btn.textContent = '3. Close & refund';
+        btn.textContent = 'Close & refund';
       }
     }
 
@@ -1475,7 +1549,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
         notice.textContent = 'Error: ' + err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Run automated 20-call race on Testnet';
+        btn.textContent = 'Run automated race on Testnet';
       }
     };
 
