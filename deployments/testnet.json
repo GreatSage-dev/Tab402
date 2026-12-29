@@ -1,0 +1,30 @@
+{
+  "network": "Stellar Testnet (Protocol 30 \"Bell\")",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "deployedAt": "2026-12-29T16:31:18.061Z",
+  "contractId": "CBPL3OEBS5DDIBXTXZG53WLPLJS65BXDAB3HLZQVRM4BBY57K3W5OVWP",
+  "tokenId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "accounts": {
+    "payer": "GCTXRFWY4SUE3IWLDHGYZV7I23V3NUVME2L6KG4TZT6K72GAYX6RDNK4",
+    "payee": "GC75FRC4N677DSSU7EWZFCUCBY5DS6PD3X6KITB25SNKIQBYXVLTPBM5",
+    "partner": "GBHUCDBBFTHDZGLPBHMEUTVK4OOSEGILZ6RPSQYXG3TBUMQWVZI4JQ6Z"
+  },
+  "transactions": {
+    "openTab1": "1da87b2702ebceea64f323e79218f3c7a933a9ddb3824e676e54743ba83038ee",
+    "closeTab1": "a0993bbc22de5f34f7906365be11d13c3f56615f297d93d9748d002150cd5ceb"
+  },
+  "sampleTab1": {
+    "tabId": 1,
+    "wAddress": "WBPL3OEBS5DDIBXTXZG53WLPLJS65BXDAB3HLZQVRM4BBY57K3W5OAAAAAAAAAAAAGXRY",
+    "receipt": {
+      "tabId": 1,
+      "spentStroops": "2000000",
+      "payeePayoutStroops": "1700000",
+      "partnerPayoutStroops": "300000",
+      "payerRefundStroops": "8000000",
+      "callsSettled": 20,
+      "closedAt": 1798561876
+    },
+    "replayRejectedOnChain": "HostError: Error(Contract, #5)"
+  }
+}
