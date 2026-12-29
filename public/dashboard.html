@@ -19,13 +19,12 @@
     :root {
       --color-page: #f9f9f7;
       --color-surface: #ffffff;
-      --color-soft: #f3f2ee;
-      --color-pill: #eceae3;
-      --color-pill-edge: #e2dfd6;
-      --color-line: #eae8e0;
+      --color-soft: #f2f1ec;
+      --color-pill: #eae8e0;
+      --color-line: #e8e6de;
       --color-ink: #16181a;
       --color-body: #4e5259;
-      --color-muted: #6d727a;
+      --color-muted: #71767e;
 
       --emerald: #059669;
       --emerald-soft: #d7f7ea;
@@ -38,7 +37,7 @@
       --crimson: #dc2626;
       --crimson-soft: #fee2e2;
 
-      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 12px 28px -16px rgba(15, 23, 42, 0.08);
+      --focal-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 40px -20px rgba(15, 23, 42, 0.10);
       --ease-spring: linear(
         0, 0.0259, 0.0889, 0.1743, 0.2759, 0.3759, 0.4733, 0.5644, 0.6468, 0.7196,
         0.7851, 0.8376, 0.8811, 0.9163, 0.9443, 0.9659, 0.9823, 0.9948, 1.0032, 1.0087,
@@ -52,10 +51,9 @@
     [data-theme="dark"] {
       --color-page: #0c0e11;
       --color-surface: #151921;
-      --color-soft: #12161d;
+      --color-soft: #13171f;
       --color-pill: #1b2029;
-      --color-pill-edge: #262c37;
-      --color-line: #222731;
+      --color-line: #1f242e;
       --color-ink: #f4f5f7;
       --color-body: #a3a9b3;
       --color-muted: #7c838f;
@@ -69,14 +67,14 @@
       --sky-soft: rgba(56, 189, 248, 0.16);
       --crimson: #f87171;
       --crimson-soft: rgba(248, 113, 113, 0.16);
-      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 28px -16px rgba(0, 0, 0, 0.45);
+      --focal-shadow: 0 2px 8px rgba(0, 0, 0, 0.32), 0 18px 40px -20px rgba(0, 0, 0, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font-sans);
       font-size: 15.5px;
-      line-height: 1.45;
+      line-height: 1.5;
       background: var(--color-page);
       color: var(--color-ink);
       -webkit-font-smoothing: antialiased;
@@ -84,45 +82,24 @@
     }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
-    /* Ambient Curated Washes (Matches Landing Page) */
-    .wash-glacier {
-      background: radial-gradient(circle at 12% 10%, rgba(255,255,255,0.78), transparent 52%),
-                  linear-gradient(135deg, #e7faf3 0%, #d2f3ea 52%, #e0f2fe 100%);
-    }
-    .wash-apricot {
-      background: radial-gradient(circle at 86% 12%, rgba(255,255,255,0.75), transparent 52%),
-                  linear-gradient(135deg, #fff6e8 0%, #fde8c3 52%, #fce0d1 100%);
-    }
-    .wash-sage {
-      background: radial-gradient(circle at 16% 12%, rgba(255,255,255,0.78), transparent 52%),
-                  linear-gradient(135deg, #eefdf4 0%, #d4f6e0 52%, #e1f4fe 100%);
-    }
-    .wash-sky {
-      background: radial-gradient(circle at 82% 14%, rgba(255,255,255,0.78), transparent 52%),
-                  linear-gradient(135deg, #eff6ff 0%, #d7ecff 52%, #e7faf3 100%);
-    }
-    [data-theme="dark"] .wash-glacier { background: linear-gradient(135deg, #0b2620 0%, #0e322b 52%, #0d2132 100%); }
-    [data-theme="dark"] .wash-apricot { background: linear-gradient(135deg, #2b1a09 0%, #38220c 52%, #2e1712 100%); }
-    [data-theme="dark"] .wash-sage { background: linear-gradient(135deg, #0b241a 0%, #103224 52%, #0d2231 100%); }
-    [data-theme="dark"] .wash-sky { background: linear-gradient(135deg, #0c1f33 0%, #102a43 52%, #0c2724 100%); }
-
-    .grain {
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
-      background-size: 220px 220px;
-      mix-blend-mode: soft-light;
-      pointer-events: none;
-    }
+    /* Soft Full-Bleed Ambient Gradient Wash (Seamless into Open Canvas, Not a Box) */
+    .wash-glacier { background: linear-gradient(180deg, rgba(209, 247, 234, 0.55) 0%, rgba(224, 242, 254, 0.25) 55%, transparent 100%); }
+    .wash-apricot { background: linear-gradient(180deg, rgba(254, 232, 195, 0.52) 0%, rgba(252, 224, 209, 0.22) 55%, transparent 100%); }
+    .wash-sage    { background: linear-gradient(180deg, rgba(212, 246, 224, 0.52) 0%, rgba(225, 244, 254, 0.22) 55%, transparent 100%); }
+    .wash-sky     { background: linear-gradient(180deg, rgba(215, 236, 255, 0.52) 0%, rgba(231, 250, 243, 0.22) 55%, transparent 100%); }
+    [data-theme="dark"] .wash-glacier { background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, rgba(14, 165, 233, 0.05) 55%, transparent 100%); }
+    [data-theme="dark"] .wash-apricot { background: linear-gradient(180deg, rgba(245, 158, 11, 0.12) 0%, rgba(234, 88, 12, 0.05) 55%, transparent 100%); }
+    [data-theme="dark"] .wash-sage    { background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, rgba(56, 189, 248, 0.04) 55%, transparent 100%); }
+    [data-theme="dark"] .wash-sky     { background: linear-gradient(180deg, rgba(56, 189, 248, 0.12) 0%, rgba(16, 185, 129, 0.04) 55%, transparent 100%); }
 
     /* Shell */
     .shell {
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
+      grid-template-columns: 236px minmax(0, 1fr);
       min-height: 100vh;
     }
     aside {
-      padding: 26px 16px;
+      padding: 28px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -136,7 +113,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 10px 28px;
+      padding: 2px 10px 30px;
       color: var(--color-ink);
       text-decoration: none;
       font-family: var(--font-display);
@@ -173,24 +150,18 @@
       stroke-linejoin: round;
       fill: none;
     }
-    .nav-btn.active {
-      background: var(--color-surface);
-      color: var(--color-ink);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-    }
+    .nav-btn.active { background: var(--color-soft); color: var(--color-ink); }
     .side-foot {
-      padding-top: 16px;
+      padding-top: 18px;
       border-top: 1px solid var(--color-line);
       display: grid;
       gap: 8px;
     }
-    .net-pill {
+    .net-row {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 10px;
-      border-radius: 10px;
-      background: var(--color-soft);
+      padding: 4px 10px;
       font-size: 13px;
       color: var(--color-body);
     }
@@ -198,142 +169,197 @@
     .side-contract { padding: 0 10px; font-size: 11.5px; color: var(--color-muted); overflow-wrap: anywhere; }
     .back-link { padding: 6px 10px; font-size: 14px; color: var(--color-body); text-decoration: none; border-radius: 8px; }
 
-    /* Main Workspace */
-    main {
-      max-width: 1160px;
-      width: 100%;
+    /* Main Column with Seamless Top Ambient Wash */
+    .main-wrap {
       min-width: 0;
-      padding: 32px 44px 88px;
-    }
-
-    /* Ambient Banner */
-    .workspace-banner {
       position: relative;
-      border-radius: 24px;
-      padding: 26px 30px;
-      overflow: hidden;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
+    }
+    .ambient-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 230px;
+      pointer-events: none;
       transition: background 320ms ease;
     }
-    .banner-copy { position: relative; z-index: 2; }
-    .banner-copy h1 {
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.015em;
-    }
-    .banner-copy p { color: var(--color-body); font-size: 15px; margin-top: 5px; max-width: 580px; }
-    .banner-meta {
+    main {
       position: relative;
       z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      max-width: 1120px;
+      width: 100%;
+      padding: 40px 56px 96px;
     }
+
+    /* Open-Ground Header (No Box) */
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .page-head h1 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .page-head p { color: var(--color-body); font-size: 15.5px; margin-top: 6px; max-width: 560px; }
+    .head-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .status-chip {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 99px;
-      background: color-mix(in oklab, var(--color-surface) 88%, transparent);
-      backdrop-filter: blur(10px);
+      background: color-mix(in oklab, var(--color-surface) 78%, transparent);
+      backdrop-filter: blur(8px);
       font-size: 13px;
       font-weight: 500;
       color: var(--color-ink);
     }
 
-    /* Top Live Balances */
+    /* Open-Ground Live Metrics Strip (Zero Boxes — Hairline Only) */
     .metrics {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 30px;
-    }
-    .metric-card {
-      background: var(--color-surface);
-      border-radius: 20px;
-      padding: 20px 22px;
-      box-shadow: var(--card-shadow);
-      min-width: 0;
+      gap: 32px;
+      padding: 26px 0 30px;
+      border-bottom: 1px solid var(--color-line);
+      margin-bottom: 36px;
     }
     .m-label { font-size: 13px; color: var(--color-muted); }
     .m-val {
       font-family: var(--font-display);
-      font-size: 25px;
+      font-size: 28px;
       font-weight: 500;
       margin-top: 4px;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
-    .m-sub { font-size: 12px; color: var(--color-muted); margin-top: 2px; overflow-wrap: anywhere; }
+    .m-sub { font-size: 12px; color: var(--color-muted); margin-top: 3px; overflow-wrap: anywhere; }
 
     /* Views */
     .view { display: none; }
     .view.active { display: block; animation: fadeUp 220ms ease both; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-    /* Borderless Layered Cards */
-    .surface-card {
+    /* Focal Surface (ONLY 1 per view to guide the eye — ZERO borders) */
+    .focal-card {
       background: var(--color-surface);
       border-radius: 24px;
       padding: 28px 30px;
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--focal-shadow);
       min-width: 0;
     }
-    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 22px; align-items: start; }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: start;
+    }
     .grid-eq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 
     .section-bar {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     .section-bar h2 {
       font-family: var(--font-display);
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 500;
       letter-spacing: -0.01em;
     }
-    .section-bar p { font-size: 14px; color: var(--color-muted); margin-top: 2px; }
+    .section-bar p { font-size: 14.5px; color: var(--color-muted); margin-top: 3px; }
 
-    /* Collapsible New Endpoint Drawer */
-    .drawer {
-      display: none;
-      margin-bottom: 22px;
-    }
+    /* Collapsible New Endpoint Drawer (Single Focal Card When Open) */
+    .drawer { display: none; margin-bottom: 36px; }
     .drawer.open { display: block; animation: fadeUp 220ms ease both; }
+
+    /* Open-Ground Editorial Endpoint List (Zero Boxes) */
+    .open-list { border-top: 1px solid var(--color-line); }
+    .ep-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) auto auto;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--color-line);
+      transition: background-color 180ms ease;
+    }
+    .ep-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+    }
+    .ep-desc { font-size: 14.5px; color: var(--color-body); margin-top: 4px; max-width: 480px; }
+    .ep-stats {
+      display: flex;
+      gap: 28px;
+      align-items: baseline;
+    }
+    .ep-stat-v { font-family: var(--font-display); font-size: 20px; font-weight: 500; }
+    .ep-stat-k { font-size: 12px; color: var(--color-muted); }
+
+    /* Open-Ground Horizontal Step Rail (Zero Boxes) */
+    .step-rail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .step-item { display: flex; align-items: center; gap: 12px; }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--color-soft);
+      color: var(--color-muted);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-item.done .step-num { background: var(--emerald-soft); color: var(--emerald); }
+    .step-item.live .step-num { background: var(--color-ink); color: var(--color-page); }
+    .step-title { font-weight: 500; font-size: 14.5px; }
+    .step-sub { font-size: 12.5px; color: var(--color-muted); }
 
     /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 99px;
       font-size: 12px;
       font-weight: 500;
       white-space: nowrap;
     }
     .b-emerald { background: var(--emerald-soft); color: var(--emerald); }
-    .b-teal { background: var(--teal-soft); color: var(--teal); }
     .b-amber { background: var(--amber-soft); color: var(--amber); }
     .b-sky { background: var(--sky-soft); color: var(--sky); }
-    .b-crimson { background: var(--crimson-soft); color: var(--crimson); }
     .b-neutral { background: var(--color-soft); color: var(--color-body); }
 
-    /* Buttons & Inputs */
+    /* Buttons & Borderless Soft Inputs */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -353,7 +379,7 @@
       transition: opacity 160ms ease, transform 140ms var(--ease-spring);
     }
     .btn-primary:active { transform: scale(0.97); }
-    .btn-primary:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .btn-accent {
       display: inline-flex;
@@ -374,7 +400,7 @@
       transition: opacity 160ms ease, transform 140ms var(--ease-spring);
     }
     .btn-accent:active { transform: scale(0.97); }
-    .btn-accent:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-accent:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .btn-soft {
       display: inline-flex;
@@ -396,7 +422,7 @@
     }
     .btn-soft.danger { background: var(--crimson-soft); color: var(--crimson); }
     .btn-soft:active { transform: scale(0.97); }
-    .btn-soft:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-soft:disabled { opacity: 0.4; cursor: not-allowed; }
 
     @media (hover: hover) {
       .nav-btn:hover:not(.active) { background: var(--color-soft); color: var(--color-ink); }
@@ -405,15 +431,15 @@
     }
     :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 
-    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field { display: grid; gap: 6px; margin-bottom: 16px; }
     .field label { font-size: 13px; color: var(--color-body); font-weight: 500; }
     .input, select.input {
       width: 100%;
       height: 42px;
       padding: 0 14px;
       border-radius: 12px;
-      border: 1px solid var(--color-line);
-      background: var(--color-page);
+      border: none;
+      background: var(--color-soft);
       color: var(--color-ink);
       font-family: var(--font-sans);
       font-size: 14.5px;
@@ -447,24 +473,7 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
 
-    /* Endpoint Cards (Airy 3-Col Grid Like Landing Page) */
-    .ep-card {
-      background: var(--color-surface);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform 220ms var(--ease-spring);
-    }
-    .ep-card.selected { box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--emerald) 40%, transparent), var(--card-shadow); }
-    .ep-meta { display: flex; gap: 18px; padding-top: 4px; }
-    .ep-stat-v { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
-    .ep-stat-k { font-size: 12px; color: var(--color-muted); }
-
-    /* Progress & Split Bars */
+    /* Progress Bars */
     .track { height: 8px; border-radius: 99px; background: var(--color-soft); overflow: hidden; }
     .fill-grad {
       height: 100%;
@@ -486,97 +495,38 @@
     }
 
     /* Ledger Rows */
-    .ledger-rows { display: grid; gap: 11px; }
+    .ledger-rows { display: grid; gap: 12px; }
     .l-row { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; min-width: 0; }
     .l-k { color: var(--color-body); white-space: nowrap; }
-    .l-dots { flex: 1; min-width: 10px; border-bottom: 1px dotted var(--color-pill-edge); transform: translateY(-3px); }
+    .l-dots { flex: 1; min-width: 10px; border-bottom: 1px dotted var(--color-pill); transform: translateY(-3px); }
     .l-v { color: var(--color-ink); text-align: right; overflow-wrap: anywhere; }
     .l-v.good { color: var(--emerald); font-weight: 500; }
-    .l-v.bad { color: var(--crimson); font-weight: 500; }
     .l-v a { color: var(--teal); text-decoration: none; font-weight: 500; }
     .l-v a:hover { text-decoration: underline; }
 
-    /* Stepper */
-    .steps-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    .step-pill {
-      background: var(--color-surface);
-      border-radius: 18px;
-      padding: 15px 18px;
-      box-shadow: var(--card-shadow);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .step-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--color-soft);
-      color: var(--color-body);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .step-pill.done .step-num { background: var(--emerald-soft); color: var(--emerald); }
-    .step-pill.live .step-num { background: var(--color-ink); color: var(--color-page); }
-    .step-title { font-weight: 500; font-size: 14.5px; }
-    .step-sub { font-size: 12.5px; color: var(--color-muted); }
-
-    /* Single-Row Action Bar */
-    .action-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Split Inside Wide Workbench Card */
-    .wb-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 32px;
-      align-items: start;
-    }
-    .wb-receipt-box {
-      background: var(--color-page);
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    /* Call Stream */
+    /* Open-Ground Call Stream */
+    .action-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .call-stream {
-      display: grid;
-      gap: 8px;
+      border-top: 1px solid var(--color-line);
       max-height: 240px;
       overflow-y: auto;
-      padding-right: 4px;
     }
     .call-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--color-page);
-      font-size: 13px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-line);
+      font-size: 13.5px;
     }
 
-    /* Terminal & Code */
+    /* Single Dark Terminal Focal Block */
     pre.dark-wire {
       background: #141619;
       color: #e5e7eb;
-      border-radius: 18px;
-      padding: 22px;
+      border-radius: 20px;
+      padding: 24px;
       overflow-x: auto;
       font-family: var(--font-mono);
       font-size: 12.5px;
@@ -584,7 +534,7 @@
       max-width: 100%;
     }
     pre.light-code {
-      background: var(--color-page);
+      background: var(--color-soft);
       border-radius: 14px;
       padding: 16px;
       overflow-x: auto;
@@ -594,9 +544,9 @@
       color: var(--color-ink);
     }
 
-    /* Timeline */
-    .ev-list { display: grid; gap: 13px; }
-    .ev-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13.5px; }
+    /* Open-Ground Timeline */
+    .ev-list { display: grid; gap: 14px; }
+    .ev-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; }
     .ev-idx {
       width: 22px;
       height: 22px;
@@ -609,24 +559,23 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
-    /* Receipts */
+    /* Open-Ground Receipts Ledger */
     .receipt-row {
       display: grid;
-      grid-template-columns: 1.2fr 0.7fr 1.1fr 0.8fr 0.8fr;
+      grid-template-columns: 1.25fr 0.7fr 1.15fr 0.8fr 0.7fr;
       align-items: center;
-      gap: 12px;
-      padding: 18px 0;
+      gap: 14px;
+      padding: 20px 0;
       border-bottom: 1px solid var(--color-line);
-      font-size: 14px;
+      font-size: 14.5px;
     }
-    .receipt-row:last-child { border-bottom: none; }
 
     /* Notice */
     .notice {
-      margin-top: 16px;
+      margin-top: 18px;
       padding: 13px 16px;
       border-radius: 14px;
       font-size: 14px;
@@ -657,9 +606,10 @@
         overflow-x: auto;
         scrollbar-width: none;
       }
-      main { padding: 18px 18px 64px; }
-      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-2, .grid-eq, .grid-3, .steps-row, .wb-split { grid-template-columns: minmax(0, 1fr); }
+      main { padding: 24px 20px 64px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .split-layout, .grid-eq, .step-rail { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .ep-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
       .receipt-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -715,8 +665,8 @@
       </div>
 
       <div class="side-foot">
-        <div class="net-pill"><span class="dot"></span><span>Protocol 30 Testnet</span></div>
-        <div class="side-contract mono" id="sideContract">Loading contract...</div>
+        <div class="net-row"><span class="dot"></span><span>Protocol 30 Testnet</span></div>
+        <div class="side-contract mono" id="sideContract">&mdash;</div>
         <button class="nav-btn" onclick="toggleTheme()" type="button">
           <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
           <span>Toggle theme</span>
@@ -725,129 +675,130 @@
       </div>
     </aside>
 
-    <main>
-      <!-- Ambient Gradient Header Banner -->
-      <div class="workspace-banner wash-glacier" id="workspaceBanner">
-        <div class="grain"></div>
-        <div class="banner-copy">
-          <h1 id="viewTitle">Gated endpoints</h1>
-          <p id="viewSub">Real HTTP 402 pay-per-call routes running on Stellar Protocol 30 Testnet.</p>
-        </div>
-        <div class="banner-meta">
-          <span class="status-chip"><span class="dot"></span><span id="activeTabPill">No open tab</span></span>
-          <button id="bannerCta" class="btn-primary" style="height:36px;padding:0 16px;font-size:13.5px;" onclick="onBannerCta()" type="button">+ New endpoint</button>
-        </div>
-      </div>
+    <div class="main-wrap">
+      <div class="ambient-top wash-glacier" id="ambientTop"></div>
 
-      <!-- Live On-Chain Balances Strip -->
-      <section class="metrics" aria-label="Live Protocol 30 balances">
-        <div class="metric-card">
-          <div class="m-label">On-chain calls settled</div>
-          <div class="m-val" id="stCalls">&mdash;</div>
-          <div class="m-sub" id="stTabs">Syncing Protocol 30</div>
-        </div>
-        <div class="metric-card">
-          <div class="m-label">Payer wallet</div>
-          <div class="m-val" id="stPayer">&mdash;</div>
-          <div class="m-sub mono" id="stPayerAddr">&mdash;</div>
-        </div>
-        <div class="metric-card">
-          <div class="m-label">API payee</div>
-          <div class="m-val" id="stPayee">&mdash;</div>
-          <div class="m-sub mono" id="stPayeeAddr">&mdash;</div>
-        </div>
-        <div class="metric-card">
-          <div class="m-label">Partner vault</div>
-          <div class="m-val" id="stPartner">&mdash;</div>
-          <div class="m-sub mono" id="stPartnerAddr">&mdash;</div>
-        </div>
-      </section>
-
-      <!-- VIEW 1: ENDPOINTS (AIRY 3-COLUMN GRID + CLEAN COLLAPSIBLE CREATOR DRAWER) -->
-      <section id="view-endpoints" class="view active">
-        <div class="drawer" id="epDrawer">
-          <div class="surface-card">
-            <div class="section-bar" style="margin-bottom:20px;">
-              <div>
-                <h2>Register a live HTTP 402 route</h2>
-                <p>Adds a real pay-per-call endpoint to this server and generates its 4-line middleware.</p>
-              </div>
-              <button class="btn-soft" style="height:34px;padding:0 14px;font-size:13px;" type="button" onclick="toggleEpDrawer(false)">Close</button>
-            </div>
-            <div class="grid-eq">
-              <form id="createEpForm">
-                <div class="grid-eq" style="gap:12px;">
-                  <div class="field">
-                    <label for="epSlug">Route slug</label>
-                    <input id="epSlug" class="input mono" type="text" placeholder="dex-quote" value="dex-quote" required />
-                  </div>
-                  <div class="field">
-                    <label for="epName">Display name</label>
-                    <input id="epName" class="input" type="text" placeholder="Real-Time DEX Quote" value="Real-Time DEX Quote" required />
-                  </div>
-                </div>
-                <div class="grid-eq" style="gap:12px;">
-                  <div class="field">
-                    <label for="epPrice">Price per call (USD)</label>
-                    <input id="epPrice" class="input mono" type="number" step="0.01" min="0.01" max="0.50" value="0.02" required />
-                  </div>
-                  <div class="field">
-                    <label for="epSplit">Partner split (%)</label>
-                    <input id="epSplit" class="input mono" type="number" step="1" min="0" max="50" value="15" required />
-                  </div>
-                </div>
-                <button class="btn-primary" type="submit">Register HTTP 402 route</button>
-                <div class="notice" id="epNotice"></div>
-              </form>
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                  <span style="font-size:13px;font-weight:500;color:var(--color-body);">Drop-in 4-line middleware</span>
-                  <button class="btn-soft" style="height:28px;padding:0 11px;font-size:12px;" type="button" onclick="copyMiddleware()">Copy</button>
-                </div>
-                <pre class="light-code" id="mwSnippet"></pre>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-bar">
+      <main>
+        <!-- Open-Ground Header -->
+        <header class="page-head">
           <div>
-            <h2>Live HTTP 402 routes</h2>
-            <p>Pick any route to open a tab or probe its live 402 challenge headers.</p>
+            <h1 id="viewTitle">Gated endpoints</h1>
+            <p id="viewSub">Real HTTP 402 pay-per-call routes running on Stellar Protocol 30 Testnet.</p>
           </div>
-          <span class="badge b-emerald" id="epCountBadge">3 live routes</span>
-        </div>
-        <div id="endpointsGrid" class="grid-3"></div>
-      </section>
+          <div class="head-actions">
+            <span class="status-chip"><span class="dot"></span><span id="activeTabPill">No open tab</span></span>
+            <button id="bannerCta" class="btn-primary" style="height:38px;padding:0 16px;" onclick="onBannerCta()" type="button">+ New endpoint</button>
+          </div>
+        </header>
 
-      <!-- VIEW 2: ACTIVE TAB (SINGLE FOCAL CARD + CLEAN MODE TOGGLE) -->
-      <section id="view-tab" class="view">
-        <div class="steps-row">
-          <div class="step-pill live" id="step1Pill">
-            <span class="step-num">1</span>
-            <div>
-              <div class="step-title">Open tab</div>
-              <div class="step-sub">Lock deposit in W-address</div>
-            </div>
+        <!-- Open-Ground Live Balances (Zero Boxes) -->
+        <section class="metrics" aria-label="Live Protocol 30 balances">
+          <div>
+            <div class="m-label">On-chain calls settled</div>
+            <div class="m-val" id="stCalls">&mdash;</div>
+            <div class="m-sub" id="stTabs">Syncing Protocol 30</div>
           </div>
-          <div class="step-pill" id="step2Pill">
-            <span class="step-num">2</span>
-            <div>
-              <div class="step-title">Call paid API</div>
-              <div class="step-sub">&lt;1ms signed vouchers</div>
-            </div>
+          <div>
+            <div class="m-label">Payer wallet</div>
+            <div class="m-val" id="stPayer">&mdash;</div>
+            <div class="m-sub mono" id="stPayerAddr">&mdash;</div>
           </div>
-          <div class="step-pill" id="step3Pill">
-            <span class="step-num">3</span>
-            <div>
-              <div class="step-title">Close &amp; refund</div>
-              <div class="step-sub">1 TX split + change back</div>
-            </div>
+          <div>
+            <div class="m-label">API payee</div>
+            <div class="m-val" id="stPayee">&mdash;</div>
+            <div class="m-sub mono" id="stPayeeAddr">&mdash;</div>
           </div>
-        </div>
+          <div>
+            <div class="m-label">Partner vault</div>
+            <div class="m-val" id="stPartner">&mdash;</div>
+            <div class="m-sub mono" id="stPartnerAddr">&mdash;</div>
+          </div>
+        </section>
 
-        <div class="surface-card">
-          <div class="section-bar" style="margin-bottom:24px;">
+        <!-- VIEW 1: ENDPOINTS (OPEN-GROUND EDITORIAL LIST — ZERO ROUTE BOXES) -->
+        <section id="view-endpoints" class="view active">
+          <div class="drawer" id="epDrawer">
+            <div class="focal-card">
+              <div class="section-bar" style="margin-bottom:22px;">
+                <div>
+                  <h2>Register a live HTTP 402 route</h2>
+                  <p>Adds a real pay-per-call endpoint to this server and generates its 4-line middleware.</p>
+                </div>
+                <button class="btn-soft" style="height:34px;padding:0 14px;font-size:13px;" type="button" onclick="toggleEpDrawer(false)">Close</button>
+              </div>
+              <div class="grid-eq">
+                <form id="createEpForm">
+                  <div class="grid-eq" style="gap:12px;">
+                    <div class="field">
+                      <label for="epSlug">Route slug</label>
+                      <input id="epSlug" class="input mono" type="text" placeholder="dex-quote" value="dex-quote" required />
+                    </div>
+                    <div class="field">
+                      <label for="epName">Display name</label>
+                      <input id="epName" class="input" type="text" placeholder="Real-Time DEX Quote" value="Real-Time DEX Quote" required />
+                    </div>
+                  </div>
+                  <div class="grid-eq" style="gap:12px;">
+                    <div class="field">
+                      <label for="epPrice">Price per call (USD)</label>
+                      <input id="epPrice" class="input mono" type="number" step="0.01" min="0.01" max="0.50" value="0.02" required />
+                    </div>
+                    <div class="field">
+                      <label for="epSplit">Partner split (%)</label>
+                      <input id="epSplit" class="input mono" type="number" step="1" min="0" max="50" value="15" required />
+                    </div>
+                  </div>
+                  <button class="btn-primary" type="submit">Register HTTP 402 route</button>
+                  <div class="notice" id="epNotice"></div>
+                </form>
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="font-size:13px;font-weight:500;color:var(--color-body);">Drop-in 4-line middleware</span>
+                    <button class="btn-soft" style="height:28px;padding:0 11px;font-size:12px;" type="button" onclick="copyMiddleware()">Copy</button>
+                  </div>
+                  <pre class="light-code" id="mwSnippet"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-bar">
+            <div>
+              <h2>Live HTTP 402 routes</h2>
+              <p>Pick any route to open a live bar tab or inspect its 402 challenge headers.</p>
+            </div>
+            <span class="badge b-emerald" id="epCountBadge">3 live routes</span>
+          </div>
+          <div id="endpointsGrid" class="open-list"></div>
+        </section>
+
+        <!-- VIEW 2: ACTIVE TAB (OPEN-GROUND CONTROLS + SINGLE FOCAL RECEIPT CARD) -->
+        <section id="view-tab" class="view">
+          <div class="step-rail">
+            <div class="step-item live" id="step1Pill">
+              <span class="step-num">1</span>
+              <div>
+                <div class="step-title">Open tab</div>
+                <div class="step-sub">Lock deposit in W-address</div>
+              </div>
+            </div>
+            <div class="step-item" id="step2Pill">
+              <span class="step-num">2</span>
+              <div>
+                <div class="step-title">Call paid API</div>
+                <div class="step-sub">&lt;1ms signed vouchers</div>
+              </div>
+            </div>
+            <div class="step-item" id="step3Pill">
+              <span class="step-num">3</span>
+              <div>
+                <div class="step-title">Close &amp; refund</div>
+                <div class="step-sub">1 TX split + change back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-bar" style="margin-bottom:28px;">
             <div>
               <h2 id="wbHeading">Live session workbench</h2>
               <p id="wbSub">Execute each step live against Stellar Protocol 30 Testnet.</p>
@@ -859,254 +810,231 @@
           </div>
 
           <!-- MODE A: MANUAL STEP-BY-STEP -->
-          <div id="wb-manual">
-            <div class="wb-split">
-              <div>
-                <div class="field">
-                  <label for="tabRouteSel">Target gated route</label>
-                  <select id="tabRouteSel" class="input"></select>
-                </div>
-                <div class="field" style="margin-bottom:20px;">
-                  <label for="tabDepositSel">Tab deposit cap</label>
-                  <select id="tabDepositSel" class="input mono">
-                    <option value="0.50">$0.50 (50 penny calls)</option>
-                    <option value="1.00" selected>$1.00 (100 penny calls)</option>
-                    <option value="2.00">$2.00 (200 penny calls)</option>
-                  </select>
-                </div>
-
-                <div class="action-row" style="margin-bottom:22px;">
-                  <button id="openTabBtn" class="btn-primary" type="button" onclick="openRealTab()">Open tab</button>
-                  <button id="callOneBtn" class="btn-accent" type="button" onclick="callRealApi(1)" disabled>Call API (+1)</button>
-                  <button id="callBurstBtn" class="btn-soft" type="button" onclick="callRealApi(5)" disabled>Burst +5</button>
-                  <button id="closeTabBtn" class="btn-soft" type="button" onclick="closeRealTab()" disabled>Close &amp; refund</button>
-                </div>
-
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                  <span style="font-size:13.5px;font-weight:500;color:var(--color-body);">Live signed call stream</span>
-                  <span class="mono" style="font-size:12px;color:var(--color-muted);" id="lastVerifyStat">Waiting for calls</span>
-                </div>
-                <div class="call-stream" id="callStream">
-                  <div class="call-item" style="color:var(--color-muted);">Click "Open tab" to fund a real Protocol 30 W-address and unlock paid calls in &lt;1ms.</div>
-                </div>
-                <div class="notice" id="tabNotice"></div>
+          <div id="wb-manual" class="split-layout">
+            <div>
+              <div class="field">
+                <label for="tabRouteSel">Target gated route</label>
+                <select id="tabRouteSel" class="input"></select>
+              </div>
+              <div class="field" style="margin-bottom:22px;">
+                <label for="tabDepositSel">Tab deposit cap</label>
+                <select id="tabDepositSel" class="input mono">
+                  <option value="0.50">$0.50 (50 penny calls)</option>
+                  <option value="1.00" selected>$1.00 (100 penny calls)</option>
+                  <option value="2.00">$2.00 (200 penny calls)</option>
+                </select>
               </div>
 
-              <div class="wb-receipt-box">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                  <span style="font-family:var(--font-display);font-size:18px;font-weight:500;">Running bar tab</span>
-                  <span class="badge b-neutral" id="tabStatusBadge">Ready</span>
-                </div>
-                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-                  <span style="font-size:13px;color:var(--color-muted);">Deposit used</span>
-                  <span class="mono" style="font-size:14px;font-weight:500;" id="tabMeterText">$0.00 / $1.00 · 0 calls</span>
-                </div>
-                <div class="track" style="margin-bottom:20px;"><div class="fill-grad" id="tabMeterFill" style="width:0%;"></div></div>
-                <div class="ledger-rows mono">
-                  <div class="l-row"><span class="l-k">Tab &amp; W-address</span><span class="l-dots"></span><span class="l-v" id="tabWAddr">—</span></div>
-                  <div class="l-row"><span class="l-k">Open TX</span><span class="l-dots"></span><span class="l-v" id="tabOpenTx">—</span></div>
-                  <div class="l-row"><span class="l-k">Partner split</span><span class="l-dots"></span><span class="l-v" id="tabSplitEst">15% atomic</span></div>
-                  <div class="l-row"><span class="l-k">Unspent refund</span><span class="l-dots"></span><span class="l-v good" id="tabRefundEst">—</span></div>
-                </div>
+              <div class="action-row" style="margin-bottom:28px;">
+                <button id="openTabBtn" class="btn-primary" type="button" onclick="openRealTab()">Open tab</button>
+                <button id="callOneBtn" class="btn-accent" type="button" onclick="callRealApi(1)" disabled>Call API (+1)</button>
+                <button id="callBurstBtn" class="btn-soft" type="button" onclick="callRealApi(5)" disabled>Burst +5</button>
+                <button id="closeTabBtn" class="btn-soft" type="button" onclick="closeRealTab()" disabled>Close &amp; refund</button>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span style="font-size:13.5px;font-weight:500;color:var(--color-body);">Live signed call stream</span>
+                <span class="mono" style="font-size:12px;color:var(--color-muted);" id="lastVerifyStat">Waiting for calls</span>
+              </div>
+              <div class="call-stream" id="callStream">
+                <div class="call-item" style="color:var(--color-muted);">Click "Open tab" to fund a real Protocol 30 W-address and unlock paid calls in &lt;1ms.</div>
+              </div>
+              <div class="notice" id="tabNotice"></div>
+            </div>
+
+            <!-- SINGLE FOCAL CARD ON THIS VIEW -->
+            <div class="focal-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+                <span style="font-family:var(--font-display);font-size:20px;font-weight:500;">Running bar tab</span>
+                <span class="badge b-neutral" id="tabStatusBadge">Ready</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+                <span style="font-size:13px;color:var(--color-muted);">Deposit used</span>
+                <span class="mono" style="font-size:14.5px;font-weight:500;" id="tabMeterText">$0.00 / $1.00 · 0 calls</span>
+              </div>
+              <div class="track" style="margin-bottom:24px;"><div class="fill-grad" id="tabMeterFill" style="width:0%;"></div></div>
+              <div class="ledger-rows mono">
+                <div class="l-row"><span class="l-k">Tab &amp; W-address</span><span class="l-dots"></span><span class="l-v" id="tabWAddr">&mdash;</span></div>
+                <div class="l-row"><span class="l-k">Open TX</span><span class="l-dots"></span><span class="l-v" id="tabOpenTx">&mdash;</span></div>
+                <div class="l-row"><span class="l-k">Partner split</span><span class="l-dots"></span><span class="l-v" id="tabSplitEst">15% atomic</span></div>
+                <div class="l-row"><span class="l-k">Unspent refund</span><span class="l-dots"></span><span class="l-v good" id="tabRefundEst">&mdash;</span></div>
               </div>
             </div>
           </div>
 
           <!-- MODE B: AUTOMATED 20-CALL RACE -->
-          <div id="wb-race" style="display:none;">
-            <div class="wb-split">
-              <div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
-                  <div class="seg" role="group" aria-label="Race calls">
-                    <button type="button" data-calls="10" onclick="pickCalls(10)">10 calls · $0.10</button>
-                    <button type="button" class="active" data-calls="20" onclick="pickCalls(20)">20 calls · $0.20</button>
-                    <button type="button" data-calls="40" onclick="pickCalls(40)">40 calls · $0.40</button>
-                  </div>
-                  <span class="badge b-amber" id="raceSpeedBadge">~700x faster</span>
+          <div id="wb-race" class="split-layout" style="display:none;">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;">
+                <div class="seg" role="group" aria-label="Race calls">
+                  <button type="button" data-calls="10" onclick="pickCalls(10)">10 calls · $0.10</button>
+                  <button type="button" class="active" data-calls="20" onclick="pickCalls(20)">20 calls · $0.20</button>
+                  <button type="button" data-calls="40" onclick="pickCalls(40)">40 calls · $0.40</button>
                 </div>
-
-                <button id="raceBtn" class="btn-primary" style="margin-bottom:24px;" type="button">Run automated race on Testnet</button>
-
-                <div style="display:grid;gap:18px;">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px;">
-                      <span>Tab402 signed bar tab</span>
-                      <span class="mono" style="color:var(--emerald);font-weight:500;" id="fastTime">Ready</span>
-                    </div>
-                    <div class="track"><div class="fill-grad" id="fastBar" style="width:0%;"></div></div>
-                  </div>
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px;">
-                      <span>Standard per-call x402</span>
-                      <span class="mono" style="color:var(--crimson);font-weight:500;" id="slowTime">~104.0 s</span>
-                    </div>
-                    <div class="track"><div class="fill-amber" id="slowBar" style="width:18%;"></div></div>
-                  </div>
-                </div>
-                <div class="notice" id="raceNotice"></div>
+                <span class="badge b-amber" id="raceSpeedBadge">~700x faster</span>
               </div>
 
-              <div class="wb-receipt-box">
-                <div style="font-family:var(--font-display);font-size:18px;font-weight:500;margin-bottom:16px;">Settlement receipt</div>
-                <div class="ledger-rows mono">
-                  <div class="l-row"><span class="l-k">Payee (85%)</span><span class="l-dots"></span><span class="l-v good" id="fastPayee">—</span></div>
-                  <div class="l-row"><span class="l-k">Partner (15%)</span><span class="l-dots"></span><span class="l-v good" id="fastPartner">—</span></div>
-                  <div class="l-row"><span class="l-k">Auto-refund</span><span class="l-dots"></span><span class="l-v" id="fastRefund">—</span></div>
-                  <div class="l-row"><span class="l-k">On-chain TX</span><span class="l-dots"></span><span class="l-v good" id="fastTxs">—</span></div>
+              <button id="raceBtn" class="btn-primary" style="margin-bottom:28px;" type="button">Run automated race on Testnet</button>
+
+              <div style="display:grid;gap:20px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:7px;">
+                    <span>Tab402 signed bar tab</span>
+                    <span class="mono" style="color:var(--emerald);font-weight:500;" id="fastTime">Ready</span>
+                  </div>
+                  <div class="track"><div class="fill-grad" id="fastBar" style="width:0%;"></div></div>
                 </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:7px;">
+                    <span>Standard per-call x402</span>
+                    <span class="mono" style="color:var(--crimson);font-weight:500;" id="slowTime">~104.0 s</span>
+                  </div>
+                  <div class="track"><div class="fill-amber" id="slowBar" style="width:18%;"></div></div>
+                </div>
+              </div>
+              <div class="notice" id="raceNotice"></div>
+            </div>
+
+            <!-- SINGLE FOCAL CARD ON RACE MODE -->
+            <div class="focal-card">
+              <div style="font-family:var(--font-display);font-size:20px;font-weight:500;margin-bottom:18px;">Settlement receipt</div>
+              <div class="ledger-rows mono">
+                <div class="l-row"><span class="l-k">Payee (85%)</span><span class="l-dots"></span><span class="l-v good" id="fastPayee">&mdash;</span></div>
+                <div class="l-row"><span class="l-k">Partner (15%)</span><span class="l-dots"></span><span class="l-v good" id="fastPartner">&mdash;</span></div>
+                <div class="l-row"><span class="l-k">Auto-refund</span><span class="l-dots"></span><span class="l-v" id="fastRefund">&mdash;</span></div>
+                <div class="l-row"><span class="l-k">On-chain TX</span><span class="l-dots"></span><span class="l-v good" id="fastTxs">&mdash;</span></div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- VIEW 3: SPLIT & BUDGET -->
-      <section id="view-budget" class="view">
-        <div class="grid-2">
-          <div class="surface-card">
-            <div class="section-bar">
-              <div>
-                <h2>Tab budget &amp; revenue split</h2>
-                <p>Integer basis-point math verified on-chain so every stroop balances.</p>
-              </div>
-              <span class="badge b-emerald">Zero rounding leak</span>
-            </div>
-
-            <div class="grid-eq" style="gap:12px;margin-bottom:22px;">
-              <div style="background:var(--color-page);border-radius:14px;padding:15px 16px;">
-                <div class="ep-stat-k">Deposit cap</div>
-                <div class="ep-stat-v mono" id="bCap">$1.00</div>
-              </div>
-              <div style="background:var(--color-page);border-radius:14px;padding:15px 16px;">
-                <div class="ep-stat-k">Spent in session</div>
-                <div class="ep-stat-v mono" id="bSpent">$0.20</div>
-              </div>
-              <div style="background:var(--color-page);border-radius:14px;padding:15px 16px;">
-                <div class="ep-stat-k">Partner split</div>
-                <div class="ep-stat-v mono" id="bSplitPct">15%</div>
-              </div>
-              <div style="background:var(--color-page);border-radius:14px;padding:15px 16px;">
-                <div class="ep-stat-k">Timeout hatch</div>
-                <div class="ep-stat-v mono">3,600 s</div>
-              </div>
-            </div>
-
-            <div style="display:grid;gap:14px;margin-bottom:20px;">
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;">
-                  <span>Creator / API payee</span>
-                  <span class="mono" id="bPayeePct">85%</span>
+        <!-- VIEW 3: SPLIT & BUDGET (OPEN-GROUND BARS + SINGLE FOCAL CALCULATOR CARD) -->
+        <section id="view-budget" class="view">
+          <div class="split-layout">
+            <div>
+              <div class="section-bar">
+                <div>
+                  <h2>Tab budget &amp; revenue split</h2>
+                  <p>Integer basis-point math verified on-chain so every stroop balances.</p>
                 </div>
-                <div class="track"><div class="fill-ink" id="bPayeeBar" style="width:85%;"></div></div>
+                <span class="badge b-emerald">Zero rounding leak</span>
               </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;">
-                  <span>Partner / referrer</span>
-                  <span class="mono" id="bPartnerPct">15%</span>
+
+              <div class="grid-eq" style="gap:24px;padding:18px 0 24px;border-top:1px solid var(--color-line);border-bottom:1px solid var(--color-line);margin-bottom:26px;">
+                <div><div class="ep-stat-k">Deposit cap</div><div class="ep-stat-v mono" id="bCap">$1.00</div></div>
+                <div><div class="ep-stat-k">Spent in session</div><div class="ep-stat-v mono" id="bSpent">$0.20</div></div>
+                <div><div class="ep-stat-k">Partner split</div><div class="ep-stat-v mono" id="bSplitPct">15%</div></div>
+                <div><div class="ep-stat-k">Timeout hatch</div><div class="ep-stat-v mono">3,600 s</div></div>
+              </div>
+
+              <div style="display:grid;gap:18px;margin-bottom:24px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px;">
+                    <span>Creator / API payee</span>
+                    <span class="mono" id="bPayeePct">85%</span>
+                  </div>
+                  <div class="track"><div class="fill-ink" id="bPayeeBar" style="width:85%;"></div></div>
                 </div>
-                <div class="track"><div class="fill-grad" id="bPartnerBar" style="width:15%;"></div></div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px;">
+                    <span>Partner / referrer</span>
+                    <span class="mono" id="bPartnerPct">15%</span>
+                  </div>
+                  <div class="track"><div class="fill-grad" id="bPartnerBar" style="width:15%;"></div></div>
+                </div>
+              </div>
+
+              <div style="background:var(--emerald-soft);color:var(--teal);border-radius:14px;padding:13px 16px;font-size:13.5px;font-weight:500;">
+                Conservation invariant enforced on Soroban: payee_payout + partner_payout + payer_refund == deposit.
               </div>
             </div>
 
-            <div style="background:var(--emerald-soft);color:var(--teal);border-radius:14px;padding:13px 16px;font-size:13.5px;font-weight:500;">
-              Conservation invariant enforced on Soroban: payee_payout + partner_payout + payer_refund == deposit.
-            </div>
-          </div>
-
-          <div class="surface-card">
-            <div class="section-bar">
-              <div>
-                <h2>Preview a session payout</h2>
-                <p>Adjust calls, price, and split to inspect exact settlement.</p>
-              </div>
-            </div>
-            <div class="field">
-              <label for="calcDeposit">Deposit (USD)</label>
-              <input id="calcDeposit" class="input mono" type="number" step="0.25" min="0.25" max="10" value="1.00" oninput="updateCalc()" />
-            </div>
-            <div class="grid-eq" style="gap:12px;">
-              <div class="field">
-                <label for="calcCalls">Calls made</label>
-                <input id="calcCalls" class="input mono" type="number" min="1" max="100" value="20" oninput="updateCalc()" />
+            <!-- SINGLE FOCAL CARD ON BUDGET VIEW -->
+            <div class="focal-card">
+              <div class="section-bar" style="margin-bottom:18px;">
+                <div>
+                  <h2>Preview a session payout</h2>
+                  <p>Adjust calls, price, and split to inspect exact settlement.</p>
+                </div>
               </div>
               <div class="field">
-                <label for="calcPrice">Price / call ($)</label>
-                <input id="calcPrice" class="input mono" type="number" step="0.01" min="0.01" max="0.50" value="0.01" oninput="updateCalc()" />
+                <label for="calcDeposit">Deposit (USD)</label>
+                <input id="calcDeposit" class="input mono" type="number" step="0.25" min="0.25" max="10" value="1.00" oninput="updateCalc()" />
+              </div>
+              <div class="grid-eq" style="gap:12px;">
+                <div class="field">
+                  <label for="calcCalls">Calls made</label>
+                  <input id="calcCalls" class="input mono" type="number" min="1" max="100" value="20" oninput="updateCalc()" />
+                </div>
+                <div class="field">
+                  <label for="calcPrice">Price / call ($)</label>
+                  <input id="calcPrice" class="input mono" type="number" step="0.01" min="0.01" max="0.50" value="0.01" oninput="updateCalc()" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="calcSplit">Partner split (%)</label>
+                <input id="calcSplit" class="input mono" type="number" min="0" max="50" value="15" oninput="updateCalc()" />
+              </div>
+              <div class="ledger-rows mono" style="padding-top:16px;border-top:1px dashed var(--color-pill);">
+                <div class="l-row"><span class="l-k">Creator receives</span><span class="l-dots"></span><span class="l-v good" id="calcPayee">+$0.17</span></div>
+                <div class="l-row"><span class="l-k">Partner receives</span><span class="l-dots"></span><span class="l-v good" id="calcPartner">+$0.03</span></div>
+                <div class="l-row"><span class="l-k">Auto-refunded to payer</span><span class="l-dots"></span><span class="l-v" id="calcRefund">+$0.80</span></div>
               </div>
             </div>
-            <div class="field">
-              <label for="calcSplit">Partner split (%)</label>
-              <input id="calcSplit" class="input mono" type="number" min="0" max="50" value="15" oninput="updateCalc()" />
-            </div>
-            <div class="ledger-rows mono" style="padding-top:14px;border-top:1px dashed var(--color-pill-edge);">
-              <div class="l-row"><span class="l-k">Creator receives</span><span class="l-dots"></span><span class="l-v good" id="calcPayee">+$0.17</span></div>
-              <div class="l-row"><span class="l-k">Partner receives</span><span class="l-dots"></span><span class="l-v good" id="calcPartner">+$0.03</span></div>
-              <div class="l-row"><span class="l-k">Auto-refunded to payer</span><span class="l-dots"></span><span class="l-v" id="calcRefund">+$0.80</span></div>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- VIEW 4: RECEIPTS -->
-      <section id="view-receipts" class="view">
-        <div class="surface-card">
+        <!-- VIEW 4: RECEIPTS (OPEN-GROUND BORDERLESS LEDGER) -->
+        <section id="view-receipts" class="view">
           <div class="section-bar">
             <div>
               <h2>Recorded Testnet settlements</h2>
               <p>Every closed tab produces an immutable Protocol 30 settlement receipt with clickable Stellar Expert proofs.</p>
             </div>
-            <span class="badge b-sky" id="receiptCountBadge">Loading...</span>
+            <span class="badge b-sky" id="receiptCountBadge">Syncing</span>
           </div>
-          <div id="receiptsList"></div>
-        </div>
-      </section>
+          <div id="receiptsList" class="open-list"></div>
+        </section>
 
-      <!-- VIEW 5: WIRE & GUARD -->
-      <section id="view-events" class="view">
-        <div class="grid-2">
-          <div class="surface-card">
-            <div class="section-bar">
+        <!-- VIEW 5: WIRE & GUARD (SINGLE DARK TERMINAL FOCAL + OPEN-GROUND EVENTS & GUARD) -->
+        <section id="view-events" class="view">
+          <div class="split-layout">
+            <div>
+              <div class="section-bar" style="margin-bottom:16px;">
+                <div>
+                  <h2>HTTP 402 wire &amp; settlement payload</h2>
+                  <p>Inspect real unpaid HTTP 402 challenge headers or the latest settled receipt JSON.</p>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn-soft" style="height:34px;padding:0 13px;font-size:13px;" type="button" onclick="probeWire()">Probe 402</button>
+                  <button class="btn-soft" style="height:34px;padding:0 13px;font-size:13px;" type="button" onclick="showLatestReceiptJson()">Receipt JSON</button>
+                </div>
+              </div>
+              <pre class="dark-wire" id="wireOut">Loading latest Testnet settlement payload...</pre>
+            </div>
+
+            <div>
+              <div style="padding-bottom:28px;border-bottom:1px solid var(--color-line);margin-bottom:28px;">
+                <h2 style="font-family:var(--font-display);font-size:20px;font-weight:500;margin-bottom:4px;">Events behind this tab</h2>
+                <p style="font-size:14px;color:var(--color-muted);margin-bottom:18px;">Chronological Soroban &amp; voucher lifecycle.</p>
+                <div class="ev-list" id="eventsTimeline"></div>
+              </div>
+
               <div>
-                <h2>HTTP 402 wire &amp; settlement payload</h2>
-                <p>Inspect real unpaid HTTP 402 challenge headers or the latest settled receipt JSON.</p>
-              </div>
-              <div style="display:flex;gap:8px;">
-                <button class="btn-soft" style="height:34px;padding:0 13px;font-size:13px;" type="button" onclick="probeWire()">Probe 402</button>
-                <button class="btn-soft" style="height:34px;padding:0 13px;font-size:13px;" type="button" onclick="showLatestReceiptJson()">Receipt JSON</button>
-              </div>
-            </div>
-            <pre class="dark-wire" id="wireOut">Loading latest Testnet settlement payload...</pre>
-          </div>
-
-          <div style="display:grid;gap:20px;">
-            <div class="surface-card">
-              <div class="section-bar" style="margin-bottom:14px;">
-                <div>
-                  <h2>Events behind this tab</h2>
-                  <p>Chronological Soroban &amp; voucher lifecycle.</p>
+                <h2 style="font-family:var(--font-display);font-size:20px;font-weight:500;margin-bottom:4px;">Deterministic security guard</h2>
+                <p style="font-size:14px;color:var(--color-muted);margin-bottom:16px;">Run live attacks against Ed25519 verification and Soroban Protocol 30.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button class="btn-soft danger" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="runAttack('tamper')">1-stroop tamper</button>
+                  <button class="btn-soft danger" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="runAttack('over_deposit')">Over-deposit #7</button>
+                  <button class="btn-soft danger" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="runAttack('replay')">Double-close #5</button>
                 </div>
+                <div class="notice" id="attackNotice"></div>
               </div>
-              <div class="ev-list" id="eventsTimeline"></div>
-            </div>
-
-            <div class="surface-card">
-              <div class="section-bar" style="margin-bottom:12px;">
-                <div>
-                  <h2>Deterministic security guard</h2>
-                  <p>Run live attacks against Ed25519 verification and Soroban Protocol 30.</p>
-                </div>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button class="btn-soft danger" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="runAttack('tamper')">1-stroop tamper</button>
-                <button class="btn-soft danger" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="runAttack('over_deposit')">Over-deposit #7</button>
-                <button class="btn-soft danger" style="height:36px;padding:0 14px;font-size:13.5px;" type="button" onclick="runAttack('replay')">Double-close #5</button>
-              </div>
-              <div class="notice" id="attackNotice"></div>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   </div>
 
   <script>
@@ -1156,7 +1084,7 @@
       const meta = VIEW_META[id] || VIEW_META.endpoints;
       document.getElementById('viewTitle').textContent = meta[0];
       document.getElementById('viewSub').textContent = meta[1];
-      document.getElementById('workspaceBanner').className = 'workspace-banner ' + meta[2];
+      document.getElementById('ambientTop').className = 'ambient-top ' + meta[2];
       const cta = document.getElementById('bannerCta');
       if (meta[3]) {
         cta.style.display = 'inline-flex';
@@ -1168,12 +1096,21 @@
 
     function switchWbMode(mode) {
       document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-mode') === mode));
-      document.getElementById('wb-manual').style.display = mode === 'manual' ? 'block' : 'none';
-      document.getElementById('wb-race').style.display = mode === 'race' ? 'block' : 'none';
+      document.getElementById('wb-manual').style.display = mode === 'manual' ? 'grid' : 'none';
+      document.getElementById('wb-race').style.display = mode === 'race' ? 'grid' : 'none';
       document.getElementById('wbHeading').textContent = mode === 'manual' ? 'Live session workbench' : 'Automated 20-call speed race';
       document.getElementById('wbSub').textContent = mode === 'manual'
         ? 'Execute each step live against Stellar Protocol 30 Testnet.'
         : 'Compare standard per-call x402 (~5s/call) against a Tab402 W-address bar tab in one click.';
+    }
+
+    function updateTabSplitLabel() {
+      const el = document.getElementById('tabSplitEst');
+      if (!el) return;
+      const bps = activeTab && activeTab.status === 'open'
+        ? (activeTab.partnerBps ?? 1500)
+        : ((endpoints.find((e) => e.route === selectedRoute)?.partnerBps) ?? 1500);
+      el.textContent = `${(bps / 100).toFixed(0)}% atomic`;
     }
 
     function renderEndpoints() {
@@ -1181,27 +1118,24 @@
       const sel = document.getElementById('tabRouteSel');
       document.getElementById('epCountBadge').textContent = `${endpoints.length} live routes`;
       grid.innerHTML = endpoints.map((ep) => {
-        const isSel = ep.route === selectedRoute;
         const pct = (ep.partnerBps / 100).toFixed(0);
         return `
-          <div class="ep-card ${isSel ? 'selected' : ''}">
+          <div class="ep-row">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-                <strong style="font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1.25;">${esc(ep.name)}</strong>
-                <span class="badge ${isSel ? 'b-emerald' : 'b-neutral'}">$${fmt3(ep.priceStroops)}</span>
+              <div class="ep-title">
+                <span>${esc(ep.name)}</span>
+                <span class="badge b-emerald">$${fmt3(ep.priceStroops)} / call</span>
               </div>
-              <div class="mono" style="font-size:12px;color:var(--color-muted);margin-top:4px;">GET ${esc(ep.route)}</div>
-              <p style="font-size:14px;color:var(--color-body);margin-top:10px;">${esc(ep.desc)}</p>
+              <div class="mono" style="font-size:12px;color:var(--color-muted);margin-top:3px;">GET ${esc(ep.route)}</div>
+              <p class="ep-desc">${esc(ep.desc)}</p>
             </div>
-            <div>
-              <div class="ep-meta" style="margin-bottom:16px;">
-                <div><div class="ep-stat-v mono">${pct}%</div><div class="ep-stat-k">partner split</div></div>
-                <div><div class="ep-stat-v mono">&lt;1ms</div><div class="ep-stat-k">Ed25519 verify</div></div>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn-primary" style="height:36px;padding:0 15px;font-size:13.5px;" type="button" onclick="selectEndpointAndGo('${esc(ep.route)}')">Open tab</button>
-                <button class="btn-soft" style="height:36px;padding:0 13px;font-size:13px;" type="button" onclick="probeSpecificRoute('${esc(ep.route)}')">Probe 402</button>
-              </div>
+            <div class="ep-stats">
+              <div><div class="ep-stat-v mono">${pct}%</div><div class="ep-stat-k">partner split</div></div>
+              <div><div class="ep-stat-v mono">&lt;1ms</div><div class="ep-stat-k">Ed25519 verify</div></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+              <button class="btn-primary" style="height:36px;padding:0 16px;font-size:13.5px;" type="button" onclick="selectEndpointAndGo('${esc(ep.route)}')">Open tab</button>
+              <button class="btn-soft" style="height:36px;padding:0 14px;font-size:13px;" type="button" onclick="probeSpecificRoute('${esc(ep.route)}')">Probe 402</button>
             </div>
           </div>`;
       }).join('');
@@ -1226,15 +1160,6 @@ const check = verifyTab402Request({
 });
 if (!check.ok) return res.writeHead(402, check.headers).end();`;
       }
-    }
-
-    function updateTabSplitLabel() {
-      const el = document.getElementById('tabSplitEst');
-      if (!el) return;
-      const bps = activeTab && activeTab.status === 'open'
-        ? (activeTab.partnerBps ?? 1500)
-        : ((endpoints.find((e) => e.route === selectedRoute)?.partnerBps) ?? 1500);
-      el.textContent = `${(bps / 100).toFixed(0)}% atomic`;
     }
 
     function selectEndpointAndGo(route) {
@@ -1266,9 +1191,10 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
         callOneBtn.disabled = true;
         callBurstBtn.disabled = true;
         closeBtn.disabled = true;
-        s1.className = 'step-pill live';
-        s2.className = 'step-pill';
-        s3.className = 'step-pill';
+        s1.className = 'step-item live';
+        s2.className = 'step-item';
+        s3.className = 'step-item';
+        updateTabSplitLabel();
         return;
       }
 
@@ -1285,9 +1211,9 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
       callBurstBtn.disabled = false;
       closeBtn.disabled = false;
 
-      s1.className = 'step-pill done';
-      s2.className = activeTab.nonce > 0 ? 'step-pill done' : 'step-pill live';
-      s3.className = activeTab.nonce > 0 ? 'step-pill live' : 'step-pill';
+      s1.className = 'step-item done';
+      s2.className = activeTab.nonce > 0 ? 'step-item done' : 'step-item live';
+      s3.className = activeTab.nonce > 0 ? 'step-item live' : 'step-item';
 
       document.getElementById('tabMeterText').textContent = `$${spent.toFixed(2)} / $${dep.toFixed(2)} · ${activeTab.nonce} calls`;
       document.getElementById('tabMeterFill').style.width = `${pct.toFixed(1)}%`;
@@ -1296,6 +1222,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
         ? `<a href="https://stellar.expert/explorer/testnet/tx/${encodeURIComponent(activeTab.openTxHash)}" target="_blank" rel="noreferrer">${short(activeTab.openTxHash)} (#${activeTab.openLedger})</a>`
         : '—';
       document.getElementById('tabRefundEst').textContent = `+$${rem.toFixed(2)} back on close`;
+      updateTabSplitLabel();
 
       const stream = document.getElementById('callStream');
       if (activeTab.callLog && activeTab.callLog.length) {
@@ -1303,7 +1230,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
           <div class="call-item">
             <div>
               <strong class="mono">#${c.nonce}</strong>
-              <span style="color:var(--color-body);margin-left:6px;">${esc(c.route)}</span>
+              <span style="color:var(--color-body);margin-left:8px;">${esc(c.route)}</span>
             </div>
             <div class="mono" style="display:flex;gap:10px;align-items:center;">
               <span class="badge b-emerald">${c.verifyMs}ms</span>
@@ -1320,14 +1247,14 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
       const box = document.getElementById('receiptsList');
       document.getElementById('receiptCountBadge').textContent = `${receipts.length} recorded`;
       if (!receipts.length) {
-        box.innerHTML = '<p style="color:var(--color-muted);padding:16px 0;">No settled tabs yet.</p>';
+        box.innerHTML = '<p style="color:var(--color-muted);padding:20px 0;">No settled tabs yet.</p>';
         return;
       }
       box.innerHTML = receipts.map((r) => `
         <div class="receipt-row">
           <div>
             <div style="font-weight:500;">Tab #${esc(r.tabId)} · ${esc(r.callsSettled)} calls</div>
-            <div class="mono" style="font-size:12px;color:var(--color-muted);">${short(r.wAddress)}</div>
+            <div class="mono" style="font-size:12px;color:var(--color-muted);margin-top:2px;">${short(r.wAddress)}</div>
           </div>
           <div><span class="badge b-emerald">Settled &#10003;</span></div>
           <div class="mono" style="font-size:13px;">
@@ -1335,7 +1262,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end();`;
             <span style="color:var(--teal);">Partner +$${fmt(r.partnerPayoutStroops)}</span>
           </div>
           <div class="mono" style="font-size:13px;">Refund +$${fmt(r.payerRefundStroops)}</div>
-          <div class="mono" style="text-align:right;font-size:12.5px;">
+          <div class="mono" style="text-align:right;font-size:13px;">
             ${r.closeTxHash ? `<a style="color:var(--teal);text-decoration:none;font-weight:500;" href="https://stellar.expert/explorer/testnet/tx/${encodeURIComponent(r.closeTxHash)}" target="_blank" rel="noreferrer">Explorer TX &#8599;</a>` : '—'}
           </div>
         </div>`).join('');
