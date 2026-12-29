@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab402 Dashboard — Live 20-Call Race on Stellar Protocol 30</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    if (localStorage.getItem('tab402_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  </script>
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --line: rgba(15, 23, 42, 0.10);
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.08);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.07);
+      --accent: #2563eb;
+    }
+    [data-theme="dark"] {
+      --bg: #0a0d12;
+      --surface: #111622;
+      --ink: #f8fafc;
+      --ink-2: #94a3b8;
+      --muted: #64748b;
+      --line: rgba(248, 250, 252, 0.10);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --accent: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Space Grotesk', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px 80px; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 820px) { .stats-bar { grid-template-columns: repeat(2, 1fr); } }
+    .stat-k { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-v { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat-s { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; overflow-wrap: anywhere; }
+    .stage { padding: 40px 0; border-bottom: 1px solid var(--line); }
+    .stage-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+    h1 { font-size: 32px; letter-spacing: -0.03em; }
+    .sub { color: var(--ink-2); font-size: 15px; margin-top: 4px; max-width: 620px; }
+    .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    select {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .btn {
+      padding: 11px 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease, opacity 140ms ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: wait; }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-danger { background: transparent; color: var(--red); border-color: rgba(220, 38, 38, 0.35); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .race-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    @media (max-width: 820px) { .race-grid { grid-template-columns: 1fr; } }
+    .lane {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .lane.fast { border-color: rgba(5, 150, 105, 0.35); }
+    .lane-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .lane-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+    .lane-tag.slow { color: var(--red); }
+    .lane-tag.fast { color: var(--green); }
+    .lane-metric { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin: 10px 0 6px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 14px 0 18px; }
+    .bar-fill { height: 100%; width: 0%; transition: width 260ms ease; }
+    .bar-fill.slow { background: var(--red); }
+    .bar-fill.fast { background: var(--green); }
+    .kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+    .kv:last-child { border-bottom: none; }
+    .kv span:first-child { color: var(--muted); }
+    .kv span:last-child { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; text-align: right; overflow-wrap: anywhere; }
+    .kv a { color: var(--accent); text-decoration: none; }
+    .kv a:hover { text-decoration: underline; }
+    .status-line {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+    }
+    .status-line.show { display: block; }
+    .status-line.ok { background: var(--green-bg); color: var(--green); }
+    .status-line.fail { background: var(--red-bg); color: var(--red); }
+    .attack-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .attack-row:last-child { border-bottom: none; }
+    .attack-title { font-size: 15.5px; font-weight: 600; }
+    .attack-desc { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="24" height="24" alt="Tab402" />
+        <span>Tab402</span>
+        <span class="mono" style="font-size: 12px; color: var(--green); font-weight: 500;">Protocol 30 Live</span>
+      </a>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <a class="btn btn-ghost" style="padding: 7px 14px; font-size: 13px; text-decoration: none;" href="/">Overview</a>
+        <button id="themeBtn" class="btn btn-ghost" style="padding: 7px 14px; font-size: 13px;">Theme</button>
+      </div>
+    </nav>
+
+    <section class="stats-bar">
+      <div>
+        <div class="stat-k">On-Chain Calls Settled</div>
+        <div class="stat-v" id="stCalls">...</div>
+        <div class="stat-s" id="stTabs">Loading Protocol 30...</div>
+      </div>
+      <div>
+        <div class="stat-k">Payer Balance (SAC)</div>
+        <div class="stat-v" id="stPayer">...</div>
+        <div class="stat-s mono" id="stPayerAddr">...</div>
+      </div>
+      <div>
+        <div class="stat-k">API Payee (85% Split)</div>
+        <div class="stat-v" id="stPayee">...</div>
+        <div class="stat-s mono" id="stPayeeAddr">...</div>
+      </div>
+      <div>
+        <div class="stat-k">Partner Vault (15% Split)</div>
+        <div class="stat-v" id="stPartner">...</div>
+        <div class="stat-s mono" id="stPartnerAddr">...</div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div>
+          <h1>Live 20-Call Race: Standard x402 vs. Tab402</h1>
+          <p class="sub">Zero wallet extension needed. Opens a real $1.00 Protocol 30 W-address tab, fires N signed HTTP 402 calls in &lt;200ms, settles in 1 TX with atomic 85/15 split, and refunds unused balance.</p>
+        </div>
+        <div class="controls">
+          <select id="callsSelect" aria-label="Number of API calls">
+            <option value="20" selected>20 API calls ($0.20)</option>
+            <option value="10">10 API calls ($0.10)</option>
+            <option value="40">40 API calls ($0.40)</option>
+          </select>
+          <button id="raceBtn" class="btn btn-primary">Run Live Race on Testnet &#8594;</button>
+        </div>
+      </div>
+
+      <div class="race-grid">
+        <div class="lane">
+          <div class="lane-top">
+            <span class="lane-tag slow">Standard Per-Call x402</span>
+            <span class="mono" style="font-size: 12px; color: var(--muted);" id="slowTxBadge">20 on-chain TXs</span>
+          </div>
+          <div class="lane-metric" id="slowTime">~104.0 s</div>
+          <div class="bar-track"><div class="bar-fill slow" id="slowBar"></div></div>
+          <div class="kv"><span>Ledger wait per call</span><span id="slowPerCall">~5,200 ms</span></div>
+          <div class="kv"><span>On-chain transactions</span><span id="slowTxs">20 separate TXs</span></div>
+          <div class="kv"><span>Rapid-fire agent loops</span><span style="color: var(--red);">Blocked by sequence races</span></div>
+          <div class="kv"><span>Unspent refund needed?</span><span>N/A (stalls every call)</span></div>
+        </div>
+
+        <div class="lane fast">
+          <div class="lane-top">
+            <span class="lane-tag fast">Tab402 (Protocol 30 W-Address)</span>
+            <span class="mono" style="font-size: 12px; color: var(--green);" id="fastSpeedup">Ready</span>
+          </div>
+          <div class="lane-metric" style="color: var(--green);" id="fastTime">0.0 ms</div>
+          <div class="bar-track"><div class="bar-fill fast" id="fastBar"></div></div>
+          <div class="kv"><span>CAP-0084 W-Address</span><span id="fastW">—</span></div>
+          <div class="kv"><span>Avg Ed25519 verify / call</span><span id="fastAvg">—</span></div>
+          <div class="kv"><span>Atomic Split + Auto-Refund</span><span id="fastSplit">—</span></div>
+          <div class="kv"><span>Testnet TXs (Open / Close)</span><span id="fastTxs">—</span></div>
+        </div>
+      </div>
+
+      <div class="status-line" id="raceStatus"></div>
+    </section>
+
+    <section class="stage" style="border-bottom: none;">
+      <div class="stage-head" style="margin-bottom: 12px;">
+        <div>
+          <h2 style="font-size: 24px; letter-spacing: -0.025em;">Deterministic Security Proofs (50/50 Throttle Law)</h2>
+          <p class="sub">Every shortcut an attacker tries is rejected deterministically by Ed25519 or Soroban Protocol 30.</p>
+        </div>
+      </div>
+
+      <div class="attack-row">
+        <div>
+          <div class="attack-title">1-Stroop Tamper Attack</div>
+          <div class="attack-desc">API provider bumps a signed $0.20 voucher by 1 stroop ($0.2000001). Rejected instantly by Ed25519.</div>
+        </div>
+        <button class="btn btn-danger" onclick="runAttack('tamper')">Run Tamper Attack</button>
+      </div>
+      <div class="attack-row">
+        <div>
+          <div class="attack-title">Over-Deposit Drain Attack ($5.00 &gt; $1.00 Tab)</div>
+          <div class="attack-desc">Tries to settle $5.00 against a $1.00 tab deposit. Blocked by Soroban Error #7 (ExceedsDeposit).</div>
+        </div>
+        <button class="btn btn-danger" onclick="runAttack('over_deposit')">Run Over-Deposit Attack</button>
+      </div>
+      <div class="attack-row">
+        <div>
+          <div class="attack-title">Live On-Chain Double-Close Replay</div>
+          <div class="attack-desc">Re-submits an already-settled voucher to Soroban Protocol 30 Testnet. Blocked with Error(Contract, #5) TabAlreadyClosed.</div>
+        </div>
+        <button class="btn btn-danger" onclick="runAttack('replay')">Run Live Replay Attack</button>
+      </div>
+
+      <div class="status-line" id="attackStatus"></div>
+    </section>
+  </div>
+
+  <script>
+    const fmt = (stroops) => (Number(BigInt(stroops || 0)) / 1e7).toFixed(2);
+    const short = (s) => s ? s.slice(0, 8) + '...' + s.slice(-6) : '—';
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    document.getElementById('themeBtn').onclick = () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
+      localStorage.setItem('tab402_theme', dark ? 'light' : 'dark');
+    };
+
+    async function refreshStatus() {
+      const res = await fetch('/api/status');
+      const d = await res.json();
+      if (!d.ok) return;
+      document.getElementById('stCalls').textContent = d.stats ? d.stats.totalCallsSettled : '0';
+      document.getElementById('stTabs').textContent = d.stats
+        ? `${d.stats.totalTabsClosed}/${d.stats.totalTabsOpened} tabs settled · ${short(d.contractId)}`
+        : short(d.contractId);
+      document.getElementById('stPayer').textContent = fmt(d.balances.payer) + ' XLM';
+      document.getElementById('stPayerAddr').textContent = short(d.accounts.payer);
+      document.getElementById('stPayee').textContent = fmt(d.balances.payee) + ' XLM';
+      document.getElementById('stPayeeAddr').textContent = short(d.accounts.payee);
+      document.getElementById('stPartner').textContent = fmt(d.balances.partner) + ' XLM';
+      document.getElementById('stPartnerAddr').textContent = short(d.accounts.partner);
+    }
+
+    document.getElementById('raceBtn').onclick = async () => {
+      const btn = document.getElementById('raceBtn');
+      const calls = Number(document.getElementById('callsSelect').value);
+      const status = document.getElementById('raceStatus');
+      btn.disabled = true;
+      btn.textContent = 'Running live on Protocol 30 Testnet (~12s)...';
+      status.className = 'status-line show ok';
+      status.textContent = `Opening $1.00 W-address tab on Testnet, firing ${calls} signed HTTP 402 calls, and settling in 1 TX...`;
+      document.getElementById('fastBar').style.width = '35%';
+      document.getElementById('slowBar').style.width = '8%';
+
+      try {
+        const res = await fetch('/api/race', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ calls, partnerBps: 1500 }),
+        });
+        const d = await res.json();
+        if (!d.ok) throw new Error(d.error || 'Race failed');
+
+        document.getElementById('slowBar').style.width = '18%';
+        document.getElementById('fastBar').style.width = '100%';
+        document.getElementById('slowTxBadge').textContent = `${d.benchmark.standardOnChainTxs} on-chain TXs`;
+        document.getElementById('slowTime').textContent = `${(d.benchmark.standardProjectedMs / 1000).toFixed(1)} s`;
+        document.getElementById('slowPerCall').textContent = `${d.benchmark.standardPerCallMs} ms (measured)`;
+        document.getElementById('slowTxs').textContent = `${d.benchmark.standardOnChainTxs} separate TXs`;
+
+        document.getElementById('fastSpeedup').textContent = `${d.benchmark.speedupFactor}x faster`;
+        document.getElementById('fastTime').textContent = `${d.benchmark.tab402TotalCallsMs} ms`;
+        document.getElementById('fastW').textContent = short(d.wAddress);
+        document.getElementById('fastAvg').textContent = `${d.benchmark.tab402AvgCallMs} ms / call`;
+        document.getElementById('fastSplit').textContent =
+          `Payee +$${fmt(d.receipt.payeePayoutStroops)} · Partner +$${fmt(d.receipt.partnerPayoutStroops)} · Refund +$${fmt(d.receipt.payerRefundStroops)}`;
+        document.getElementById('fastTxs').innerHTML =
+          `<a href="https://stellar.expert/explorer/testnet/tx/${encodeURIComponent(d.openTxHash)}" target="_blank" rel="noreferrer">Open TX</a> · ` +
+          `<a href="https://stellar.expert/explorer/testnet/tx/${encodeURIComponent(d.closeTxHash)}" target="_blank" rel="noreferrer">Close TX (Ledger ${esc(d.closeLedger)})</a>`;
+
+        status.className = 'status-line show ok';
+        status.textContent = `Settled ${d.callsCount} signed HTTP 402 calls in ${d.benchmark.tab402TotalCallsMs}ms (${d.benchmark.speedupFactor}x faster than standard x402) + refunded $${fmt(d.receipt.payerRefundStroops)} in 1 Testnet TX.`;
+        await refreshStatus();
+      } catch (err) {
+        status.className = 'status-line show fail';
+        status.textContent = 'Error: ' + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Run Live Race on Testnet &#8594;';
+      }
+    };
+
+    async function runAttack(mode) {
+      const box = document.getElementById('attackStatus');
+      box.className = 'status-line show ok';
+      box.textContent = 'Executing adversarial proof...';
+      const res = await fetch('/api/attack', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode }),
+      });
+      const d = await res.json();
+      box.className = 'status-line show ' + (d.blocked ? 'fail' : 'ok');
+      box.textContent = `[BLOCKED at ${d.layer}] ${d.reason} — ${d.outcome}`;
+    }
+
+    refreshStatus();
+  </script>
+</body>
+</html>
