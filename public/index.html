@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tab402 · 20ms bar tabs for Stellar x402</title>
+  <title>Tab402 · Twenty paid calls. One checkout. Zero waiting.</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,18 +31,17 @@
       --color-body: #4e5259;
       --color-muted: #666b73;
 
-      /* Tab402 own editorial palette (Emerald + Amber + Teal + Crimson) */
       --emerald: #059669;
       --emerald-soft: #d1fae5;
-      --emerald-deep: #047857;
       --amber: #d97706;
       --amber-soft: #fef3c7;
       --teal: #0f766e;
       --teal-soft: #ccfbf1;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
       --crimson: #dc2626;
       --crimson-soft: #fee2e2;
 
-      /* Exact 41-stop CSS linear() physics curves */
       --ease-spring: linear(
         0, 0.0259, 0.0889, 0.1743, 0.2759, 0.3759, 0.4733, 0.5644, 0.6468, 0.7196,
         0.7851, 0.8376, 0.8811, 0.9163, 0.9443, 0.9659, 0.9823, 0.9948, 1.0032, 1.0087,
@@ -76,11 +75,13 @@
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.16);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-soft: rgba(245, 158, 11, 0.16);
       --teal: #14b8a6;
-      --teal-soft: rgba(20, 184, 166, 0.15);
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
       --crimson: #f87171;
-      --crimson-soft: rgba(248, 113, 113, 0.15);
+      --crimson-soft: rgba(248, 113, 113, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -97,7 +98,6 @@
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-    /* Fractal noise grain overlay */
     .grain {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
       background-size: 240px 240px;
@@ -135,11 +135,7 @@
       font-size: 20px;
       letter-spacing: -0.02em;
     }
-    .nav-center {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
+    .nav-center { display: flex; align-items: center; gap: 28px; }
     .nav-center a {
       text-decoration: none;
       color: var(--color-ink);
@@ -149,7 +145,7 @@
     }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
 
-    /* Signature Clip-Path Expanding Arrow CTA */
+    /* Clip-Path Expanding Arrow CTA */
     .arrow-cta {
       position: relative;
       isolation: isolate;
@@ -184,20 +180,14 @@
       color: var(--color-page);
       flex-shrink: 0;
     }
-    .arrow-cta .arrow-label {
-      transition: color 260ms ease;
-    }
+    .arrow-cta .arrow-label { transition: color 260ms ease; }
     @media (hover: hover) {
       .nav-center a:hover { color: var(--color-body); }
-      .arrow-cta:hover::before, .arrow-cta:focus-visible::before {
-        clip-path: inset(0px 0px 0px 0px round 22px);
-      }
-      .arrow-cta:hover .arrow-label, .arrow-cta:focus-visible .arrow-label {
-        color: var(--color-page);
-      }
+      .arrow-cta:hover::before, .arrow-cta:focus-visible::before { clip-path: inset(0px 0px 0px 0px round 22px); }
+      .arrow-cta:hover .arrow-label, .arrow-cta:focus-visible .arrow-label { color: var(--color-page); }
     }
 
-    /* Stone Pill CTA (423ms spring border transition) */
+    /* Stone Pill CTA */
     .pill-cta {
       display: inline-flex;
       align-items: center;
@@ -216,18 +206,15 @@
       transition: background-color 423ms var(--ease-spring), border-color 423ms var(--ease-spring), transform 140ms var(--ease-spring);
     }
     .pill-cta:active { transform: scale(0.97); }
-    @media (hover: hover) {
-      .pill-cta:hover { background: transparent; border-color: var(--color-ink); }
-    }
+    @media (hover: hover) { .pill-cta:hover { background: transparent; border-color: var(--color-ink); } }
     :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 
-    /* Hero: Exact Urbanist 64px / 1.2 / -0.01em + Jost 21px / 1.4 lead */
+    /* Hero */
     @keyframes fade-in { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
     .hero {
-      position: relative;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 76px 24px 64px;
+      padding: 72px 24px 56px;
       text-align: center;
       animation: fade-in 0.45s var(--ease-fade) both;
     }
@@ -259,7 +246,7 @@
       text-wrap: pretty;
     }
     .hero-ctas {
-      margin-top: 38px;
+      margin-top: 36px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -267,7 +254,6 @@
       gap: 14px;
     }
 
-    /* Scroll reveal */
     html[data-motion="on"] [data-reveal] {
       transition: opacity 0.4s var(--ease-enter) 0.1s, transform 0.4s var(--ease-enter) 0.1s;
     }
@@ -276,18 +262,39 @@
       transform: translate3d(0, 32px, 0);
     }
 
-    /* Sliding Spring Tab Showcase (exact 423ms var(--ease-spring)) */
-    .showcase-wrap { margin-top: 12px; }
+    /* Curated gradient palettes (Tab402 own world) */
+    .art-glacier {
+      background: radial-gradient(circle at 20% 15%, rgba(255,255,255,0.78), transparent 55%),
+                  linear-gradient(155deg, #e6faf3 0%, #c6f3e5 52%, #dceeff 100%);
+    }
+    .art-apricot {
+      background: radial-gradient(circle at 80% 15%, rgba(255,255,255,0.78), transparent 55%),
+                  linear-gradient(155deg, #fff5e6 0%, #fde4b4 52%, #fbd5c0 100%);
+    }
+    .art-sage {
+      background: radial-gradient(circle at 25% 15%, rgba(255,255,255,0.82), transparent 55%),
+                  linear-gradient(155deg, #effdf5 0%, #cdf5db 52%, #e0f2fe 100%);
+    }
+    .art-sky {
+      background: radial-gradient(circle at 75% 15%, rgba(255,255,255,0.82), transparent 55%),
+                  linear-gradient(155deg, #eff6ff 0%, #d4ebff 52%, #e6faf3 100%);
+    }
+    [data-theme="dark"] .art-glacier { background: linear-gradient(155deg, #0b2d26 0%, #0d3b32 55%, #0d2538 100%); }
+    [data-theme="dark"] .art-apricot { background: linear-gradient(155deg, #351f0a 0%, #47280b 55%, #3a1a12 100%); }
+    [data-theme="dark"] .art-sage { background: linear-gradient(155deg, #0b2b1e 0%, #103a28 55%, #0e283b 100%); }
+    [data-theme="dark"] .art-sky { background: linear-gradient(155deg, #0c2238 0%, #0f304f 55%, #0d2f2b 100%); }
+
+    /* Sliding Spring Tab Showcase */
+    .showcase-wrap { margin-top: 8px; }
+    .tab-bar-center { display: flex; justify-content: center; }
     .tab-bar {
       position: relative;
       display: inline-flex;
       gap: 6px;
-      margin: 0 auto;
       max-width: 100%;
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .tab-bar-center { display: flex; justify-content: center; }
     .tab-indicator {
       position: absolute;
       top: 0;
@@ -312,7 +319,6 @@
       font-weight: 400;
       white-space: nowrap;
       cursor: pointer;
-      transition: color 180ms ease;
     }
     .tab-btn[aria-selected="true"] { color: var(--color-ink); font-weight: 500; }
 
@@ -321,22 +327,12 @@
       margin-top: 20px;
       border-radius: 24px;
       overflow: hidden;
-      min-height: 460px;
+      min-height: 450px;
       padding: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 423ms var(--ease-fade);
     }
-    .stage-frame.tone-emerald { background: linear-gradient(155deg, #dcfce7 0%, #a7f3d0 55%, #ccfbf1 100%); }
-    .stage-frame.tone-amber { background: linear-gradient(155deg, #fef3c7 0%, #fde68a 55%, #ffedd5 100%); }
-    .stage-frame.tone-teal { background: linear-gradient(155deg, #ccfbf1 0%, #99f6e4 55%, #e0f2fe 100%); }
-    .stage-frame.tone-slate { background: linear-gradient(155deg, #e2e8f0 0%, #f1f5f9 55%, #e0e7ff 100%); }
-    [data-theme="dark"] .stage-frame.tone-emerald { background: linear-gradient(155deg, #064e3b 0%, #065f46 55%, #115e59 100%); }
-    [data-theme="dark"] .stage-frame.tone-amber { background: linear-gradient(155deg, #451a03 0%, #78350f 55%, #431407 100%); }
-    [data-theme="dark"] .stage-frame.tone-teal { background: linear-gradient(155deg, #134e4a 0%, #0f766e 55%, #0c4a6e 100%); }
-    [data-theme="dark"] .stage-frame.tone-slate { background: linear-gradient(155deg, #1e293b 0%, #0f172a 55%, #1e1b4b 100%); }
-
     .stage-panel {
       position: relative;
       z-index: 2;
@@ -351,14 +347,13 @@
     }
     .stage-panel.active { display: block; }
 
-    /* Dotted bar-tab receipt lines */
     .r-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: start; }
     .r-list { display: grid; gap: 11px; margin-top: 16px; }
     .r-row { display: flex; align-items: baseline; gap: 10px; font-size: 13.5px; }
     .r-dots { flex: 1; border-bottom: 1px dotted var(--color-pill-edge); transform: translateY(-3px); }
     .r-good { color: var(--emerald); font-weight: 500; }
     .r-bad { color: var(--crimson); font-weight: 500; }
-    .r-total { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--color-pill-edge); display: grid; gap: 8px; }
+    .r-total { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--color-pill-edge); display: grid; gap: 8px; }
     .bar-track { height: 9px; border-radius: 99px; background: var(--color-pill); overflow: hidden; margin-top: 8px; }
     .bar-fill { height: 100%; border-radius: 99px; transform-origin: left center; }
     .bar-fill.fast { background: var(--emerald); transform: scaleX(1); }
@@ -375,8 +370,8 @@
       color: var(--color-ink);
     }
 
-    /* Pure CSS :has() 3-Card Expanding Accordion (exact 316px <-> 537px in 423ms spring) */
-    .benefits-section { margin-top: 40px; }
+    /* 3-Card Expanding Accordion (.benefits) */
+    .benefits-section { margin-top: 32px; }
     .benefits {
       background: var(--color-pill);
       border-radius: 32px;
@@ -405,45 +400,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--color-ink);
     }
-    .benefit-card h3 {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 500;
-      line-height: 1.2;
-    }
-    .benefit-card p {
-      color: var(--color-muted);
-      font-size: 15px;
-      line-height: 1.45;
-      margin-top: 8px;
-    }
-    .benefit-art {
-      display: none;
-      position: relative;
-      border-radius: 18px;
-      padding: 16px;
-      overflow: hidden;
-    }
-    .art-glacier {
-      background: radial-gradient(circle at 20% 15%, rgba(255,255,255,0.75), transparent 55%),
-                  linear-gradient(160deg, #e6faf3 0%, #c8f3e6 52%, #dceeff 100%);
-    }
-    .art-apricot {
-      background: radial-gradient(circle at 80% 15%, rgba(255,255,255,0.75), transparent 55%),
-                  linear-gradient(160deg, #fff5e6 0%, #fde4b4 52%, #fbd5c0 100%);
-    }
-    .art-sage {
-      background: radial-gradient(circle at 25% 15%, rgba(255,255,255,0.8), transparent 55%),
-                  linear-gradient(160deg, #effdf5 0%, #cef5dc 52%, #e0f2fe 100%);
-    }
-    [data-theme="dark"] .art-glacier { background: linear-gradient(160deg, #0b2d26 0%, #0d3b32 55%, #0d2538 100%); }
-    [data-theme="dark"] .art-apricot { background: linear-gradient(160deg, #351f0a 0%, #47280b 55%, #3a1a12 100%); }
-    [data-theme="dark"] .art-sage { background: linear-gradient(160deg, #0b2b1e 0%, #103a28 55%, #0e283b 100%); }
+    .benefit-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 500; line-height: 1.2; }
+    .benefit-card p { color: var(--color-muted); font-size: 15px; line-height: 1.45; margin-top: 8px; }
+    .benefit-art { display: none; position: relative; border-radius: 18px; padding: 16px; overflow: hidden; }
     .float-slip {
       position: relative;
       z-index: 2;
@@ -453,36 +413,14 @@
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
       color: var(--color-ink);
     }
-    .mini-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 2px 8px;
-      border-radius: 99px;
-      margin-bottom: 5px;
-    }
-    .pill-sky { background: #e0f2fe; color: #0369a1; }
-    .pill-amber { background: #fef3c7; color: #b45309; }
-    .pill-emerald { background: #d1fae5; color: #047857; }
-    [data-theme="dark"] .pill-sky { background: rgba(56,189,248,0.18); color: #7dd3fc; }
-    [data-theme="dark"] .pill-amber { background: rgba(251,191,36,0.18); color: #fcd34d; }
-    [data-theme="dark"] .pill-emerald { background: rgba(16,185,129,0.18); color: #6ee7b7; }
-    .tile-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .mini-tile {
-      background: var(--color-soft);
-      border-radius: 9px;
-      padding: 7px 6px;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 1.25;
-    }
-    .mini-tile.hi { background: #10b981; color: #ffffff; font-weight: 500; }
+    .mini-pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; margin-bottom: 5px; }
+    .pill-sky { background: var(--sky-soft); color: var(--sky); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .tile-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .mini-tile { background: var(--color-soft); border-radius: 9px; padding: 7px 6px; text-align: center; font-family: var(--font-mono); font-size: 11px; line-height: 1.25; }
+    .mini-tile.hi { background: var(--emerald); color: #ffffff; font-weight: 500; }
+
     @media (min-width: 1100px) and (hover: hover) {
       .benefits { height: 420px; }
       .benefit-card {
@@ -491,13 +429,7 @@
         flex-direction: row;
         transition: flex-basis 423ms var(--ease-spring), background-color 300ms ease;
       }
-      .benefit-text {
-        width: 248px;
-        flex-shrink: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
+      .benefit-text { width: 248px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; }
       .benefit-art {
         position: absolute;
         top: 10px;
@@ -512,87 +444,292 @@
         transition: opacity 280ms ease;
       }
       .benefit-card[data-default],
-      .benefits:has(.benefit-card:hover) .benefit-card:hover {
-        flex-basis: 537px;
-        background: var(--color-surface);
-      }
+      .benefits:has(.benefit-card:hover) .benefit-card:hover { flex-basis: 537px; background: var(--color-surface); }
       .benefit-card[data-default] .benefit-art,
-      .benefits:has(.benefit-card:hover) .benefit-card:hover .benefit-art {
-        opacity: 1;
-      }
-      .benefits:has(.benefit-card:hover) .benefit-card[data-default]:not(:hover) {
-        flex-basis: 316px;
-        background: var(--color-soft);
-      }
-      .benefits:has(.benefit-card:hover) .benefit-card[data-default]:not(:hover) .benefit-art {
-        opacity: 0;
-      }
+      .benefits:has(.benefit-card:hover) .benefit-card:hover .benefit-art { opacity: 1; }
+      .benefits:has(.benefit-card:hover) .benefit-card[data-default]:not(:hover) { flex-basis: 316px; background: var(--color-soft); }
+      .benefits:has(.benefit-card:hover) .benefit-card[data-default]:not(:hover) .benefit-art { opacity: 0; }
     }
 
-    /* Sticky Depth-Scaling Story Cards (951ms var(--ease-stack)) */
-    .story-section { margin-top: 96px; }
-    .section-head {
+    /* Section 1: Tools behind Tab402 (Exact Novera 2x4 monochrome grid) */
+    .tools-section {
+      padding: 88px 24px 64px;
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 48px;
+      max-width: 960px;
+      margin: 0 auto;
     }
-    .section-head h2 {
-      font-family: var(--font-display);
-      font-size: clamp(34px, 4.5vw, 54px);
-      font-weight: 500;
-      line-height: 1.2;
-      text-wrap: balance;
+    .tools-title { font-size: 16px; color: var(--color-muted); margin-bottom: 36px; }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px 24px;
+      align-items: center;
     }
-    .section-head p {
-      font-size: 19px;
-      line-height: 1.4;
+    .tool-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       color: var(--color-body);
-      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .tool-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; flex-shrink: 0; }
+
+    /* Section 2: Left-aligned Heading + 4 Tall Novera-style Sticky Stack Cards with Cropped Dashboard Mini-Windows */
+    .story-section { margin-top: 32px; }
+    .story-lead-head {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.8vw, 54px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      max-width: 560px;
+      margin-bottom: 44px;
     }
     .stack-list { display: grid; gap: 36px; }
     .stack-sticky { position: sticky; }
     .stack-inner {
       background: var(--color-pill);
       border-radius: 28px;
-      padding: 44px;
+      padding: 40px 44px;
+      min-height: 540px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 0.92fr 1.08fr;
       gap: 40px;
-      align-items: center;
-      box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.05);
+      align-items: stretch;
+      box-shadow: 0 -12px 32px rgba(128, 128, 128, 0.06);
       transform-origin: center top;
       transition: transform 951ms var(--ease-stack);
     }
-    .stack-inner h3 {
+    .stack-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 8px 0;
+    }
+    .stack-copy h3 {
       font-family: var(--font-display);
-      font-size: clamp(28px, 3.2vw, 42px);
+      font-size: clamp(30px, 3.4vw, 42px);
       font-weight: 500;
-      line-height: 1.18;
+      line-height: 1.16;
     }
-    .stack-inner p {
+    .stack-copy p {
       color: var(--color-body);
-      font-size: 17px;
-      line-height: 1.45;
+      font-size: 16px;
+      line-height: 1.5;
       margin-top: 14px;
+      max-width: 440px;
     }
-    .stack-card-box {
+    .feature-pills {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .f-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       background: var(--color-surface);
-      border-radius: 20px;
-      padding: 26px;
+      color: var(--color-ink);
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 14.5px;
+      font-weight: 400;
+    }
+    .f-pill svg { width: 16px; height: 16px; stroke: var(--color-body); fill: none; stroke-width: 1.7; flex-shrink: 0; }
+
+    /* Cropped Real Tab402 Dashboard Mini-Window inside Gradient Panel */
+    .dash-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 36px 0 0 36px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .mini-app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      background: var(--color-surface);
+      border-radius: 18px 0 0 0;
+      box-shadow: -8px -4px 28px rgba(15, 23, 42, 0.08);
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      overflow: hidden;
+      border-top: 1px solid var(--color-line);
+      border-left: 1px solid var(--color-line);
+    }
+    .mini-rail {
+      border-right: 1px solid var(--color-line);
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .mini-rail-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-muted);
+    }
+    .mini-rail-icon.on { background: var(--color-pill); color: var(--color-ink); }
+    .mini-rail-icon svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+    .mini-body { padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 16px; }
+    .mini-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mini-head h4 { font-family: var(--font-display); font-size: 22px; font-weight: 500; }
+    .mini-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--color-soft);
+      color: var(--color-muted);
+      letter-spacing: 0.04em;
+    }
+    .mini-chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-chip { font-size: 12px; padding: 5px 11px; border-radius: 99px; background: var(--color-soft); color: var(--color-body); }
+    .mini-chip.dark { background: var(--color-ink); color: var(--color-page); }
+    .mini-card {
       border: 1px solid var(--color-line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: var(--color-page);
     }
 
-    /* Footer card */
-    .closing {
-      margin: 100px auto 48px;
-      text-align: center;
-    }
-    .closing h2 {
+    /* Section 3: 3x2 Straight Answers FAQ Grid */
+    .faq-section { margin-top: 112px; }
+    .center-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .center-head h2 {
       font-family: var(--font-display);
       font-size: clamp(34px, 4.5vw, 54px);
       font-weight: 500;
       line-height: 1.2;
+      text-wrap: balance;
     }
+    .center-head p { font-size: 19px; color: var(--color-body); margin-top: 12px; }
+    .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .faq-card {
+      background: var(--color-surface);
+      border-radius: 24px;
+      padding: 28px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      border: 1px solid var(--color-line);
+    }
+    .faq-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .faq-badge svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .faq-card h3 { font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.25; }
+    .faq-card p { font-size: 15px; color: var(--color-body); line-height: 1.48; margin-top: 8px; }
+    .faq-meta { font-size: 13px; color: var(--color-muted); }
+
+    /* Section 4: Dual Counter-Rotating Orbit Section (auto-paused offscreen) */
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    .orbit-section {
+      position: relative;
+      margin-top: 104px;
+      background: var(--color-section);
+      height: 760px;
+      overflow: hidden;
+      padding-top: 72px;
+      border-top: 1px solid var(--color-line);
+      border-bottom: 1px solid var(--color-line);
+    }
+    .orbit-stage {
+      position: absolute;
+      top: 760px;
+      left: 50%;
+      width: 0;
+      height: 0;
+    }
+    .orbit-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed var(--color-pill-edge);
+      transform: translate(-50%, -50%);
+    }
+    .orbit-ring-spin {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      will-change: transform;
+    }
+    .spin-outer { animation: orbit 64s linear infinite; }
+    .spin-outer-counter { animation: orbit 64s linear infinite reverse; }
+    .spin-inner { animation: orbit 48s linear infinite reverse; }
+    .spin-inner-counter { animation: orbit 48s linear infinite; }
+    [data-orbit]:not([data-inview]) .orbit-spin { animation-play-state: paused; }
+    .orbit-node {
+      position: absolute;
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+      border-radius: 99px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--color-ink);
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .orbit-center-mark {
+      position: absolute;
+      transform: translate(-50%, -140%);
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+
+    /* Section 5: 3-Column Comparison Bento */
+    .bento-section { margin-top: 96px; }
+    .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+    .bento-card {
+      background: var(--color-section);
+      border: 1px solid var(--color-line);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .bento-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 500; }
+    .bento-card p { color: var(--color-body); font-size: 15px; margin-top: 6px; }
+
+    /* Closing + Footer */
+    .closing { margin: 100px auto 52px; text-align: center; }
+    .closing h2 { font-family: var(--font-display); font-size: clamp(34px, 4.5vw, 54px); font-weight: 500; line-height: 1.2; }
     .footer-card {
       margin-top: 48px;
       background: var(--color-surface);
@@ -609,19 +746,20 @@
     .footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; }
     .footer-links a { color: var(--color-body); text-decoration: none; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .nav-center { display: none; }
-      .r-grid, .stack-inner { grid-template-columns: 1fr; }
+      .r-grid, .stack-inner, .faq-grid, .bento-grid { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
       .benefits { flex-direction: column; }
       .stage-frame { padding: 18px; }
       .stage-panel { padding: 20px; }
-      .stack-inner { padding: 26px; }
+      .stack-inner { padding: 24px; min-height: auto; }
+      .dash-frame { padding: 20px 0 0 20px; min-height: 300px; }
+      .orbit-section { height: 560px; }
+      .orbit-stage { top: 560px; transform: scale(0.62); }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -633,10 +771,10 @@
         <span>Tab402</span>
       </a>
       <nav class="nav-center" aria-label="Primary">
-        <a href="#showcase">Showcase</a>
-        <a href="#benefits">How it works</a>
-        <a href="#story">Why 20ms</a>
-        <a href="https://github.com/GreatSage-dev/Tab402" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="#showcase">Preview</a>
+        <a href="#story">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#ecosystem">Ecosystem</a>
       </nav>
       <div class="nav-actions">
         <button id="themeBtn" class="pill-cta" type="button" style="height: 40px; padding: 0 14px; font-size: 14px;">Theme</button>
@@ -651,6 +789,7 @@
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero">
       <p class="hero-tag">
         <span class="dots-3" aria-hidden="true">
@@ -658,12 +797,12 @@
           <span style="background: var(--amber);"></span>
           <span style="background: var(--teal);"></span>
         </span>
-        Protocol 30 W-address channels · Stellar Testnet
+        Pay-per-click tabs · Stellar Protocol 30 Testnet
       </p>
-      <h1>20ms bar tabs for Stellar x402.</h1>
+      <h1>Twenty paid calls. One checkout. Zero waiting.</h1>
       <p class="hero-lead">
-        Put $1.00 on a Protocol 30 W-address tab, stream 100 signed HTTP 402 calls in under a second,
-        and settle with an atomic split and instant refund in one transaction.
+        Put $1 on a tab, pay a penny per article or AI call in under a millisecond,
+        and get every unspent cent refunded in one final receipt.
       </p>
       <div class="hero-ctas">
         <a class="arrow-cta" href="/dashboard">
@@ -678,52 +817,51 @@
       </div>
     </section>
 
-    <!-- Sliding Spring Tab Showcase -->
+    <!-- SLIDING SPRING SHOWCASE -->
     <section id="showcase" class="container showcase-wrap" data-reveal>
       <div class="tab-bar-center">
-        <div class="tab-bar" role="tablist" aria-label="Tab402 product views">
+        <div class="tab-bar" role="tablist" aria-label="Tab402 product previews">
           <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
-          <button class="tab-btn" role="tab" aria-selected="true" data-idx="0" data-tone="emerald" type="button">Live 20-call race</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-idx="1" data-tone="amber" type="button">HTTP 402 wire</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-idx="2" data-tone="teal" type="button">Atomic split &amp; refund</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-idx="3" data-tone="slate" type="button">4-line middleware</button>
+          <button class="tab-btn" role="tab" aria-selected="true" data-idx="0" data-tone="art-glacier" type="button">Live 20-call race</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-idx="1" data-tone="art-apricot" type="button">Paywall wire</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-idx="2" data-tone="art-sage" type="button">Split &amp; change back</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-idx="3" data-tone="art-sky" type="button">4-line setup</button>
         </div>
       </div>
 
-      <div class="stage-frame tone-emerald" id="stageFrame">
+      <div class="stage-frame art-glacier" id="stageFrame">
         <div class="grain" style="position: absolute; inset: 0;"></div>
 
-        <!-- Panel 0 -->
         <div class="stage-panel active" data-panel="0">
           <div class="r-grid">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;">
                 <strong style="font-family:var(--font-display);font-size:20px;font-weight:500;">Running bar tab</strong>
-                <span class="mono" style="font-size:12.5px;color:var(--color-muted);" id="previewW">Tab #1 · CAP-0084</span>
+                <span class="mono" style="font-size:12.5px;color:var(--color-muted);" id="previewW">Tab #1 · Live Testnet</span>
               </div>
               <div class="r-list mono">
-                <div class="r-row"><span>Deposit locked</span><span class="r-dots"></span><span>$1.00</span></div>
-                <div class="r-row"><span>Call #01 · Ed25519</span><span class="r-dots"></span><span class="r-good">0.4ms · $0.01</span></div>
-                <div class="r-row"><span>Call #02 · Ed25519</span><span class="r-dots"></span><span class="r-good">0.3ms · $0.02</span></div>
-                <div class="r-row"><span>Calls #03..#20</span><span class="r-dots"></span><span class="r-good">18 calls · $0.20</span></div>
+                <div class="r-row"><span>Starting tab deposit</span><span class="r-dots"></span><span>$1.00</span></div>
+                <div class="r-row"><span>Click #01 · Market feed</span><span class="r-dots"></span><span class="r-good">0.4ms · $0.01</span></div>
+                <div class="r-row"><span>Click #02 · Market feed</span><span class="r-dots"></span><span class="r-good">0.3ms · $0.02</span></div>
+                <div class="r-row"><span>Clicks #03..#20</span><span class="r-dots"></span><span class="r-good">18 calls · $0.20</span></div>
               </div>
               <div class="r-total mono">
-                <div class="r-row"><span>API payee (85%)</span><span class="r-dots"></span><span class="r-good">+$0.17</span></div>
-                <div class="r-row"><span>Partner split (15%)</span><span class="r-dots"></span><span class="r-good">+$0.03</span></div>
-                <div class="r-row"><span>Auto-refund to payer</span><span class="r-dots"></span><span>+$0.80</span></div>
+                <div class="r-row"><span>Paid to creator (85%)</span><span class="r-dots"></span><span class="r-good">+$0.17</span></div>
+                <div class="r-row"><span>Paid to partner (15%)</span><span class="r-dots"></span><span class="r-good">+$0.03</span></div>
+                <div class="r-row"><span>Change refunded to you</span><span class="r-dots"></span><span>+$0.80</span></div>
               </div>
             </div>
             <div style="display:grid;gap:20px;">
               <div>
-                <div style="font-size:14px;color:var(--color-muted);">20 paid HTTP 402 API calls</div>
+                <div style="font-size:14px;color:var(--color-muted);">Time for 20 paid calls</div>
                 <div class="mono" style="font-size:44px;font-weight:500;color:var(--emerald);line-height:1.1;margin-top:6px;">&lt; 0.2 s</div>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:14px;"><span>Tab402 signed channel</span><span class="mono r-good">148 ms · 1 TX</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:14px;"><span>Tab402 signed tab</span><span class="mono r-good">148 ms · 1 checkout</span></div>
                 <div class="bar-track"><div class="bar-fill fast"></div></div>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:14px;"><span>Standard per-call x402</span><span class="mono r-bad">~104,000 ms · 20 TXs</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:14px;"><span>Paying on-chain each click</span><span class="mono r-bad">~104 s · 20 waits</span></div>
                 <div class="bar-track"><div class="bar-fill slow"></div></div>
               </div>
               <div class="mono" style="font-size:12.5px;color:var(--color-muted);" id="liveStatsLine">Verified live on Stellar Protocol 30 Testnet</div>
@@ -731,35 +869,31 @@
           </div>
         </div>
 
-        <!-- Panel 1 -->
         <div class="stage-panel" data-panel="1">
-          <div style="margin-bottom:14px;font-family:var(--font-display);font-size:20px;font-weight:500;">Live HTTP 402 challenge &amp; monotonic voucher header</div>
+          <div style="margin-bottom:14px;font-family:var(--font-display);font-size:20px;font-weight:500;">Standard HTTP 402 challenge — unlocked in 0.3ms</div>
           <pre class="snippet">HTTP/1.1 402 Payment Required
 X-TAB402-PROTOCOL: stellar-tab402/1
 X-TAB402-CONTRACT: CBPL3OEBS5DDIBXTXZG53WLPLJS65BXDAB3HLZQVRM4BBY57K3W5OVWP
 X-TAB402-PRICE-STROOPS: 100000
 
-// Client attaches Ed25519 voucher (verified locally in 0.3ms, zero ledger wait):
+// Your browser or AI agent sends a signed tally header:
 X-TAB402-VOUCHER: {"tabId":1,"nonce":20,"spentStroops":"2000000","signatureHex":"..."}</pre>
         </div>
 
-        <!-- Panel 2 -->
         <div class="stage-panel" data-panel="2">
-          <div style="margin-bottom:14px;font-family:var(--font-display);font-size:20px;font-weight:500;">Exact integer conservation inside close_tab (1 Testnet TX)</div>
+          <div style="margin-bottom:14px;font-family:var(--font-display);font-size:20px;font-weight:500;">Every single cent accounted for in one receipt</div>
           <div class="r-list mono">
-            <div class="r-row"><span>Tab #1 deposit</span><span class="r-dots"></span><span>10,000,000 stroops ($1.00)</span></div>
-            <div class="r-row"><span>Final voucher (nonce #20)</span><span class="r-dots"></span><span class="r-good">2,000,000 stroops ($0.20)</span></div>
-            <div class="r-row"><span>Soroban ed25519_verify</span><span class="r-dots"></span><span class="r-good">PASS (native host check)</span></div>
-            <div class="r-row"><span>Payee payout (8500 bps)</span><span class="r-dots"></span><span class="r-good">1,700,000 stroops (+$0.17)</span></div>
-            <div class="r-row"><span>Partner payout (1500 bps)</span><span class="r-dots"></span><span class="r-good">300,000 stroops (+$0.03)</span></div>
-            <div class="r-row"><span>Automatic payer refund</span><span class="r-dots"></span><span>8,000,000 stroops (+$0.80)</span></div>
+            <div class="r-row"><span>Your starting deposit</span><span class="r-dots"></span><span>$1.00</span></div>
+            <div class="r-row"><span>Total spent across 20 calls</span><span class="r-dots"></span><span class="r-good">$0.20</span></div>
+            <div class="r-row"><span>Creator payout (85%)</span><span class="r-dots"></span><span class="r-good">+$0.17</span></div>
+            <div class="r-row"><span>Partner payout (15%)</span><span class="r-dots"></span><span class="r-good">+$0.03</span></div>
+            <div class="r-row"><span>Unused change returned to you</span><span class="r-dots"></span><span>+$0.80</span></div>
           </div>
         </div>
 
-        <!-- Panel 3 -->
         <div class="stage-panel" data-panel="3">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;">
-            <span style="font-family:var(--font-display);font-size:20px;font-weight:500;">Drop-in HTTP 402 middleware (zero external bloat)</span>
+            <span style="font-family:var(--font-display);font-size:20px;font-weight:500;">Add Tab402 to any endpoint in 4 lines</span>
             <button id="copyBtn" class="pill-cta" type="button" style="height:34px;padding:0 14px;font-size:13px;">Copy</button>
           </div>
           <pre class="snippet" id="codeBlock">import { verifyTab402Request } from './lib/tab402.mjs';
@@ -775,7 +909,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
       </div>
     </section>
 
-    <!-- Pure CSS :has() 3-Card Expanding Accordion -->
+    <!-- 3-CARD EXPANDING ACCORDION -->
     <section id="benefits" class="container benefits-section" data-reveal>
       <div class="benefits">
         <article class="benefit-card" data-default>
@@ -787,23 +921,23 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
               </svg>
             </span>
             <div>
-              <h3>Open one W-address tab</h3>
-              <p>Lock $1.00 into Tab402Channel and get a unique CAP-0084 muxed contract address with zero XLM reserve and zero memos.</p>
+              <h3>Open a $1 tab</h3>
+              <p>Start a session with $1. Each tab gets its own Stellar address automatically — no extra account fees and no memos to forget.</p>
             </div>
           </div>
           <div class="benefit-art art-glacier">
             <div class="grain" style="position:absolute;inset:0;"></div>
             <div class="float-slip" style="transform: rotate(2.2deg);">
               <span class="mini-pill pill-sky">Tab opened</span>
-              <div style="font-size:12.5px;line-height:1.35;">Locked $1.00 in Tab #1 on Protocol 30.</div>
+              <div style="font-size:12.5px;line-height:1.35;">$1.00 locked safely in Tab #1.</div>
             </div>
             <div class="float-slip" style="transform: rotate(-1.6deg);">
-              <span class="mini-pill pill-amber">CAP-0084 W-address</span>
-              <div class="mono" style="font-size:11.5px;color:var(--color-body);">WBPL3O...AAGXRY · 0 XLM reserve</div>
+              <span class="mini-pill pill-amber">Private session address</span>
+              <div class="mono" style="font-size:11.5px;color:var(--color-body);">WBPL3O...AAGXRY · 0 reserve</div>
             </div>
             <div class="float-slip" style="transform: rotate(-2.4deg);">
-              <span class="mini-pill pill-emerald">Ready to stream</span>
-              <div style="font-size:12.5px;line-height:1.35;">Up to 100 calls · zero memos needed.</div>
+              <span class="mini-pill pill-emerald">Ready to spend</span>
+              <div style="font-size:12.5px;line-height:1.35;">Good for 100 penny calls.</div>
             </div>
           </div>
         </article>
@@ -816,25 +950,25 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
               </svg>
             </span>
             <div>
-              <h3>Stream 20ms calls</h3>
-              <p>Each request signs a cumulative Ed25519 tally. The API verifies in 0.3ms and responds with zero 5-second block wait.</p>
+              <h3>Tap 20 times in a blink</h3>
+              <p>Every article you read or API call your AI makes signs a quick digital tally in under a millisecond — zero 5-second waiting.</p>
             </div>
           </div>
           <div class="benefit-art art-apricot">
             <div class="grain" style="position:absolute;inset:0;"></div>
             <div class="float-slip" style="padding: 16px;">
-              <div style="font-family:var(--font-display);font-size:15px;font-weight:600;">HTTP 402 Voucher</div>
-              <div style="font-size:11.5px;color:var(--color-muted);margin-top:2px;">GET /api/gated/market-feed</div>
+              <div style="font-family:var(--font-display);font-size:15px;font-weight:600;">Instant tally check</div>
+              <div style="font-size:11.5px;color:var(--color-muted);margin-top:2px;">Market data API · $0.01/call</div>
               <div class="mono" style="margin-top:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--color-line);font-size:11px;color:var(--color-body);">
-                nonce #20 · $0.20 · Ed25519
+                Call #20 · Running total $0.20
               </div>
               <div class="tile-row">
-                <div class="mini-tile hi">0.3ms<br/>verify</div>
+                <div class="mini-tile hi">0.3ms<br/>check</div>
                 <div class="mini-tile">20<br/>calls</div>
-                <div class="mini-tile">0<br/>wait</div>
+                <div class="mini-tile">0s<br/>wait</div>
               </div>
               <div style="margin-top:12px;height:30px;border-radius:99px;background:var(--color-ink);color:var(--color-page);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;">
-                200 OK · Unlocked
+                Unlocked immediately
               </div>
             </div>
           </div>
@@ -849,24 +983,24 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
               </svg>
             </span>
             <div>
-              <h3>Settle &amp; auto-refund</h3>
-              <p>Submit only the final voucher. Soroban verifies natively, splits payee &amp; partner shares, and refunds every unspent stroop.</p>
+              <h3>One receipt. Change back.</h3>
+              <p>When you finish, one transaction pays the creator, splits any partner cut, and sends every unspent cent back to your wallet.</p>
             </div>
           </div>
           <div class="benefit-art art-sage" style="padding: 18px 0 0 18px; justify-content: flex-end;">
             <div class="grain" style="position:absolute;inset:0;"></div>
             <div class="float-slip" style="border-radius: 16px 0 0 0; padding: 18px; height: 92%;">
-              <div style="font-family:var(--font-display);font-size:16px;font-weight:600;">Tab #1 Receipt</div>
-              <div style="font-size:11.5px;color:var(--color-muted);">Protocol 30 · 1 close_tab TX</div>
+              <div style="font-family:var(--font-display);font-size:16px;font-weight:600;">Final Receipt</div>
+              <div style="font-size:11.5px;color:var(--color-muted);">Tab #1 · Settled in 1 TX</div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
                 <div><div style="font-size:11px;color:var(--color-muted);">Calls</div><div class="mono" style="font-size:16px;font-weight:500;">20</div></div>
-                <div><div style="font-size:11px;color:var(--color-muted);">TXs</div><div class="mono" style="font-size:16px;font-weight:500;">1</div></div>
-                <div><div style="font-size:11px;color:var(--color-muted);">Payee 85%</div><div class="mono r-good" style="font-size:15px;">+$0.17</div></div>
-                <div><div style="font-size:11px;color:var(--color-muted);">Refund</div><div class="mono" style="font-size:15px;">+$0.80</div></div>
+                <div><div style="font-size:11px;color:var(--color-muted);">Spent</div><div class="mono" style="font-size:16px;font-weight:500;">$0.20</div></div>
+                <div><div style="font-size:11px;color:var(--color-muted);">Creator</div><div class="mono r-good" style="font-size:15px;">+$0.17</div></div>
+                <div><div style="font-size:11px;color:var(--color-muted);">Change</div><div class="mono" style="font-size:15px;">+$0.80</div></div>
               </div>
               <div class="r-total mono" style="font-size:11.5px;">
                 <div class="r-row"><span>Partner 15%</span><span class="r-dots"></span><span class="r-good">+$0.03</span></div>
-                <div class="r-row"><span>Replay check</span><span class="r-dots"></span><span class="r-good">Closed (#5)</span></div>
+                <div class="r-row"><span>Status</span><span class="r-dots"></span><span class="r-good">Closed</span></div>
               </div>
             </div>
           </div>
@@ -874,68 +1008,432 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
       </div>
     </section>
 
-    <!-- Sticky Depth-Scaling Story Cards -->
-    <section id="story" class="container story-section">
-      <div class="section-head" data-reveal>
-        <h2>From a 5-second stall to a 20ms tab.</h2>
-        <p>Every step verified natively on Stellar Protocol 30 with zero off-chain shortcuts.</p>
+    <!-- NEW SECTION 1: TOOLS BEHIND TAB402 (2x4 MONOCHROME STRIP) -->
+    <section class="tools-section" data-reveal>
+      <p class="tools-title">Tools behind Tab402</p>
+      <div class="tools-grid">
+        <div class="tool-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M3 16l18-8"/></svg>
+          <span>Stellar</span>
+        </div>
+        <div class="tool-item">
+          <svg viewBox="0 0 24 24"><polygon points="12 3 21 8 21 16 12 21 3 16 3 8"/></svg>
+          <span>Soroban Rust</span>
+        </div>
+        <div class="tool-item">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+          <span>Protocol 30</span>
+        </div>
+        <div class="tool-item">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="2.5"/></svg>
+          <span>CAP-0084</span>
+        </div>
+        <div class="tool-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+          <span>Ed25519</span>
+        </div>
+        <div class="tool-item">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          <span>HTTP 402</span>
+        </div>
+        <div class="tool-item">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+          <span>Node.js 22</span>
+        </div>
+        <div class="tool-item">
+          <svg viewBox="0 0 24 24"><polygon points="12 4 21 19 3 19"/></svg>
+          <span>Vercel</span>
+        </div>
       </div>
+    </section>
 
-      <div class="stack-list" id="stackList">
-        <div class="stack-sticky" data-stack-index="0" style="top: 90px;">
-          <div class="stack-inner">
-            <div>
-              <h3>Stripe kills every payment under $1.</h3>
-              <p>At 2.9% + $0.30 per swipe, a $0.15 article or $0.01 API call loses money. Sites force $15/mo subscriptions and AI agents cannot hold Visa cards.</p>
-            </div>
-            <div class="stack-card-box mono">
-              <div class="r-row"><span>Article price</span><span class="r-dots"></span><span>$0.15</span></div>
-              <div class="r-row" style="margin-top:10px;"><span>Stripe minimum fee</span><span class="r-dots"></span><span class="r-bad">-$0.30</span></div>
-              <div class="r-total"><div class="r-row"><span>Merchant net</span><span class="r-dots"></span><span class="r-bad">-$0.15 loss</span></div></div>
-            </div>
-          </div>
-        </div>
+    <!-- NEW SECTION 2: LEFT-ALIGNED HEADING + 4 TALL STICKY DEPTH-SCALING STORY CARDS WITH REAL DASHBOARD MINI-WINDOWS -->
+    <section id="story" class="container story-section">
+      <h2 class="story-lead-head" data-reveal>From a $1 tab<br/>to instant change back</h2>
 
-        <div class="stack-sticky" data-stack-index="1" style="top: 105px;">
+      <div class="stack-list">
+        <!-- Story Card 1 -->
+        <div class="stack-sticky" data-stack-index="0" style="top: 86px;">
           <div class="stack-inner">
-            <div>
-              <h3>Standard x402 stalls on every single call.</h3>
-              <p>Even with Stellar's fast ~5s finality, 20 rapid-fire API calls mean 20 separate transactions, ~100 seconds waiting, and sequence-number races.</p>
-            </div>
-            <div class="stack-card-box mono">
-              <div class="r-row"><span>Calls requested</span><span class="r-dots"></span><span>20 calls</span></div>
-              <div class="r-row" style="margin-top:10px;"><span>On-chain wait</span><span class="r-dots"></span><span class="r-bad">20 × 5.2s = 104s</span></div>
-              <div class="r-total"><div class="r-row"><span>Agent experience</span><span class="r-dots"></span><span class="r-bad">Timed out</span></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="stack-sticky" data-stack-index="2" style="top: 120px;">
-          <div class="stack-inner">
-            <div>
-              <h3>Tab402 turns 100 calls into one receipt.</h3>
-              <p>Same Ed25519 signature verified in 0.3ms off-chain and verified byte-for-byte on Soroban. If an API vanishes, refund_expired returns 100% of your deposit.</p>
-              <div style="margin-top: 24px;">
+            <div class="stack-copy">
+              <div>
+                <h3>One tab, zero subscriptions</h3>
+                <p>Credit cards charge a 30-cent minimum fee, so sites force $15/month plans even when you only want one article. With Tab402, put $1 on a tab and pay only for the clicks you use.</p>
+                <div class="feature-pills">
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M7.5 8.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg>
+                    Penny pricing
+                  </span>
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M6 8h8M6 12h5"/></svg>
+                    No memos to forget
+                  </span>
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>
+                    Zero XLM reserve
+                  </span>
+                </div>
+              </div>
+              <div>
                 <a class="arrow-cta" href="/dashboard">
                   <span class="arrow-icon" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
                   </span>
-                  <span class="arrow-label">Test the live race</span>
+                  <span class="arrow-label">Open a tab</span>
                 </a>
               </div>
             </div>
-            <div class="stack-card-box mono">
-              <div class="r-row"><span>20 signed calls</span><span class="r-dots"></span><span class="r-good">148 ms total</span></div>
-              <div class="r-row" style="margin-top:10px;"><span>Protocol 30 settlement</span><span class="r-dots"></span><span class="r-good">1 TX (85/15 split)</span></div>
-              <div class="r-total"><div class="r-row"><span>Unused deposit</span><span class="r-dots"></span><span class="r-good">Auto-refunded</span></div></div>
+
+            <div class="dash-frame art-glacier">
+              <div class="grain" style="position:absolute;inset:0;"></div>
+              <div class="mini-app">
+                <div class="mini-rail">
+                  <img src="/favicon.svg" width="22" height="22" alt="" />
+                  <span class="mini-rail-icon on"><svg viewBox="0 0 16 16"><path d="M2 12l4-4 3 3 5-6"/></svg></span>
+                  <span class="mini-rail-icon"><svg viewBox="0 0 16 16"><path d="M4 5l-3 3 3 3M12 5l3 3-3 3"/></svg></span>
+                  <span class="mini-rail-icon"><svg viewBox="0 0 16 16"><path d="M8 2l5 2v4c0 3.2-2.2 5.2-5 6-2.8-.8-5-2.8-5-6V4l5-2z"/></svg></span>
+                </div>
+                <div class="mini-body">
+                  <div class="mini-head">
+                    <h4>Open $1.00 tab</h4>
+                    <span class="mini-tag">DASHBOARD</span>
+                  </div>
+                  <div class="mini-chip-row">
+                    <span class="mini-chip dark">20 calls · $0.20</span>
+                    <span class="mini-chip">Zero memos</span>
+                    <span class="mini-chip">Auto refund</span>
+                  </div>
+                  <div class="mini-card">
+                    <div style="font-size:12px;color:var(--color-muted);">Session address (CAP-0084)</div>
+                    <div class="mono" style="font-size:13px;margin-top:4px;color:var(--emerald);font-weight:500;">WBPL3OEBS5...AAAGXRY</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--color-line);">
+                      <div><div style="font-size:11px;color:var(--color-muted);">Locked deposit</div><div class="mono" style="font-size:17px;font-weight:500;">$1.00</div></div>
+                      <div><div style="font-size:11px;color:var(--color-muted);">Cost per call</div><div class="mono" style="font-size:17px;font-weight:500;">$0.01</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story Card 2 -->
+        <div class="stack-sticky" data-stack-index="1" style="top: 101px;">
+          <div class="stack-inner">
+            <div class="stack-copy">
+              <div>
+                <h3>20 calls in a blink</h3>
+                <p>Paying on-chain for every single API call forces a 5-second wait every time — 20 calls stall for over a minute. Tab402 checks your digital tally locally in 0.3ms so apps and AI agents never pause.</p>
+                <div class="feature-pills">
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><path d="M11 2L4 12h5l-1 6 8-10h-5l0-6z"/></svg>
+                    0.3ms signature check
+                  </span>
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>
+                    No 5-second block wait
+                  </span>
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg>
+                    Built for AI agent loops
+                  </span>
+                </div>
+              </div>
+              <div>
+                <a class="arrow-cta" href="/dashboard">
+                  <span class="arrow-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                  </span>
+                  <span class="arrow-label">Watch the live race</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="dash-frame art-sky">
+              <div class="grain" style="position:absolute;inset:0;"></div>
+              <div class="mini-app">
+                <div class="mini-rail">
+                  <img src="/favicon.svg" width="22" height="22" alt="" />
+                  <span class="mini-rail-icon on"><svg viewBox="0 0 16 16"><path d="M2 12l4-4 3 3 5-6"/></svg></span>
+                  <span class="mini-rail-icon"><svg viewBox="0 0 16 16"><path d="M4 5l-3 3 3 3M12 5l3 3-3 3"/></svg></span>
+                  <span class="mini-rail-icon"><svg viewBox="0 0 16 16"><path d="M8 2l5 2v4c0 3.2-2.2 5.2-5 6-2.8-.8-5-2.8-5-6V4l5-2z"/></svg></span>
+                </div>
+                <div class="mini-body">
+                  <div class="mini-head">
+                    <h4>Live 20-call race</h4>
+                    <span class="mini-tag">BENCHMARK</span>
+                  </div>
+                  <div class="mini-card">
+                    <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Tab402 signed tab</span><span class="mono r-good">148 ms</span></div>
+                    <div class="bar-track"><div class="bar-fill fast"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:16px;"><span>Standard per-call x402</span><span class="mono r-bad">104,000 ms</span></div>
+                    <div class="bar-track"><div class="bar-fill slow"></div></div>
+                    <div style="margin-top:14px;padding:8px 12px;border-radius:10px;background:var(--emerald-soft);color:var(--emerald);font-size:12.5px;font-weight:500;">
+                      ~700x faster · 1 final Testnet TX instead of 20
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story Card 3 -->
+        <div class="stack-sticky" data-stack-index="2" style="top: 116px;">
+          <div class="stack-inner">
+            <div class="stack-copy">
+              <div>
+                <h3>One receipt, exact change back</h3>
+                <p>When your session finishes, only the final tally goes to Stellar. The smart contract pays the creator, sends any partner split automatically, and refunds every unspent cent to you in the same second.</p>
+                <div class="feature-pills">
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg>
+                    Automatic 85 / 15 split
+                  </span>
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><path d="M4 10a6 6 0 1 1 2 4.5M4 6v4h4"/></svg>
+                    Instant unspent change
+                  </span>
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><path d="M5 10l3.5 3.5L15 7"/></svg>
+                    Verifiable on Stellar Expert
+                  </span>
+                </div>
+              </div>
+              <div>
+                <a class="arrow-cta" href="/dashboard">
+                  <span class="arrow-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                  </span>
+                  <span class="arrow-label">See live settlement</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="dash-frame art-sage">
+              <div class="grain" style="position:absolute;inset:0;"></div>
+              <div class="mini-app">
+                <div class="mini-rail">
+                  <img src="/favicon.svg" width="22" height="22" alt="" />
+                  <span class="mini-rail-icon"><svg viewBox="0 0 16 16"><path d="M2 12l4-4 3 3 5-6"/></svg></span>
+                  <span class="mini-rail-icon on"><svg viewBox="0 0 16 16"><path d="M4 5l-3 3 3 3M12 5l3 3-3 3"/></svg></span>
+                  <span class="mini-rail-icon"><svg viewBox="0 0 16 16"><path d="M8 2l5 2v4c0 3.2-2.2 5.2-5 6-2.8-.8-5-2.8-5-6V4l5-2z"/></svg></span>
+                </div>
+                <div class="mini-body">
+                  <div class="mini-head">
+                    <h4>Settlement receipt</h4>
+                    <span class="mini-tag">1 TESTNET TX</span>
+                  </div>
+                  <div class="mini-card mono" style="display:grid;gap:10px;">
+                    <div class="r-row"><span>API Payee (85%)</span><span class="r-dots"></span><span class="r-good">+$0.17</span></div>
+                    <div class="r-row"><span>Partner Vault (15%)</span><span class="r-dots"></span><span class="r-good">+$0.03</span></div>
+                    <div class="r-row"><span>Your change back</span><span class="r-dots"></span><span>+$0.80</span></div>
+                    <div style="margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--emerald-soft);color:var(--emerald);font-family:var(--font-sans);font-size:12.5px;">
+                      $0.17 + $0.03 + $0.80 = $1.00 exact conservation.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story Card 4 -->
+        <div class="stack-sticky" data-stack-index="3" style="top: 131px;">
+          <div class="stack-inner">
+            <div class="stack-copy">
+              <div>
+                <h3>Protected if anyone cheats</h3>
+                <p>No site can change your signed total by even a fraction of a cent, charge more than your deposit, or cash the same receipt twice. If a site goes offline, you take 100% of your deposit back yourself.</p>
+                <div class="feature-pills">
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><path d="M10 2l7 3v5c0 4.5-3 7.5-7 8.5C6 17.5 3 14.5 3 10V5l7-3z"/></svg>
+                    1-stroop tamper blocked
+                  </span>
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M6 6l8 8"/></svg>
+                    Double-charge rejected (#5)
+                  </span>
+                  <span class="f-pill">
+                    <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>
+                    Self-serve expiry refund
+                  </span>
+                </div>
+              </div>
+              <div>
+                <a class="arrow-cta" href="/dashboard">
+                  <span class="arrow-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                  </span>
+                  <span class="arrow-label">Test security proofs</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="dash-frame art-apricot">
+              <div class="grain" style="position:absolute;inset:0;"></div>
+              <div class="mini-app">
+                <div class="mini-rail">
+                  <img src="/favicon.svg" width="22" height="22" alt="" />
+                  <span class="mini-rail-icon"><svg viewBox="0 0 16 16"><path d="M2 12l4-4 3 3 5-6"/></svg></span>
+                  <span class="mini-rail-icon"><svg viewBox="0 0 16 16"><path d="M4 5l-3 3 3 3M12 5l3 3-3 3"/></svg></span>
+                  <span class="mini-rail-icon on"><svg viewBox="0 0 16 16"><path d="M8 2l5 2v4c0 3.2-2.2 5.2-5 6-2.8-.8-5-2.8-5-6V4l5-2z"/></svg></span>
+                </div>
+                <div class="mini-body">
+                  <div class="mini-head">
+                    <h4>Security proofs</h4>
+                    <span class="mini-tag">ON-CHAIN</span>
+                  </div>
+                  <div class="mini-card mono" style="display:grid;gap:10px;">
+                    <div class="r-row"><span>1-stroop tamper</span><span class="r-dots"></span><span class="r-bad">Blocked</span></div>
+                    <div class="r-row"><span>$5 on $1 tab</span><span class="r-dots"></span><span class="r-bad">Error #7</span></div>
+                    <div class="r-row"><span>Double-close replay</span><span class="r-dots"></span><span class="r-bad">Error #5</span></div>
+                    <div class="r-row"><span>Site offline</span><span class="r-dots"></span><span class="r-good">100% Refund</span></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- NEW SECTION 3: 3x2 STRAIGHT ANSWERS FAQ GRID -->
+    <section id="faq" class="container faq-section" data-reveal>
+      <div class="center-head">
+        <h2>Straight answers to the hard questions</h2>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <div>
+            <span class="faq-badge" style="background:var(--emerald-soft);color:var(--emerald);">
+              <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+            <h3 style="margin-top:16px;">Why not just use a credit card?</h3>
+            <p>Card processors charge roughly 30 cents minimum per swipe. That makes a 15-cent article or 1-cent API call lose money — and AI agents cannot hold Visa cards.</p>
+          </div>
+          <div class="faq-meta">Everyone · Pricing</div>
+        </article>
+
+        <article class="faq-card">
+          <div>
+            <span class="faq-badge" style="background:var(--sky-soft);color:var(--sky);">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h3 style="margin-top:16px;">Why not pay on Stellar every click?</h3>
+            <p>Each Stellar transaction takes about 5 seconds to settle. Twenty quick clicks or AI agent calls would freeze your screen for over a minute.</p>
+          </div>
+          <div class="faq-meta">Developers · Speed</div>
+        </article>
+
+        <article class="faq-card">
+          <div>
+            <span class="faq-badge" style="background:var(--amber-soft);color:var(--amber);">
+              <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+            </span>
+            <h3 style="margin-top:16px;">Can a website overcharge my tab?</h3>
+            <p>Never. The Stellar contract checks your exact Ed25519 signature on-chain and enforces your deposit cap. Bumping the bill by even 1 stroop fails immediately.</p>
+          </div>
+          <div class="faq-meta">Buyers · Safety</div>
+        </article>
+
+        <article class="faq-card">
+          <div>
+            <span class="faq-badge" style="background:var(--teal-soft);color:var(--teal);">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </span>
+            <h3 style="margin-top:16px;">What if the site goes offline?</h3>
+            <p>Every tab has a built-in timer. If the site never closes your tab, you call refund_expired and pull 100% of your deposit straight back to your wallet.</p>
+          </div>
+          <div class="faq-meta">Buyers · Custody</div>
+        </article>
+
+        <article class="faq-card">
+          <div>
+            <span class="faq-badge" style="background:var(--emerald-soft);color:var(--emerald);">
+              <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <h3 style="margin-top:16px;">Is this live on Stellar Testnet?</h3>
+            <p>Yes. Every signature check, split payout, auto-refund, and replay block runs on our real Protocol 30 Soroban contract — zero mocked balances or fake JSON.</p>
+          </div>
+          <div class="faq-meta">Judges · Verification</div>
+        </article>
+
+        <article class="faq-card">
+          <div>
+            <span class="faq-badge" style="background:var(--sky-soft);color:var(--sky);">
+              <svg viewBox="0 0 24 24"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M14 4l-4 16"/></svg>
+            </span>
+            <h3 style="margin-top:16px;">How fast can a dev add Tab402?</h3>
+            <p>Four lines of zero-dependency Node middleware. Gate any REST endpoint, AI tool, or article URL and start collecting split payouts in minutes.</p>
+          </div>
+          <div class="faq-meta">Developers · Integration</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEW SECTION 4: DUAL COUNTER-ROTATING ORBIT SECTION -->
+    <section id="ecosystem" data-orbit class="orbit-section">
+      <div class="container center-head" style="position:relative;z-index:10;margin-bottom:0;">
+        <h2>One tab. Works anywhere you pay per click.</h2>
+        <div style="margin-top:24px;">
+          <a class="arrow-cta" href="/dashboard">
+            <span class="arrow-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </span>
+            <span class="arrow-label">Try the live race</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="orbit-stage" aria-hidden="true">
+        <div class="orbit-circle" style="width:940px;height:940px;"></div>
+        <div class="orbit-circle" style="width:680px;height:680px;"></div>
+
+        <!-- Outer ring (64s) -->
+        <div class="orbit-ring-spin orbit-spin spin-outer" id="outerRing"></div>
+        <!-- Inner ring (48s reverse) -->
+        <div class="orbit-ring-spin orbit-spin spin-inner" id="innerRing"></div>
+
+        <div class="orbit-center-mark">
+          <img src="/favicon.svg" width="54" height="54" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-COLUMN PROOF BENTO -->
+    <section class="container bento-section" data-reveal>
+      <div class="center-head" style="margin-bottom: 12px;">
+        <h2>Twenty clicks. One receipt. <span style="color:var(--color-muted);">Every cent accounted for.</span></h2>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div>
+            <h3>Exact change back</h3>
+            <p>Deposit $1.00, spend $0.20, receive $0.80 back automatically in the exact same closing transaction.</p>
+          </div>
+          <div class="mono" style="font-size:13px;color:var(--emerald);">$0.17 + $0.03 + $0.80 = $1.00</div>
+        </div>
+        <div class="bento-card">
+          <div>
+            <h3>Zero replay risk</h3>
+            <p>Once a tab closes on Stellar, trying to cash the receipt a second time is rejected on-chain with Error #5.</p>
+          </div>
+          <div class="mono" style="font-size:13px;color:var(--crimson);">TabAlreadyClosed (#5)</div>
+        </div>
+        <div class="bento-card">
+          <div>
+            <h3>Zero lock-in</h3>
+            <p>Works with standard HTTP 402 headers and native Stellar Ed25519 keys — no proprietary wallet required.</p>
+          </div>
+          <div class="mono" style="font-size:13px;color:var(--color-body);">HTTP 402 · Protocol 30</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING + FOOTER -->
     <section class="container closing" data-reveal>
-      <h2>Pay per call, not per month.</h2>
+      <h2>Pay per click, not per month.</h2>
       <div class="hero-ctas" style="margin-top: 28px;">
         <a class="arrow-cta" href="/dashboard">
           <span class="arrow-icon" aria-hidden="true">
@@ -981,7 +1479,7 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
     function selectTab(idx) {
       tabBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === idx)));
       panels.forEach((p, i) => p.classList.toggle('active', i === idx));
-      stageFrame.className = 'stage-frame tone-' + tabBtns[idx].dataset.tone;
+      stageFrame.className = 'stage-frame ' + tabBtns[idx].dataset.tone;
       moveIndicator(tabBtns[idx]);
     }
     tabBtns.forEach((b, i) => b.addEventListener('click', () => selectTab(i)));
@@ -1002,7 +1500,25 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
       } catch {}
     };
 
-    // Scroll reveals ([data-reveal])
+    // Populate counter-rotating orbit badges
+    function populateRing(containerId, items, radius, counterClass) {
+      const el = document.getElementById(containerId);
+      items.forEach((label, idx) => {
+        const angle = (idx / items.length) * Math.PI * 2;
+        const node = document.createElement('span');
+        node.className = `orbit-node orbit-spin ${counterClass}`;
+        node.style.left = `${Math.round(radius * Math.cos(angle))}px`;
+        node.style.top = `${Math.round(radius * Math.sin(angle))}px`;
+        node.style.marginLeft = '-56px';
+        node.style.marginTop = '-20px';
+        node.textContent = label;
+        el.appendChild(node);
+      });
+    }
+    populateRing('outerRing', ['AI Agents', 'Paid Articles', 'Data APIs', 'File Downloads', 'Micro-Tools', 'Webhooks'], 470, 'spin-outer-counter');
+    populateRing('innerRing', ['Stellar', 'Protocol 30', 'HTTP 402', 'Ed25519', 'W-Address'], 340, 'spin-inner-counter');
+
+    // Scroll reveals & orbit pause off-screen
     const revealObs = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
@@ -1012,7 +1528,12 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
     }, { threshold: 0.05 });
     document.querySelectorAll('[data-reveal]').forEach((el) => revealObs.observe(el));
 
-    // Sticky depth-scaling card stack (perspective(1200px) scale(1 - 0.05 * depth))
+    const orbitObs = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.toggleAttribute('data-inview', e.isIntersecting);
+    });
+    document.querySelectorAll('[data-orbit]').forEach((el) => orbitObs.observe(el));
+
+    // Sticky depth-scaling 4-card stack (951ms var(--ease-stack))
     const stackWraps = Array.from(document.querySelectorAll('[data-stack-index]'));
     const reached = new Set();
     const stackObs = new IntersectionObserver((entries) => {
