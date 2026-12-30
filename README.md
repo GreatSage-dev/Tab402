@@ -6,7 +6,7 @@
 ![Soroban Rust](https://img.shields.io/badge/Contract-Live%20Testnet-0f172a)
 ![Zero Shortcuts](https://img.shields.io/badge/Verification-100%25%20On--Chain-2563eb)
 
-[60-Second Judge Guide (`JUDGES.md`)](JUDGES.md) · [Live Protocol 30 Proof](#verified-protocol-30-testnet-receipts) · [How to Run](#how-to-run) · [Drop-In Middleware](#drop-in-http-402-middleware)
+**[Live App (`tab402.vercel.app`)](https://tab402.vercel.app/)** · **[Live Workbench (`/dashboard`)](https://tab402.vercel.app/dashboard)** · [60-Second Judge Guide (`JUDGES.md`)](JUDGES.md) · [Live Protocol 30 Proof](#verified-protocol-30-testnet-receipts) · [How to Run](#how-to-run)
 
 ---
 
@@ -73,5 +73,5 @@ if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check
 ```
 
 ## Honest Scope Notes
-- **100% Real & On-Chain:** Soroban Rust `Tab402Channel` contract deployed on Protocol 30 Testnet; native `env.crypto().ed25519_verify` voucher verification; exact integer bps split + automatic refund; `CAP-0084` `W...` muxed contract address encoding; `refund_expired` trustless timeout hatch; live HTTP `402` middleware.
-- **Testnet Demo Scoping:** Uses Testnet native XLM SAC (`CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`) so Friendbot funds accounts instantaneously (drop-in swap to Mainnet USDC SAC via `TAB402_TOKEN_ID`). Active off-chain tab state is kept in an in-memory `Map` for zero-setup local & Vercel runs (swap to Redis/KV for multi-instance production).
+- **100% Real & On-Chain:** Soroban Rust `Tab402Channel` contract deployed on Protocol 30 Testnet; native `env.crypto().ed25519_verify` voucher verification; exact integer bps split + automatic refund; `CAP-0084` `W...` muxed contract address encoding; `refund_expired` trustless timeout hatch; live HTTP `402` middleware; on-chain `get_tab` cold-start hydration on Vercel serverless.
+- **Testnet Demo Scoping:** Uses Testnet native XLM SAC (`CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`) so Friendbot funds accounts instantaneously (drop-in swap to Mainnet USDC SAC via `TAB402_TOKEN_ID`). Active off-chain voucher counters are cached in memory per serverless instance with automatic on-chain `get_tab` recovery on cold starts (swap to Redis/KV for high-concurrency multi-region production).
