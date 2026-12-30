@@ -8,7 +8,7 @@ Built on Stellar Protocol 30 ("Bell") to turn 5-second `x402` API payments into 
 ![Soroban Rust](https://img.shields.io/badge/Contract-Live%20Testnet-0f172a)
 ![Zero Shortcuts](https://img.shields.io/badge/Verification-100%25%20On--Chain-2563eb)
 
-**[Live App (`tab402.vercel.app`)](https://tab402.vercel.app/)** · **[Zero-Wallet Workbench (`/dashboard`)](https://tab402.vercel.app/dashboard)** · **[Live RPC Health (`/api/status`)](https://tab402.vercel.app/api/status)** · [60-Second Judge Guide](#for-judges-60-second-zero-wallet-walkthrough) · [Live Protocol 30 Proof](#falsifiable-protocol-30-testnet-receipts)
+**[Live App (`tab402.vercel.app`)](https://tab402.vercel.app/)** · **[Zero-Wallet Workbench (`/dashboard`)](https://tab402.vercel.app/dashboard)** · **[90s Demo Video (YouTube)](https://youtu.be/Guc1Ay6HmxY)** · **[Live RPC Health (`/api/status`)](https://tab402.vercel.app/api/status)** · [60-Second Judge Guide](#for-judges-60-second-zero-wallet-walkthrough)
 
 ---
 
