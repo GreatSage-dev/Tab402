@@ -46,20 +46,25 @@ npm install && npm run dev
 
 Open **`http://localhost:3040/dashboard`** (zero wallet extension, zero Testnet XLM needed).
 
-### Run All Automated Tests
+### Run All Automated Tests & Live Verifier
 
 ```bash
 npm test
 # Runs:
 # - 6 Soroban Protocol 30 Rust contract unit, adversarial & conservation tests (cargo test)
 # - 3 Ed25519 voucher, CAP-0084 W-address & 20-call throughput unit tests (node --test)
+# - 100,000-case conservation fuzz, 500-case 1-bit tamper fuzz, 500 W-address uniqueness & SDK tests
 # - Live HTTP 402 middleware integration & replay-rejection test (node --test)
+
+npm run verify
+# Scans tracked files for leaked secrets + verifies live Protocol 30 contract & Horizon TX hashes
 ```
 
 ---
 
-## Drop-In HTTP 402 Middleware
+## Drop-In HTTP 402 SDK (Server + Auto-Paying Client)
 
+**Server middleware (4 lines):**
 ```js
 import { verifyTab402Request } from './lib/tab402.mjs';
 
@@ -70,6 +75,14 @@ const check = verifyTab402Request({
   contractId: process.env.TAB402_CONTRACT_ID,
 });
 if (!check.ok) return res.writeHead(402, check.headers).end(JSON.stringify(check));
+```
+
+**Auto-paying AI agent / client `fetch` (2 lines, typed via `lib/tab402.d.ts`):**
+```js
+import { createTab402Fetch } from './lib/client.mjs';
+
+const paidFetch = createTab402Fetch({ keypair, tabId: 1, depositStroops: 10_000_000n });
+const res = await paidFetch('https://tab402.vercel.app/api/gated/market-feed');
 ```
 
 ## Honest Scope Notes
