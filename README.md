@@ -1,6 +1,8 @@
 # Tab402
 
-**Turn 5-second Stellar x402 API payments into sub-millisecond signed bar tabs that settle 100 calls in 1 `W...` transaction and auto-refund unused USDC.**
+**Think of it like a bar tab for APIs and AI agents: put $1 down once, make 20–100 penny calls in under a millisecond each, and settle once at the end with automatic change back.**
+
+Built on Stellar Protocol 30 ("Bell") to turn 5-second `x402` API payments into sub-millisecond signed tabs that settle in 1 `W...` transaction.
 
 ![Stellar Protocol 30](https://img.shields.io/badge/Stellar-Protocol%2030%20Bell-059669)
 ![Soroban Rust](https://img.shields.io/badge/Contract-Live%20Testnet-0f172a)
